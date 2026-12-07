@@ -90,18 +90,25 @@ class CurtainParams:
     roller_width: float = 12.0         # Y in [-6.0, +6.0]
     cavity_depth: float = 13.4         # Roller bay front clearance (Y = -6.7 to +6.7)
 
-    # Drive roller (PETG hub w/ 10mm hex drive stem + Shore 85A TPU V-cradle tire)
-    drive_od: float = 28.0
-    drive_hub_od: float = 20.0
-    drive_groove_depth: float = 1.5
+    # Drive roller (Single-piece PLA-CF hub + 2x standard ID 20mm x CS 3.0-3.5mm Rubber/Silicone O-Rings)
+    drive_od: float = 28.0             # Effective outer diameter over seated O-rings
+    drive_hub_od: float = 24.4         # Rigid PLA-CF outer shoulder OD (below O-ring crest)
+    drive_oring_id: float = 20.0       # Standard metric O-ring ID (stretched onto Ø21.8 mm root)
+    drive_oring_cs: float = 3.1        # Nominal O-ring cross-section (fits CS 3.0 or 3.5 mm!)
+    drive_oring_root_dia: float = 21.8 # Groove bottom diameter (~9% stretch -> zero slip!)
+    drive_oring_spacing: float = 4.2   # Center-to-center spacing of twin O-rings -> forms rubber V-valley!
+    drive_groove_depth: float = 1.5    # Effective rubber valley depth between twin O-rings
     drive_groove_angle_deg: float = 120.0
     drive_hex_af: float = 10.0         # 10 mm hex shaft coupling connecting Drive Roller <-> 48T Gear
     drive_shaft_dia: float = 5.0       # M5x45 mm steel bolt riding in 2x 625ZZ bearings!
 
-    # Idler pinch roller (2x 625ZZ + PETG hub + crowned Shore 85A TPU tire)
-    idler_od: float = 24.0
-    idler_hub_od: float = 19.6
-    idler_crown_width: float = 5.2
+    # Idler pinch roller (Single-piece PLA-CF hub over 2x 625ZZ + 1x central ID 18mm x CS 3.0-3.5mm O-Ring)
+    idler_od: float = 24.8             # Effective outer diameter over central O-ring
+    idler_hub_od: float = 20.6         # Rigid PLA-CF body OD over 16 mm 625ZZ bearing
+    idler_oring_id: float = 18.0       # Standard metric O-ring ID (stretched onto Ø18.8 mm root)
+    idler_oring_cs: float = 3.1        # Central rubber O-ring nests cleanly into Drive Roller twin O-ring valley!
+    idler_oring_root_dia: float = 18.8
+    idler_crown_width: float = 3.6
     idler_bearing_id: float = 5.0      # Unified 625ZZ bearing (5x16x5 mm) everywhere!
     idler_bearing_od: float = 16.0
     idler_bearing_w: float = 5.0

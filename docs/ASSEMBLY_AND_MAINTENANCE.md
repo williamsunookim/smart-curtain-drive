@@ -6,15 +6,16 @@
 
 모든 출력용 STL 파일은 [`exports/stl/`](../exports/stl/) 폴더에 **최적의 무서포트(또는 최소 서포트) 인쇄 자세**로 정렬되어 있습니다.
 
-### 1.1 권장 프린팅 프로필
-- **구조물 및 하우징 (10종)**: **PETG** (권장: 내크리프성 우수, 스프링 하중 유지에 유리) 또는 PLA+
-  - 노즐: 0.4 mm / 레이어 높이: 0.20 mm
-  - 외벽(Perimeters): 일반 하우징 **4줄**, 고하중 부품(`pinch_carriage`, `drive_roller_hub`, `spring_yoke`) **5줄**
-  - 내부 채움(Infill): 일반 25–30% Gyroid, 고하중 부품 **40–50%**
-  - 서포트: 대부분 무서포트 출력 가능 (`main_housing`의 전면/측면 창 및 상부 선반 부위만 베드 접촉(Touching Buildplate) 트리 서포트 권장)
-- **구동/아이들러 타이어 (2종)**: **Shore 85A TPU** (예: NinjaFlex, eSUN TPE 83A, Bambu TPU 85A)
-  - 레이어 높이: 0.16–0.20 mm, 외벽 3줄, 채움 35%, 인쇄 속도 20–25 mm/s
-  - *대안*: TPU 프린팅이 어려운 경우 PETG 허브 외경을 실리콘 튜브(내경 18–20 mm, 두께 2–3 mm)에 맞춰 `cad/params.py`에서 조정해 실리콘 슬리브를 씌울 수 있습니다.
+### 1.1 권장 프린팅 프로필 (100% PLA-CF + PLA Matte · 무 TPU)
+- **고하중·기어·스프링 부품 (9종)**: **PLA-CF (필수 — 경화강 0.4 mm 노즐 권장)**
+  - 대상: `main_housing`, `gearbox_motor_plate`, `pinch_carriage`, `spring_yoke`, `drive_roller_pla_cf`, `idler_roller_pla_cf`, `gear_pinion_12t`, `gear_driven_48t`, `tension_knob_m6`
+  - 레이어 높이: 기어류 `0.12–0.16 mm`, 나머지 `0.20 mm` / 외벽 **5줄** / 채움 **40–50%** (`gear_pinion_12t`는 **100%**)
+  - *팁*: PLA-CF는 층간 결합력이 일반 PLA보다 약간 약하므로 노즐 온도를 권장 상한(+5°C)으로 맞추고 쿨링 팬을 70~80%로 살짝 낮추면 기어·캐리지 내구성이 크게 올라갑니다.
+- **외장 커버·무게추 케이스 (4종)**: **PLA Matte (밝은 색/화이트 권장)**
+  - 대상: `front_safety_cover`, `electronics_rear_cover`, `weighted_base`, `weighted_base_lid`
+  - **창가 직사광선 열변형 주의**: PLA 계열은 유리전이온도($T_g \approx 58^\circ\text{C}$)가 낮으므로, **밝은 색 PLA Matte 외장**으로 태양열을 반사하고 가급적 커튼 자락 뒤 그늘진 바닥에 배치하세요.
+- **고무 롤러 트랙션 (TPU 불필요!)**:
+  - `drive_roller_pla_cf`의 좌우 2개 홈에 시판 **내경 20 × 선경 3.0~3.5 mm 고무/실리콘 O-링 2개**를 끼우고, `idler_roller_pla_cf` 중앙 홈에 **내경 18 × 선경 3.0~3.5 mm O-링 1개**를 끼워 완성합니다.
 
 ---
 
@@ -26,9 +27,9 @@
 3. **M6 × 25 mm 육각 볼트** 머리를 `tension_knob_m6` 육각 홈에 단단히 압입합니다.
 4. *(선택)* M4 열압입 인서트를 보유 중이면 전면 4곳·베이스 4곳에 압입하고, 없으면 일반 M4 볼트+너트 또는 플라스틱 직결 탭핑으로 체결합니다.
 
-### Step 2. 롤러, 4:1 외장 기어 및 베어링 서브어셈블리 조립
-1. **구동 롤러**: `drive_roller_tire_tpu`를 `drive_roller_hub`(10 mm 육각 스템 일체형)의 6개 리브에 맞춰 밀어 끼웁니다.
-2. **핀치 아이들러**: **625ZZ 베어링 2개**를 `idler_roller_hub` 양쪽에 압입하고 `idler_roller_tire_tpu`를 끼웁니다.
+### Step 2. O-링 롤러, 4:1 외장 기어 및 베어링 서브어셈블리 조립
+1. **구동 롤러**: `drive_roller_pla_cf`(10 mm 육각 스템 일체형)의 좌·우 홈에 **내경 20 × 선경 3.0~3.5 mm 고무/실리콘 O-링 2개**를 끼웁니다.
+2. **핀치 아이들러**: **625ZZ 베어링 2개**를 `idler_roller_pla_cf` 양쪽에 압입하고 중앙 홈에 **내경 18 × 선경 3.0~3.5 mm O-링 1개**를 끼웁니다.
 3. **전·후면 구동축 베어링**: **625ZZ 베어링 1개**를 `front_safety_cover` 중앙에, **625ZZ 베어링 1개**를 `gearbox_motor_plate` 후면 보스에 압입합니다 (전체 625ZZ 단일 규격!).
 4. **4:1 외장 기어 결합**:
    - `CHR-GM25-370-ABHL` 모터를 `gearbox_motor_plate` 오프셋 위치(`X=+28, Z=+11.5`)에 **M3 × 6 mm 볼트 6개**로 고정하고, 모터 4 mm D-축에 `gear_pinion_12t`를 밀어 넣습니다.

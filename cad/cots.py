@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import math
 from build123d import (
+    Axis,
     Box,
     BuildPart,
     BuildSketch,
@@ -28,6 +29,7 @@ from build123d import (
     Mode,
     Plane,
     Solid,
+    Torus,
     Vector,
     Wire,
     sweep,
@@ -144,6 +146,32 @@ def build_cots_hardware(p: CurtainParams = DEFAULT_PARAMS) -> list[Solid]:
     m6s.label = "cots_m6_tension_bolt"
     m6s.color = Color(0.35, 0.37, 0.40)
     items.append(m6s)
+
+    # 6. Rubber/Silicone O-Rings replacing TPU tires (ZERO TPU printing needed!)
+    # 2x Drive Roller O-Rings (ID 20 mm x CS 3.1 mm stretched onto Ø21.8 mm groove root -> major R = 12.45 mm)
+    r_drive_minor = p.drive_oring_cs / 2.0
+    r_drive_major = p.drive_oring_root_dia / 2.0 + r_drive_minor + 0.08
+    for idx, y_sign in enumerate((-1, 1)):
+        tor = (
+            Torus(major_radius=r_drive_major, minor_radius=r_drive_minor)
+            .rotate(Axis.X, 90)
+            .translate((0, y_sign * (p.drive_oring_spacing / 2.0), 0))
+        )
+        tor.label = f"cots_oring_drive_20x3mm_{idx+1}"
+        tor.color = Color(0.14, 0.58, 0.72)  # High-grip silicone/NBR rubber O-ring
+        items.append(tor)
+
+    # 1x Idler Roller Central O-Ring (ID 18 mm x CS 3.1 mm stretched onto Ø18.8 mm root -> major R = 10.95 mm)
+    r_idler_minor = p.idler_oring_cs / 2.0
+    r_idler_major = p.idler_oring_root_dia / 2.0 + r_idler_minor + 0.08
+    itor = (
+        Torus(major_radius=r_idler_major, minor_radius=r_idler_minor)
+        .rotate(Axis.X, 90)
+        .translate((0, 0, zc))
+    )
+    itor.label = "cots_oring_idler_18x3mm"
+    itor.color = Color(0.14, 0.58, 0.72)
+    items.append(itor)
 
     return items
 

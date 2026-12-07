@@ -1,16 +1,9 @@
 """
-Master Parametric Assembly Builder & Exporter (v2.0 — 4:1 Geared + CF10-25 + DRV8876 + Pinned ESP32).
+Master Parametric Assembly Builder & Exporter (v2.1 — 100% PLA-CF / PLA Matte + Rubber O-Rings, ZERO TPU/PETG!).
 
-Builds all 16 FDM-printable parts (incl. 12T Pinion, 48T Driven Gear, Gearbox Motor Plate,
-and printable TPU anti-slip foot pad) + COTS reference models, checks interferences, and exports:
-- exports/step/smart_curtain_assembly.step
-- exports/step/smart_curtain_printable_only.step
-- exports/step/smart_curtain_open_mechanism.step
-- exports/step/smart_curtain_gearbox_view.step    (Rear cutaway showing 4:1 gear mesh!)
-- exports/step/parts/<part_name>.step
-- exports/stl/<part_name>.stl                     (Print-oriented STLs ready for slicing)
-- exports/3mf/smart_curtain_assembly.3mf
-- exports/assembly_report.json
+Builds all 13 rigid FDM-printable parts (all in PLA-CF or PLA Matte — zero TPU or PETG required!)
++ COTS reference models (CHR-GM25-370-ABHL, CF10-25 yellow die springs, DRV8876, pinned ESP32,
+12V 2-pin terminal block, 6x 625ZZ bearings, 3x standard rubber O-rings, Dyneema cord loop).
 """
 
 from __future__ import annotations
@@ -36,14 +29,14 @@ from build123d import (
 )
 
 from params import CurtainParams, DEFAULT_PARAMS
-from components.drive_roller import build_drive_roller_hub, build_drive_roller_tire
-from components.idler_roller import build_idler_roller_hub, build_idler_roller_tire
+from components.drive_roller import build_drive_roller_pla_cf
+from components.idler_roller import build_idler_roller_pla_cf
 from components.gears import build_driven_gear_48t, build_gearbox_plate, build_pinion_12t
 from components.pinch_carriage import build_pinch_carriage, build_spring_yoke, build_tension_knob
 from components.main_housing import build_main_housing
 from components.front_cover import build_front_cover
 from components.electronics_cover import build_electronics_cover
-from components.weighted_base import build_base_lid, build_tpu_foot_pad, build_weighted_base
+from components.weighted_base import build_base_lid, build_weighted_base
 from cots import (
     build_cots_cord_loop,
     build_cots_electronics,
@@ -51,15 +44,26 @@ from cots import (
     build_cots_motor,
 )
 
+# Material assignment: PLA-CF for all load/gear/spring-bearing parts; PLA Matte (light color) for outer shells!
+PLA_CF_PARTS = {
+    "drive_roller_pla_cf",
+    "idler_roller_pla_cf",
+    "gear_pinion_12t",
+    "gear_driven_48t",
+    "gearbox_motor_plate",
+    "pinch_carriage",
+    "spring_yoke",
+    "tension_knob_m6",
+    "main_housing",
+}
+
 
 def orient_for_fdm_print(name: str, solid: Solid) -> Solid:
     """Rotate each part into its optimal support-free FDM bed orientation (Z-up, flat bottom at Z=0)."""
     s = solid
     if name in (
-        "drive_roller_hub",
-        "drive_roller_tire_tpu",
-        "idler_roller_hub",
-        "idler_roller_tire_tpu",
+        "drive_roller_pla_cf",
+        "idler_roller_pla_cf",
         "gear_pinion_12t",
         "gear_driven_48t",
     ):
@@ -78,28 +82,20 @@ def orient_for_fdm_print(name: str, solid: Solid) -> Solid:
 def build_all(p: CurtainParams = DEFAULT_PARAMS) -> tuple[dict[str, Solid], list[Solid]]:
     printable: dict[str, Solid] = {}
 
-    drive_hub = build_drive_roller_hub(p)
-    drive_hub.color = Color(0.20, 0.24, 0.28)
-    printable["drive_roller_hub"] = drive_hub
+    drive_roller = build_drive_roller_pla_cf(p)
+    drive_roller.color = Color(0.20, 0.22, 0.25)  # Matte carbon-black PLA-CF
+    printable["drive_roller_pla_cf"] = drive_roller
 
-    drive_tire = build_drive_roller_tire(p)
-    drive_tire.color = Color(0.14, 0.58, 0.72)
-    printable["drive_roller_tire_tpu"] = drive_tire
-
-    idler_hub = build_idler_roller_hub(p).translate((0, 0, p.idler_z_nom))
-    idler_hub.color = Color(0.20, 0.24, 0.28)
-    printable["idler_roller_hub"] = idler_hub
-
-    idler_tire = build_idler_roller_tire(p).translate((0, 0, p.idler_z_nom))
-    idler_tire.color = Color(0.14, 0.58, 0.72)
-    printable["idler_roller_tire_tpu"] = idler_tire
+    idler_roller = build_idler_roller_pla_cf(p).translate((0, 0, p.idler_z_nom))
+    idler_roller.color = Color(0.20, 0.22, 0.25)
+    printable["idler_roller_pla_cf"] = idler_roller
 
     pinion = build_pinion_12t(p)
-    pinion.color = Color(0.86, 0.34, 0.24)  # Coral-red 12T motor pinion
+    pinion.color = Color(0.86, 0.34, 0.24)
     printable["gear_pinion_12t"] = pinion
 
     driven_gear = build_driven_gear_48t(p)
-    driven_gear.color = Color(0.24, 0.46, 0.78)  # Steel-blue 48T driven gear
+    driven_gear.color = Color(0.24, 0.46, 0.78)
     printable["gear_driven_48t"] = driven_gear
 
     gb_plate = build_gearbox_plate(p)
@@ -119,23 +115,23 @@ def build_all(p: CurtainParams = DEFAULT_PARAMS) -> tuple[dict[str, Solid], list
     printable["tension_knob_m6"] = knob
 
     housing = build_main_housing(p)
-    housing.color = Color(0.90, 0.91, 0.93)
+    housing.color = Color(0.90, 0.91, 0.93)  # Light PLA Matte/CF reflects sunlight near window!
     printable["main_housing"] = housing
 
     front_cov = build_front_cover(p)
-    front_cov.color = Color(0.28, 0.32, 0.38)
+    front_cov.color = Color(0.82, 0.84, 0.87)  # Light matte gray PLA Matte (low solar heat gain!)
     printable["front_safety_cover"] = front_cov
 
     rear_cov = build_electronics_cover(p)
-    rear_cov.color = Color(0.28, 0.32, 0.38)
+    rear_cov.color = Color(0.82, 0.84, 0.87)
     printable["electronics_rear_cover"] = rear_cov
 
     w_base = build_weighted_base(p)
-    w_base.color = Color(0.22, 0.25, 0.29)
+    w_base.color = Color(0.32, 0.35, 0.40)
     printable["weighted_base"] = w_base
 
     b_lid = build_base_lid(p)
-    b_lid.color = Color(0.32, 0.35, 0.40)
+    b_lid.color = Color(0.36, 0.39, 0.44)
     printable["weighted_base_lid"] = b_lid
 
     cots: list[Solid] = [
@@ -157,16 +153,24 @@ def main() -> None:
     for d in (out_step_dir, out_parts_step_dir, out_stl_dir, out_3mf_dir):
         d.mkdir(parents=True, exist_ok=True)
 
-    print("Building parametric Smart Curtain Drive Module v2.0 (4:1 Geared + CF10-25 + DRV8876 + Pinned ESP32)...")
+    # Remove obsolete TPU & old hub STL/STEP files so exports folder stays spotless
+    for old_name in (
+        "drive_roller_hub",
+        "drive_roller_tire_tpu",
+        "idler_roller_hub",
+        "idler_roller_tire_tpu",
+        "tpu_foot_pad_x4",
+    ):
+        for p_old in (out_stl_dir / f"{old_name}.stl", out_parts_step_dir / f"{old_name}.step"):
+            if p_old.exists():
+                p_old.unlink()
+
+    print("Building parametric Smart Curtain Drive Module v2.1 (100% PLA-CF / PLA Matte + Rubber O-Rings)...")
     printable, cots = build_all(p)
 
-    # Also export printable TPU foot pad STL (user prints 4x)
-    tpu_pad = build_tpu_foot_pad(p)
-    export_stl(orient_for_fdm_print("tpu_foot_pad_x4", tpu_pad), str(out_stl_dir / "tpu_foot_pad_x4.stl"), tolerance=0.05)
-
     part_stats = {}
-    total_petg_g = 0.0
-    total_tpu_g = 0.0
+    total_pla_cf_g = 0.0
+    total_pla_matte_g = 0.0
     for name, solid in printable.items():
         export_step(solid, str(out_parts_step_dir / f"{name}.step"))
         oriented = orient_for_fdm_print(name, solid)
@@ -174,26 +178,24 @@ def main() -> None:
 
         bb = oriented.bounding_box()
         vol_cm3 = solid.volume / 1000.0
-        is_tpu = "tpu" in name
-        density = 1.21 if is_tpu else 1.27
-        fill_factor = 0.70 if is_tpu else 0.50
+        is_cf = name in PLA_CF_PARTS
+        density = 1.29 if is_cf else 1.24  # PLA-CF ~1.29 g/cm3, PLA Matte ~1.24 g/cm3
+        fill_factor = 0.55 if is_cf else 0.45
         est_mass_g = vol_cm3 * density * fill_factor
-        if is_tpu:
-            total_tpu_g += est_mass_g
+        if is_cf:
+            total_pla_cf_g += est_mass_g
         else:
-            total_petg_g += est_mass_g
+            total_pla_matte_g += est_mass_g
 
         part_stats[name] = {
-            "material": "TPU 85A" if is_tpu else "PETG (or PLA+)",
+            "material": "PLA-CF (Required for strength/creep)" if is_cf else "PLA Matte (Light color recommended)",
             "volume_cm3": round(vol_cm3, 2),
             "est_printed_mass_g": round(est_mass_g, 1),
             "print_bed_size_mm": [round(bb.size.X, 1), round(bb.size.Y, 1), round(bb.size.Z, 1)],
         }
-        print(f"  [OK] {name:24s} | {vol_cm3:6.2f} cm3 | ~{est_mass_g:5.1f} g | "
+        mat_tag = "PLA-CF   " if is_cf else "PLA Matte"
+        print(f"  [OK] {name:24s} | {mat_tag} | {vol_cm3:6.2f} cm3 | ~{est_mass_g:5.1f} g | "
               f"print box {bb.size.X:.1f} x {bb.size.Y:.1f} x {bb.size.Z:.1f} mm")
-
-    # Add 4x TPU foot pads to total TPU mass (~1.8 g)
-    total_tpu_g += 4.0 * (tpu_pad.volume / 1000.0) * 1.21 * 0.75
 
     def _clone(s: Solid) -> Solid:
         c = copy.copy(s)
@@ -207,8 +209,6 @@ def main() -> None:
         _clone(s) for k, s in printable.items() if k not in ("front_safety_cover", "electronics_rear_cover")
     ] + [_clone(s) for s in cots if s.label != "cots_bearing_625zz_drive_front"]
     open_asm = Compound(label="smart_curtain_open_view", children=open_children)
-
-    # Dedicated gearbox inspection view (without rear cover, motor, or gearbox plate) showing 48T + 12T mesh!
     gear_view_children = [
         _clone(s) for k, s in printable.items()
         if k not in ("electronics_rear_cover", "gearbox_motor_plate")
@@ -240,14 +240,13 @@ def main() -> None:
     housing_bb = printable["main_housing"].bounding_box()
     full_bb = full_asm.bounding_box()
     report = {
-        "version": "2.0-geared-drv8876-cf10-25",
+        "version": "2.1-pla-cf-matte-oring-rollers",
+        "printable_materials": "100% PLA-CF (load/gears) + PLA Matte (covers/base) — ZERO TPU or PETG required",
+        "roller_traction": "2x ID 20mm x CS 3.0-3.5mm O-Rings (Drive) + 1x ID 18mm x CS 3.0-3.5mm O-Ring (Idler)",
         "motor_preset": p.motor_preset,
-        "external_gear_ratio": f"{p.gear_z_driven}:{p.gear_z_pinion} ({p.gear_z_driven/p.gear_z_pinion:.1f}:1)",
-        "gear_center_distance_mm": round(p.gear_center_dist, 2),
+        "external_gear_ratio": f"{p.gear_z_driven}:{p.gear_z_pinion} (4.0:1)",
         "spring_spec": "DeviceMart CoreCNT CF10-25 Yellow (OD 10mm, ID 5mm, L 25mm) x2",
-        "driver": "DRV8876 Carrier (15.2 x 17.8 mm, built-in IPROPI current sense)",
-        "esp32_clearance": "52.8 mm vertical bay headroom (accommodates soldered male pins + female Dupont plugs)",
-        "power_input": "Always-on 12V 2-pin 5.08mm Screw Terminal Block (rear cover access)",
+        "driver": "DRV8876 Carrier (built-in IPROPI current sense)",
         "drive_module_envelope_mm": {
             "width_X": round(housing_bb.size.X, 1),
             "depth_Y_with_covers": round(
@@ -261,16 +260,15 @@ def main() -> None:
             "height_Z_excl_cord": round(p.housing_top_z - (p.housing_bot_z - p.base_arch_height - p.base_ballast_height), 1),
         },
         "estimated_filament_g": {
-            "PETG_or_PLA_plus": round(total_petg_g, 1),
-            "TPU_85A_incl_4_feet": round(total_tpu_g, 1),
-            "total": round(total_petg_g + total_tpu_g, 1),
+            "PLA_CF": round(total_pla_cf_g, 1),
+            "PLA_Matte": round(total_pla_matte_g, 1),
+            "total": round(total_pla_cf_g + total_pla_matte_g, 1),
         },
         "parts": part_stats,
     }
     report_path = REPO_ROOT / "exports" / "assembly_report.json"
     report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"\nTotal estimated filament: PETG ~{total_petg_g:.1f} g + TPU ~{total_tpu_g:.1f} g = {total_petg_g + total_tpu_g:.1f} g")
-    print(f"Module size: {report['drive_module_envelope_mm']}")
+    print(f"\nTotal estimated filament: PLA-CF ~{total_pla_cf_g:.1f} g + PLA Matte ~{total_pla_matte_g:.1f} g = {total_pla_cf_g + total_pla_matte_g:.1f} g")
     print(f"Saved report to: {report_path}")
 
 

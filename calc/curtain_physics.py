@@ -47,14 +47,14 @@ class DesignInputs:
     drivetrain_efficiency: float = 0.85
     safety_factor_torque: float = 1.5
 
-    # Compression spring (standard off-the-shelf 10 mm OD x 1.2 mm wire x 25 mm free length, SUS304)
-    spring_rate_N_per_mm: float = 3.2
+    # Compression spring (DeviceMart CoreCNT Die Spring CF10-25 Yellow: OD 10mm, ID 5mm, L 25mm, k~3.7 N/mm)
+    spring_rate_N_per_mm: float = 3.7
     spring_free_len_mm: float = 25.0
-    spring_solid_len_mm: float = 11.5
-    thumbscrew_pitch_mm: float = 0.8  # M5 x 0.8
+    spring_solid_len_mm: float = 13.5  # Max safe deflection ~45% (~11.5 mm)
+    thumbscrew_pitch_mm: float = 1.0   # M6 x 1.0
 
     # Anchor / stability parameters
-    base_half_width_mm: float = 60.0  # 120 mm wide anti-tip floor base
+    base_half_width_mm: float = 66.0   # 132 mm wide anti-tip floor base
     base_friction_mu: float = 0.70  # Silicone anti-slip pads on wood/tile
     hanging_cg_offset_mm: float = 80.0  # CG below drive axis with counterweight pod
     hanging_guide_height_mm: float = 36.0
@@ -176,39 +176,39 @@ def run_calculations(inp: DesignInputs) -> dict:
     # Motor candidates comparison (12 V DC metal gearmotors)
     motors = [
         {
-            "model": "JGA25-370 (12V, 77 RPM, Metal Gear + Hall Encoder) [DEFAULT]",
+            "model": "CHR-GM25-370-ABHL (12V, 350 RPM) + 4:1 Printed Gear Stage [ACTIVE DESIGN]",
+            "diameter_mm": 25.0,
+            "length_mm": 58.0,
+            "shaft_dia_mm": 4.0,
+            "rated_rpm": 87.5,         # 350 RPM / 4.0 external gear reduction
+            "rated_torque_Nm": 0.39,   # 0.11 Nm * 4.0 * 0.88 gear efficiency
+            "stall_torque_Nm": 1.83,   # 0.52 Nm * 4.0 * 0.88 gear efficiency
+            "no_load_current_A": 0.12,
+            "rated_current_A": 0.65,
+            "stall_current_A": 1.85,
+            "encoder_ppr_output": 11 * 21.3 * 4.0,  # ~937 PPR per drive roller rev!
+        },
+        {
+            "model": "JGA25-370 (12V, 77 RPM, Direct Drive Option)",
             "diameter_mm": 25.0,
             "length_mm": 54.0,
             "shaft_dia_mm": 4.0,
             "rated_rpm": 77,
-            "rated_torque_Nm": 0.48,  # ~4.9 kgf.cm
-            "stall_torque_Nm": 1.80,  # ~18.4 kgf.cm
+            "rated_torque_Nm": 0.48,
+            "stall_torque_Nm": 1.80,
             "no_load_current_A": 0.10,
             "rated_current_A": 0.65,
             "stall_current_A": 1.80,
-            "encoder_ppr_output": 11 * 78,  # ~858 PPR per output shaft rev
+            "encoder_ppr_output": 11 * 78,
         },
         {
-            "model": "JGA25-370 (12V, 45 RPM, High-Torque + Hall Encoder) [HEAVY CURTAIN]",
-            "diameter_mm": 25.0,
-            "length_mm": 56.0,
-            "shaft_dia_mm": 4.0,
-            "rated_rpm": 45,
-            "rated_torque_Nm": 0.78,  # ~8.0 kgf.cm
-            "stall_torque_Nm": 2.50,  # ~25.5 kgf.cm
-            "no_load_current_A": 0.10,
-            "rated_current_A": 0.65,
-            "stall_current_A": 1.80,
-            "encoder_ppr_output": 11 * 130,
-        },
-        {
-            "model": "JGB37-520 (12V, 60 RPM, Heavy Duty + Hall Encoder) [OPTIONAL]",
+            "model": "JGB37-520 (12V, 60 RPM, Heavy Duty Optional)",
             "diameter_mm": 37.0,
             "length_mm": 64.0,
             "shaft_dia_mm": 6.0,
             "rated_rpm": 60,
-            "rated_torque_Nm": 1.25,  # ~12.7 kgf.cm
-            "stall_torque_Nm": 3.50,  # ~35.7 kgf.cm
+            "rated_torque_Nm": 1.25,
+            "stall_torque_Nm": 3.50,
             "no_load_current_A": 0.15,
             "rated_current_A": 1.00,
             "stall_current_A": 3.20,
@@ -282,11 +282,11 @@ def run_calculations(inp: DesignInputs) -> dict:
         "cord_diameter_torque_envelope": cord_cases,
         "pinch_and_traction_analysis": pinch_analysis,
         "spring_sizing": {
-            "spring_spec": "SUS304 Compression Spring, OD 10mm, Wire 1.2mm, Free Length 25mm, k=3.2 N/mm (Dual parallel option: k_eff=6.4 N/mm)",
+            "spring_spec": "DeviceMart CoreCNT Die Spring CF10-25 Yellow (OD 10mm, ID 5mm, Free Length 25mm, k~3.7 N/mm; Dual parallel k_eff~7.4 N/mm)",
             "usable_stroke_mm": round(usable_spring_stroke_mm, 1),
             "single_spring_max_force_N": round(single_spring_max_N, 1),
             "dual_spring_max_force_N": round(dual_spring_max_N, 1),
-            "recommended_config": "Dual parallel SUS304 springs (2x OD 10mm, k=3.2 N/mm -> k_eff=6.4 N/mm, 0-70 N smooth adjustment with zero binding & symmetric load on carriage)",
+            "recommended_config": "Dual parallel CF10-25 Yellow Die Springs (2x k~3.7 -> k_eff~7.4 N/mm, 0-70 N smooth adjustment with 300k+ cycle life)",
         },
         "motor_candidates": motors,
         "stability_and_anchoring": stability,

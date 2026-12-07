@@ -1,29 +1,25 @@
 /**
- * Universal Smart Curtain Drive Module — ESP32 Firmware
+ * Universal Smart Curtain Drive Module (v2.0) — ESP32 Firmware for DRV8876 + CHR-GM25-370-ABHL (4:1 Geared)
  *
- * Off-the-shelf hardware (minimal/zero soldering via screw terminals):
- *  - ESP32-DevKitC (30/38-pin) on Screw-Terminal Breakout Board
- *  - DRV8871 H-Bridge DC Motor Driver (IN1=GPIO25, IN2=GPIO26)
- *  - INA219 I2C High-Side Current Sensor (SDA=GPIO21, SCL=GPIO22, Addr 0x40)
- *  - JGA25-370 12V 77RPM Metal Gearmotor with Hall Quadrature Encoder (A=GPIO32, B=GPIO33)
- *  - Panel-Mount Manual Tactile Button (GPIO14 -> GND, internal pull-up)
- *  - Status LED (GPIO2 built-in + optional external LED on GPIO27)
- *
- * Features:
- *  - Smartphone Web UI over Wi-Fi (STA + fallback AP "SmartCurtain-AP")
- *  - Open / Close / Stop / Target Percentage Slider (0% - 100%)
- *  - Full Open & Full Close Position Calibration (Manual Set or Gentle Stall Auto-Home)
- *  - Non-volatile NVS Flash storage of positions & limits
- *  - Real-time INA219 overcurrent stall detection + 6 mm tension-relief backoff
- *  - Soft-start / soft-stop PWM ramping to prevent motor-body kick & wobbling
+ * Hardware Architecture (Zero INA219 needed — uses DRV8876 built-in IPROPI current sense!):
+ *  - ESP32-DevKitC (with soldered header pins)
+ *  - DRV8876 Carrier (PH/EN mode):
+ *      EN     = GPIO 25 (20 kHz ultrasonic PWM speed control)
+ *      PH     = GPIO 26 (Direction: HIGH=Close, LOW=Open)
+ *      nSLEEP = GPIO 13 (HIGH=Active, LOW=<1 uA sleep when idle)
+ *      nFAULT = GPIO 14 (Input pull-up, active LOW hardware fault)
+ *      IPROPI = GPIO 34 (ADC1_CH6 analog current feedback -> real-time mA & stall auto-stop!)
+ *  - CHR-GM25-370-ABHL 12V 350RPM + 4:1 Printed Spur Gear Stage (~937 counts/roller rev):
+ *      Hall A = GPIO 32 (3.3V powered!)
+ *      Hall B = GPIO 33
+ *  - Onboard BOOT Button = GPIO 0 | Onboard Status LED = GPIO 2
+ *  - Power: Always-on 12V 2-pin Screw Terminal Block -> DRV8876 VM + Mini-360 5V Buck -> ESP32 5V
  */
 
 #include <Arduino.h>
 #include <WiFi.h>
 #include <WebServer.h>
 #include <Preferences.h>
-#include <Wire.h>
-#include <Adafruit_INA219.h>
 
 // ===================== USER CONFIGURATION =====================
 const char* WIFI_SSID     = "YOUR_WIFI_SSID";
@@ -31,45 +27,44 @@ const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
 const char* AP_SSID       = "SmartCurtain-Setup";
 const char* AP_PASS       = "curtain1234";
 
-// Pin Definitions (matches docs/WIRING_DIAGRAM.md)
-constexpr int PIN_MOTOR_IN1   = 25;   // DRV8871 IN1 (PWM)
-constexpr int PIN_MOTOR_IN2   = 26;   // DRV8871 IN2 (PWM)
-constexpr int PIN_ENC_A       = 32;   // JGA25-370 Hall Encoder A (3.3V powered)
-constexpr int PIN_ENC_B       = 33;   // JGA25-370 Hall Encoder B
-constexpr int PIN_I2C_SDA     = 21;   // INA219 SDA
-constexpr int PIN_I2C_SCL     = 22;   // INA219 SCL
-constexpr int PIN_BTN_MANUAL  = 0;    // ESP32 onboard BOOT button (or optional external button on GPIO14)
-constexpr int PIN_STATUS_LED  = 2;    // ESP32 onboard blue LED (no external LED required)
+// Pin Definitions (matches docs/WIRING_DIAGRAM.md v2.0)
+constexpr int PIN_DRV_EN      = 25;   // DRV8876 EN (20 kHz PWM)
+constexpr int PIN_DRV_PH      = 26;   // DRV8876 PH (Direction)
+constexpr int PIN_DRV_NSLEEP  = 13;   // DRV8876 nSLEEP (HIGH = awake)
+constexpr int PIN_DRV_NFAULT  = 14;   // DRV8876 nFAULT (LOW = fault)
+constexpr int PIN_DRV_IPROPI  = 34;   // DRV8876 IPROPI analog voltage (ADC1_CH6, input-only)
+constexpr int PIN_ENC_A       = 32;   // CHR-GM25-370-ABHL Hall A (3.3V!)
+constexpr int PIN_ENC_B       = 33;   // CHR-GM25-370-ABHL Hall B
+constexpr int PIN_BTN_MANUAL  = 0;    // ESP32 onboard BOOT button
+constexpr int PIN_STATUS_LED  = 2;    // ESP32 onboard blue LED
 
-// Mechanical & Safety Defaults (adjustable via Web UI)
-constexpr float    DRIVE_CIRCUMFERENCE_MM = 86.4f;  // 2*pi*13.75mm (2.5mm cord nominal)
-constexpr float    ENCODER_COUNTS_PER_REV = 858.0f; // JGA25-370 ~11 PPR x 78:1 gearbox
+// Mechanical & DRV8876 IPROPI Defaults (CHR-GM25-370-ABHL 350RPM + 4:1 gear stage)
+constexpr float    DRIVE_CIRCUMFERENCE_MM = 86.4f;  // 2*pi*13.75mm (2.5mm cord)
+constexpr float    ENCODER_COUNTS_PER_REV = 937.0f; // 11 PPR * 21.3 gearbox * 4.0 external gears
 constexpr float    MM_PER_COUNT           = DRIVE_CIRCUMFERENCE_MM / ENCODER_COUNTS_PER_REV;
-constexpr uint32_t INRUSH_BLANKING_MS     = 350;    // Ignore startup current spike
-constexpr uint32_t STALL_HOLD_MS          = 160;    // Continuous overcurrent duration to trip
-constexpr uint32_t ENC_STALL_WINDOW_MS    = 220;    // Encoder stall check window (when INA219 omitted)
-constexpr int32_t  ENC_STALL_MIN_COUNTS   = 6;      // < 0.6 mm travel in 220 ms = mechanical stall
-constexpr int32_t  BACKOFF_COUNTS         = 60;     // ~6 mm reverse relief after stall
-constexpr int      PWM_MAX_DUTY           = 235;    // ~92% max speed for quiet operation
-constexpr int      PWM_CAL_DUTY           = 155;    // Gentle speed for calibration homing
-constexpr int      PWM_RAMP_STEP          = 12;     // Soft-start ramp increment per 20 ms
+// Pololu #4036 DRV8876 has R_IPROPI = 1 kOhm -> V_IPROPI ≈ 1.0 V/A (adjust if your carrier uses a different resistor)
+constexpr float    IPROPI_VOLTS_PER_AMP   = 1.00f;
+constexpr uint32_t INRUSH_BLANKING_MS     = 350;
+constexpr uint32_t STALL_HOLD_MS          = 160;
+constexpr uint32_t ENC_STALL_WINDOW_MS    = 220;
+constexpr int32_t  ENC_STALL_MIN_COUNTS   = 6;
+constexpr int32_t  BACKOFF_COUNTS         = 65;     // ~6 mm reverse relief after stall
+constexpr int      PWM_MAX_DUTY           = 235;
+constexpr int      PWM_CAL_DUTY           = 155;
+constexpr int      PWM_RAMP_STEP          = 12;
 
 // ===================== GLOBAL STATE =====================
 WebServer server(80);
 Preferences prefs;
-Adafruit_INA219 ina219;
-bool inaReady = false;
 
 volatile int32_t encCount = 0;
 int32_t posOpenCounts  = 0;
-int32_t posCloseCounts = 25000;  // ~2.5 m default until calibrated
+int32_t posCloseCounts = 27000;  // ~2.5 m default until calibrated
 int32_t targetCounts   = 0;
-float   stallLimitMa   = 680.0f; // ~38 N tension cap on JGA25-370 12V 77RPM
+float   stallLimitMa   = 700.0f; // ~38 N tension cap on 350RPM + 4:1 gear stage
 
 enum DriveState {
   STATE_IDLE,
-  STATE_MOVING_OPEN,
-  STATE_MOVING_CLOSE,
   STATE_MOVING_TARGET,
   STATE_BACKOFF,
   STATE_CAL_OPEN,
@@ -77,37 +72,46 @@ enum DriveState {
 };
 
 DriveState driveState = STATE_IDLE;
-int        currentPwm = 0;       // Signed PWM (-255..+255)
+int        currentPwm = 0;
 int        targetPwm  = 0;
 uint32_t   moveStartMs = 0;
 uint32_t   overcurrentStartMs = 0;
 float      lastCurrentMa = 0.0f;
-float      lastBusVoltageV = 0.0f;
-String     lastEvent = "Ready";
+String     lastEvent = "Ready (DRV8876 Sleep)";
 int        lastDir = 1;
 
 // ===================== ENCODER ISR =====================
 void IRAM_ATTR isrEncoderA() {
-  if (digitalRead(PIN_ENC_B) == HIGH) {
-    encCount++;
-  } else {
-    encCount--;
-  }
+  if (digitalRead(PIN_ENC_B) == HIGH) encCount++;
+  else encCount--;
 }
 
-// ===================== MOTOR CONTROL =====================
+// ===================== DRV8876 CURRENT SENSE (IPROPI) =====================
+float readMotorCurrentMa() {
+  // Average 8 ADC readings (millivolts via ESP32 calibrated eFuse curve)
+  uint32_t mvSum = 0;
+  for (int i = 0; i < 8; i++) {
+    mvSum += analogReadMilliVolts(PIN_DRV_IPROPI);
+  }
+  float mv = mvSum / 8.0f;
+  // I (mA) = (V_IPROPI_mV) / IPROPI_VOLTS_PER_AMP
+  return mv / IPROPI_VOLTS_PER_AMP;
+}
+
+// ===================== DRV8876 MOTOR CONTROL (PH/EN MODE) =====================
 void applyMotorPwm(int signedDuty) {
   signedDuty = constrain(signedDuty, -255, 255);
   if (signedDuty > 0) {
-    ledcWrite(PIN_MOTOR_IN1, signedDuty);
-    ledcWrite(PIN_MOTOR_IN2, 0);
+    digitalWrite(PIN_DRV_NSLEEP, HIGH);
+    digitalWrite(PIN_DRV_PH, HIGH);
+    ledcWrite(PIN_DRV_EN, signedDuty);
   } else if (signedDuty < 0) {
-    ledcWrite(PIN_MOTOR_IN1, 0);
-    ledcWrite(PIN_MOTOR_IN2, -signedDuty);
+    digitalWrite(PIN_DRV_NSLEEP, HIGH);
+    digitalWrite(PIN_DRV_PH, LOW);
+    ledcWrite(PIN_DRV_EN, -signedDuty);
   } else {
-    // Active electromagnetic brake (DRV8871 IN1=HIGH, IN2=HIGH briefly, then coast)
-    ledcWrite(PIN_MOTOR_IN1, 255);
-    ledcWrite(PIN_MOTOR_IN2, 255);
+    // Active brake (EN=0 while nSLEEP=HIGH brakes in DRV8876 PH/EN mode!)
+    ledcWrite(PIN_DRV_EN, 0);
   }
 }
 
@@ -124,8 +128,8 @@ void loadStateFromNvs() {
   prefs.begin("curtain", true);
   encCount       = prefs.getInt("pos", 0);
   posOpenCounts  = prefs.getInt("open", 0);
-  posCloseCounts = prefs.getInt("close", 25000);
-  stallLimitMa   = prefs.getFloat("stallMa", 680.0f);
+  posCloseCounts = prefs.getInt("close", 27000);
+  stallLimitMa   = prefs.getFloat("stallMa", 700.0f);
   prefs.end();
 }
 
@@ -134,9 +138,8 @@ void stopMotor(const String& reason) {
   currentPwm = 0;
   applyMotorPwm(0);
   delay(40);
-  // Release to coast after braking so motor stays cool & zero quiescent current
-  ledcWrite(PIN_MOTOR_IN1, 0);
-  ledcWrite(PIN_MOTOR_IN2, 0);
+  // Put DRV8876 into ultra-low-power sleep (<1 uA) when idle!
+  digitalWrite(PIN_DRV_NSLEEP, LOW);
   driveState = STATE_IDLE;
   overcurrentStartMs = 0;
   lastEvent = reason;
@@ -145,6 +148,8 @@ void stopMotor(const String& reason) {
 }
 
 void startMove(DriveState newState, int pwmCmd, const String& label) {
+  digitalWrite(PIN_DRV_NSLEEP, HIGH);
+  delay(2);  // DRV8876 wake-up time (~1 ms max)
   driveState = newState;
   targetPwm = pwmCmd;
   moveStartMs = millis();
@@ -163,7 +168,7 @@ void triggerStallBackoff(const String& reason) {
   targetPwm = dirBack * PWM_CAL_DUTY;
   currentPwm = targetPwm;
   moveStartMs = millis();
-  lastEvent = reason + " (tension relief backoff)";
+  lastEvent = reason + " (tension relief)";
 }
 
 float getPercentClosed() {
@@ -179,7 +184,7 @@ const char HTML_PAGE[] PROGMEM = R"rawliteral(
 <html lang="ko">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Smart Curtain Controller</title>
+<title>Smart Curtain Controller v2.0</title>
 <style>
   body{font-family:system-ui,sans-serif;max-width:440px;margin:24px auto;padding:0 16px;background:#0f172a;color:#e2e8f0}
   .card{background:#1e293b;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -194,12 +199,11 @@ const char HTML_PAGE[] PROGMEM = R"rawliteral(
 </head>
 <body>
   <div class="card">
-    <h1>범용 스마트 커튼 드라이브</h1>
+    <h1>스마트 커튼 드라이브 (DRV8876)</h1>
     <div class="stat">
       <div>위치: <span class="val" id="pct">--%</span></div>
-      <div>전류: <span class="val" id="cur">-- mA</span></div>
-      <div>전압: <span class="val" id="volt">-- V</span></div>
-      <div>상태: <span id="evt">Loading...</span></div>
+      <div>전류(IPROPI): <span class="val" id="cur">-- mA</span></div>
+      <div style="grid-column:span 2">상태: <span id="evt">Loading...</span></div>
     </div>
     <div class="row">
       <button class="open" onclick="cmd('/open')">열기 (0%)</button>
@@ -218,8 +222,8 @@ const char HTML_PAGE[] PROGMEM = R"rawliteral(
     <div class="row">
       <button class="sec" onclick="cmd('/auto_cal')">자동 엔드스톱 보정</button>
     </div>
-    <label style="display:block;margin-top:14px">과부하 정지 전류 (mA): <b id="limv">680</b></label>
-    <input type="range" min="300" max="1500" step="20" value="680" id="lim" oninput="limv.textContent=this.value" onchange="cmd('/set_limit?ma='+this.value)">
+    <label style="display:block;margin-top:14px">과부하 정지 전류 (mA): <b id="limv">700</b></label>
+    <input type="range" min="300" max="1500" step="20" value="700" id="lim" oninput="limv.textContent=this.value" onchange="cmd('/set_limit?ma='+this.value)">
   </div>
 <script>
 function cmd(u){fetch(u).then(()=>poll());}
@@ -227,7 +231,6 @@ function poll(){
   fetch('/status').then(r=>r.json()).then(d=>{
     pct.textContent=d.pct.toFixed(1)+'%';
     cur.textContent=d.current_ma.toFixed(0)+' mA';
-    volt.textContent=d.voltage_v.toFixed(2)+' V';
     evt.textContent=d.event;
     lim.value=d.stall_limit_ma; limv.textContent=d.stall_limit_ma;
   }).catch(()=>{});
@@ -245,7 +248,6 @@ void setupRoutes() {
     json += "\"pct\":" + String(getPercentClosed(), 1) + ",";
     json += "\"counts\":" + String(encCount) + ",";
     json += "\"current_ma\":" + String(lastCurrentMa, 1) + ",";
-    json += "\"voltage_v\":" + String(lastBusVoltageV, 2) + ",";
     json += "\"stall_limit_ma\":" + String((int)stallLimitMa) + ",";
     json += "\"event\":\"" + lastEvent + "\"}";
     server.send(200, "application/json", json);
@@ -311,40 +313,34 @@ void setupRoutes() {
 // ===================== SETUP & LOOP =====================
 void setup() {
   Serial.begin(115200);
+  pinMode(PIN_DRV_PH, OUTPUT);
+  pinMode(PIN_DRV_NSLEEP, OUTPUT);
+  pinMode(PIN_DRV_NFAULT, INPUT_PULLUP);
   pinMode(PIN_ENC_A, INPUT_PULLUP);
   pinMode(PIN_ENC_B, INPUT_PULLUP);
   pinMode(PIN_BTN_MANUAL, INPUT_PULLUP);
   pinMode(PIN_STATUS_LED, OUTPUT);
 
-  // ESP32 Arduino Core 3.x LEDC PWM setup (20 kHz ultrasonic -> silent motor!)
-  ledcAttach(PIN_MOTOR_IN1, 20000, 8);
-  ledcAttach(PIN_MOTOR_IN2, 20000, 8);
-  ledcWrite(PIN_MOTOR_IN1, 0);
-  ledcWrite(PIN_MOTOR_IN2, 0);
+  digitalWrite(PIN_DRV_NSLEEP, LOW);  // Start asleep
+  analogReadResolution(12);
+  analogSetPinAttenuation(PIN_DRV_IPROPI, ADC_11db);  // Full 0..3.3V sensing range
+
+  // 20 kHz ultrasonic PWM on DRV8876 EN pin (silent operation!)
+  ledcAttach(PIN_DRV_EN, 20000, 8);
+  ledcWrite(PIN_DRV_EN, 0);
 
   attachInterrupt(digitalPinToInterrupt(PIN_ENC_A), isrEncoderA, RISING);
-
-  Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
-  inaReady = ina219.begin();
-  if (inaReady) {
-    ina219.setCalibration_32V_2A();
-  }
-
   loadStateFromNvs();
 
   WiFi.mode(WIFI_AP_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   uint32_t t0 = millis();
-  while (WiFi.status() != WL_CONNECTED && millis() - t0 < 8000) {
-    delay(250);
-  }
+  while (WiFi.status() != WL_CONNECTED && millis() - t0 < 8000) delay(250);
   if (WiFi.status() != WL_CONNECTED) {
     WiFi.softAP(AP_SSID, AP_PASS);
-    Serial.print("AP Mode IP: ");
-    Serial.println(WiFi.softAPIP());
+    Serial.print("AP Mode IP: "); Serial.println(WiFi.softAPIP());
   } else {
-    Serial.print("Wi-Fi IP: ");
-    Serial.println(WiFi.localIP());
+    Serial.print("Wi-Fi IP: "); Serial.println(WiFi.localIP());
   }
 
   setupRoutes();
@@ -353,24 +349,22 @@ void setup() {
 
 void loop() {
   static uint32_t lastTickMs = 0;
-  static bool btnPrev = HIGH;
+  static uint32_t lastEncCheckMs = 0;
+  static int32_t  lastEncCheckCount = 0;
+  static bool     btnPrev = HIGH;
   static uint32_t btnDownMs = 0;
 
   server.handleClient();
 
-  // Rear manual tactile button handling
+  // Onboard BOOT button manual toggle
   bool btnNow = digitalRead(PIN_BTN_MANUAL);
-  if (btnPrev == HIGH && btnNow == LOW) {
-    btnDownMs = millis();
-  } else if (btnPrev == LOW && btnNow == HIGH) {
+  if (btnPrev == HIGH && btnNow == LOW) btnDownMs = millis();
+  else if (btnPrev == LOW && btnNow == HIGH) {
     uint32_t held = millis() - btnDownMs;
-    if (held > 3000) {
-      startMove(STATE_CAL_OPEN, -PWM_CAL_DUTY, "Button: Auto-Calibrating");
-    } else if (held > 50) {
-      if (driveState != STATE_IDLE) {
-        stopMotor("Button: Stopped");
-      } else {
-        // Toggle Open / Close based on current position
+    if (held > 3000) startMove(STATE_CAL_OPEN, -PWM_CAL_DUTY, "Button: Auto-Calibrating");
+    else if (held > 50) {
+      if (driveState != STATE_IDLE) stopMotor("Button: Stopped");
+      else {
         bool goClose = (getPercentClosed() < 50.0f);
         targetCounts = goClose ? posCloseCounts : posOpenCounts;
         startMove(STATE_MOVING_TARGET, (targetCounts > encCount) ? PWM_MAX_DUTY : -PWM_MAX_DUTY,
@@ -380,25 +374,28 @@ void loop() {
   }
   btnPrev = btnNow;
 
-  // 50 Hz control & safety telemetry loop
+  // 50 Hz control & safety loop
   uint32_t now = millis();
   if (now - lastTickMs < 20) return;
   lastTickMs = now;
 
-  if (inaReady) {
-    lastCurrentMa = fabsf(ina219.getCurrent_mA());
-    lastBusVoltageV = ina219.getBusVoltage_V();
+  if (driveState == STATE_IDLE) {
+    lastCurrentMa = 0.0f;
+    return;
   }
 
-  if (driveState == STATE_IDLE) return;
-
-  // Soft-start PWM ramping
-  if (currentPwm < targetPwm) {
-    currentPwm = min(targetPwm, currentPwm + PWM_RAMP_STEP);
-  } else if (currentPwm > targetPwm) {
-    currentPwm = max(targetPwm, currentPwm - PWM_RAMP_STEP);
+  // Hardware nFAULT immediate emergency trip
+  if (digitalRead(PIN_DRV_NFAULT) == LOW) {
+    stopMotor("DRV8876 Hardware nFAULT!");
+    return;
   }
+
+  // Soft-start PWM ramp
+  if (currentPwm < targetPwm) currentPwm = min(targetPwm, currentPwm + PWM_RAMP_STEP);
+  else if (currentPwm > targetPwm) currentPwm = max(targetPwm, currentPwm - PWM_RAMP_STEP);
   applyMotorPwm(currentPwm);
+
+  lastCurrentMa = readMotorCurrentMa();
 
   // Target arrival check
   if (driveState == STATE_MOVING_TARGET || driveState == STATE_BACKOFF) {
@@ -410,34 +407,33 @@ void loop() {
     }
   }
 
-  // Overcurrent / Stall Protection:
-  // Mode A: INA219 high-side current threshold (if optional INA219 is installed)
-  // Mode B: Hall Encoder velocity-drop stall detection (works with ZERO extra sensors!)
-  static uint32_t lastEncCheckMs = 0;
-  static int32_t  lastEncCheckCount = 0;
-
+  // Dual-Layer Stall / Overcurrent Protection (DRV8876 IPROPI + Hall Encoder velocity check)
   if (driveState != STATE_BACKOFF && (now - moveStartMs > INRUSH_BLANKING_MS)) {
     bool stalled = false;
+    String stallSrc = "";
 
-    if (inaReady) {
-      float activeThreshold = (driveState == STATE_CAL_OPEN || driveState == STATE_CAL_CLOSE)
-                                  ? (stallLimitMa * 0.78f)
-                                  : stallLimitMa;
-      if (lastCurrentMa >= activeThreshold) {
-        if (overcurrentStartMs == 0) overcurrentStartMs = now;
-        if (now - overcurrentStartMs >= STALL_HOLD_MS) stalled = true;
-      } else {
-        overcurrentStartMs = 0;
+    // Layer 1: DRV8876 IPROPI analog current threshold
+    float activeThreshold = (driveState == STATE_CAL_OPEN || driveState == STATE_CAL_CLOSE)
+                                ? (stallLimitMa * 0.78f)
+                                : stallLimitMa;
+    if (lastCurrentMa >= activeThreshold) {
+      if (overcurrentStartMs == 0) overcurrentStartMs = now;
+      if (now - overcurrentStartMs >= STALL_HOLD_MS) {
+        stalled = true;
+        stallSrc = "IPROPI overcurrent stop";
       }
+    } else {
+      overcurrentStartMs = 0;
     }
 
-    // Always active as primary (when no INA219) or backup safety: encoder stall check
+    // Layer 2: Hall Encoder mechanical stall detection
     if (now - lastEncCheckMs >= ENC_STALL_WINDOW_MS) {
       int32_t delta = abs(encCount - lastEncCheckCount);
       lastEncCheckMs = now;
       lastEncCheckCount = encCount;
       if (abs(currentPwm) >= PWM_CAL_DUTY && delta < ENC_STALL_MIN_COUNTS) {
         stalled = true;
+        if (stallSrc.isEmpty()) stallSrc = "Encoder stall stop";
       }
     }
 
@@ -453,7 +449,7 @@ void loop() {
         saveStateToNvs();
         triggerStallBackoff("Auto-Cal complete");
       } else {
-        triggerStallBackoff(inaReady ? "Overcurrent stall stop" : "Encoder stall stop");
+        triggerStallBackoff(stallSrc);
       }
     }
   } else {

@@ -158,10 +158,10 @@ def build_spring_yoke(p: CurtainParams = DEFAULT_PARAMS, yoke_z: float = -47.2) 
         with Locations((0, y_mid, yoke_z)):
             Box(yoke_w, yoke_d, yoke_h)
 
-        # Twin upward locating bosses (Ø7.2 mm, 4 mm tall) centering the two Ø10 mm springs (ID ~7.6 mm)
+        # Twin upward locating bosses (Ø4.4 mm, 4 mm tall) centering CF10-25 yellow die springs (ID 5.0 mm!)
         for x_sign in (-1, 1):
             with Locations((x_sign * p.spring_x_offset, y_mid, yoke_z + yoke_h / 2.0 + 2.0)):
-                Cylinder(radius=3.5, height=4.0)
+                Cylinder(radius=p.spring_boss_dia / 2.0, height=4.0)
 
         # Central thrust dimple on underside for the tip of the M6 tension screw
         with Locations((0, y_mid, yoke_z - yoke_h / 2.0 + 1.0)):

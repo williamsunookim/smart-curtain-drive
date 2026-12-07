@@ -1,18 +1,17 @@
 """
-Drive Roller Assembly:
-1. Rigid PETG/PLA Hub (D-shaft fit + M3 set-screw collar + front 608ZZ journal + 6 anti-slip spline keys)
-2. Replaceable Shore 85A TPU / Silicone Tire (shallow 120-deg V-cradle + 24 axial micro-traction ribs)
-
-Coordinate Frame:
-- Centered at (0, 0, 0), rotational axis along Y.
-- Tire spans Y in [-roller_width/2, +roller_width/2].
-- Rear set-screw collar extends toward +Y (toward motor bulkhead).
-- Front outboard Ø8 mm journal extends toward -Y (into Front Safety Cover 608ZZ bearing).
+Drive Roller Assembly (v2.0 — 4:1 Geared Drive Shaft Architecture):
+1. Rigid PETG Hub (`drive_roller_hub`):
+   - Clamps onto a unified M5x45 mm steel drive shaft riding in 2x 625ZZ bearings
+     (front bearing in Front Safety Cover + rear bearing in Gearbox Motor Plate).
+   - Integral 10 mm Hexagonal Rear Drive Sleeve extends through Bulkhead 1 (+11.8..+15.8)
+     directly into the 48T Driven Gear (+16.8..+23.8) for zero-slip, high-torque coupling!
+   - 6 axial spline keys lock the replaceable Shore 85A TPU V-cradle tire.
+2. Replaceable Shore 85A TPU Tire (`drive_roller_tire_tpu`):
+   - Shallow 120-deg V-cradle (depth 1.5 mm, mouth ~5.8 mm) + 24 axial micro-traction ribs.
 """
 
 from __future__ import annotations
 
-import math
 from build123d import (
     Align,
     Axis,
@@ -27,10 +26,8 @@ from build123d import (
     PolarLocations,
     Polyline,
     RegularPolygon,
-    Rot,
     Solid,
     extrude,
-    fillet,
     make_face,
     revolve,
 )
@@ -38,71 +35,47 @@ from build123d import (
 from params import CurtainParams, DEFAULT_PARAMS
 
 
-def _d_shaft_bore_sketch(shaft_dia: float, d_flat: float, tol: float = 0.18):
-    """Return a closed BuildSketch wire/face for a D-shaft hole in the local XY plane."""
-    r = (shaft_dia + tol) / 2.0
-    # Distance from center to flat face
-    flat_offset = d_flat - shaft_dia / 2.0 + tol / 2.0
-    with BuildSketch() as sk:
-        with BuildLine():
-            # Circle cut by flat at +X = flat_offset
-            pass
-    return r, flat_offset
-
-
 def build_drive_roller_hub(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
-    """Build rigid PETG drive roller hub centered at origin, axis along Y."""
-    w = p.roller_width
-    hub_r = p.drive_hub_od / 2.0
-    collar_len = 4.2
-    collar_r = 7.5
-    shaft_r = (p.motor.shaft_dia + 0.18) / 2.0
-    flat_offset = p.motor.shaft_d_flat - p.motor.shaft_dia / 2.0 + 0.10
+    """
+    Build rigid PETG drive roller hub with integral 10 mm hex rear shaft extension
+    connecting directly into `gear_driven_48t`. Centered at (0, 0, 0), axis along Y.
+    """
+    w = p.roller_width  # 12.0 mm (Y = -6.0 to +6.0)
+    hub_r = p.drive_hub_od / 2.0  # 10.0 mm
+    # Rear hex sleeve spans from Y = +6.0 all the way through Bulkhead 1 (+11.8..+15.8)
+    # into the 48T gear (+16.8..+23.8) -> ends at Y = +24.0 (0.8 mm clear of gearbox_plate front at +24.8!)
+    hex_start_z = w / 2.0          # +6.0 in local Z (becomes +Y)
+    hex_end_z = p.gear_y_mid + p.gear_width / 2.0 + 0.1  # +23.9
+    hex_len = hex_end_z - hex_start_z  # 17.9 mm
+
+    # Front spacer boss extending from Y = -6.0 to -7.2 (0.1 mm clean clearance to front 625ZZ at -7.3)
+    front_shim_len = 1.2
 
     with BuildPart() as part:
-        # Main cylindrical hub core (built along Z then rotated to Y)
+        # 1. Main cylindrical hub core (built along Z then rotated -90 around X so +Z -> +Y)
         Cylinder(radius=hub_r, height=w, align=(Align.CENTER, Align.CENTER, Align.CENTER))
 
-        # 6 axial spline keys around outer circumference to prevent TPU tire slip
+        # 2. 6 axial spline keys preventing TPU tire circumferential slip
         with PolarLocations(radius=hub_r, count=6):
             Box(1.8, 2.2, w - 0.8, align=(Align.CENTER, Align.CENTER, Align.CENTER))
 
-        # Rear motor-side set-screw collar (+Z before rotation -> +Y after rotation)
-        with Locations((0, 0, w / 2.0 + collar_len / 2.0)):
-            Cylinder(radius=collar_r, height=collar_len)
+        # 3. Front inner-race spacer boss (Ø8.4 mm, touches 625ZZ inner race without rubbing outer race!)
+        with Locations((0, 0, -(w / 2.0 + front_shim_len / 2.0))):
+            Cylinder(radius=4.2, height=front_shim_len)
 
-        # Front outboard support shaft (-Z before rotation -> -Y after rotation)
-        # Mates cleanly into 608ZZ bearing (ID 8 mm) in Front Safety Cover
-        outboard_r = (p.drive_outboard_shaft_dia - 0.10) / 2.0
-        with Locations((0, 0, -(w / 2.0 + p.drive_outboard_shaft_len / 2.0))):
-            Cylinder(radius=outboard_r, height=p.drive_outboard_shaft_len)
+        # 4. Rear 10 mm Hexagonal Drive Sleeve coupling Drive Roller <-> 48T Driven Gear
+        with BuildSketch(Plane.XY.offset(hex_start_z)):
+            RegularPolygon(radius=p.drive_hex_af / 1.73205, side_count=6)
+        extrude(amount=hex_len)
 
-        # Motor D-shaft bore from rear end into hub center
-        bore_depth = w / 2.0 + collar_len + 2.5
-        with Locations((0, 0, w / 2.0 + collar_len - bore_depth / 2.0)):
-            Cylinder(radius=shaft_r, height=bore_depth, mode=Mode.SUBTRACT)
-            # Add back D-flat key segment inside the bore
-            d_pad_thick = shaft_r - flat_offset
-            if d_pad_thick > 0.1:
-                with Locations((flat_offset + d_pad_thick / 2.0, 0, 0)):
-                    Box(d_pad_thick + 0.4, shaft_r * 2.0, bore_depth, mode=Mode.ADD)
-                # Trim anything outside cylinder bore radius cleanly by intersecting bore pad?
-                # Better: keep flat pad inside hub radius (hub_r > shaft_r, so it's safely inside)
-
-        # Radial M3 set-screw hole on the flat side (+X) in the rear collar
-        with Locations((collar_r / 2.0, 0, w / 2.0 + collar_len / 2.0)):
+        # 5. Central M5 steel bolt through-bore drilled 100% through roller hub + full hex sleeve!
+        with Locations((0, 0, (hex_end_z - (w / 2.0 + front_shim_len)) / 2.0)):
             Cylinder(
-                radius=1.45,  # Self-tapping M3 or tap-ready bore into captive nut
-                height=collar_r + 2.0,
-                rotation=(0, 90, 0),
+                radius=(p.drive_shaft_dia + 0.30) / 2.0,
+                height=w + hex_len + front_shim_len + 6.0,
                 mode=Mode.SUBTRACT,
             )
 
-        # Captive M3 hex nut slot in rear collar on +X side
-        with Locations((shaft_r + 2.3, 0, w / 2.0 + collar_len / 2.0)):
-            Box(2.6, 5.8, collar_len + 0.2, mode=Mode.SUBTRACT)
-
-    # Rotate so local +Z becomes world +Y (motor side = +Y, front cover = -Y)
     solid = part.part.rotate(Axis.X, -90)
     solid.label = "drive_roller_hub"
     return solid
@@ -111,18 +84,16 @@ def build_drive_roller_hub(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
 def build_drive_roller_tire(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
     """
     Build Shore 85A TPU / Silicone replaceable drive tire.
-    Features a shallow 120-deg V-cradle (depth 1.5 mm, mouth ~5.8 mm) so cords from
-    1 mm to 5 mm center naturally, plus 24 axial micro-traction grooves for slippery Dyneema.
+    Features a shallow 120-deg V-cradle (depth 1.5 mm, mouth ~5.8 mm) + 24 axial traction flutes.
     """
     w = p.roller_width
     r_outer = p.drive_od / 2.0
     r_root = p.drive_root_radius
-    r_inner = p.drive_hub_od / 2.0 + 0.05  # Snug interference fit on PETG hub
+    r_inner = p.drive_hub_od / 2.0 + 0.05
     half_mouth = p.drive_groove_top_width / 2.0
     root_flat_half = 0.35
 
     with BuildPart() as part:
-        # Revolve cross-section in XZ plane around Z axis
         with BuildSketch(Plane.XZ):
             with BuildLine():
                 pts = [
@@ -142,11 +113,11 @@ def build_drive_roller_tire(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
             make_face()
         revolve(axis=Axis.Z, revolution_arc=360)
 
-        # Cut internal mating spline channels (6x) matching hub keys
+        # Internal mating spline channels (6x)
         with PolarLocations(radius=r_inner, count=6):
             Box(2.1, 2.5, w + 1.0, align=(Align.CENTER, Align.CENTER, Align.CENTER), mode=Mode.SUBTRACT)
 
-        # Cut 24 shallow axial micro-traction flutes across the V-cradle for high grip on Dyneema
+        # 24 axial micro-traction flutes across V-cradle for slippery Dyneema
         with PolarLocations(radius=r_root + 0.45, count=24):
             Cylinder(
                 radius=0.55,

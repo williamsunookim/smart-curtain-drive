@@ -1,148 +1,148 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" width="1120" height="650" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
   <defs>
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
       <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.10"/>
     </filter>
   </defs>
 
-  <rect width="1120" height="640" fill="#f8fafc"/>
-  <rect x="16" y="16" width="1088" height="608" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="1120" height="650" fill="#f8fafc"/>
+  <rect x="16" y="16" width="1088" height="618" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 
   <!-- Header -->
   <rect x="16" y="16" width="1088" height="62" rx="14" fill="#0f172a"/>
   <rect x="16" y="62" width="1088" height="16" fill="#0f172a"/>
-  <text x="42" y="45" fill="#ffffff" font-size="19.5" font-weight="700">Universal Smart Curtain Drive — Minimal Direct-Solder Wiring Diagram</text>
-  <text x="42" y="66" fill="#94a3b8" font-size="12.5">Only 4 Core Electronic Modules (ESP32 + DRV8871 + Mini-360 Buck + JGA25-370 Encoder) · No Shield / No WAGO / INA219 Optional</text>
+  <text x="42" y="45" fill="#ffffff" font-size="19.5" font-weight="700">Universal Smart Curtain Drive v2.0 — DRV8876 + 12V Terminal Block Wiring</text>
+  <text x="42" y="66" fill="#94a3b8" font-size="12.5">CHR-GM25-370-ABHL (350RPM + 4:1 Gear) · DRV8876 Built-in IPROPI Current Sense (No INA219 Needed!) · Pinned ESP32</text>
 
-  <!-- BLOCK 1: 12V POWER -->
+  <!-- BLOCK 1: 12V 2-PIN TERMINAL BLOCK -->
   <g filter="url(#shadow)">
-    <rect x="44" y="114" width="225" height="134" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
-    <rect x="44" y="114" width="225" height="28" rx="10" fill="#dc2626"/>
-    <rect x="44" y="132" width="225" height="10" fill="#dc2626"/>
-    <text x="156" y="133" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">12V POWER INPUT</text>
-    <text x="60" y="164" fill="#1e293b" font-size="12" font-weight="600">Wired (Reuse Existing):</text>
-    <text x="60" y="180" fill="#475569" font-size="11.5">12V 2A Adapter (strip &amp; solder)</text>
-    <text x="60" y="204" fill="#1e293b" font-size="12" font-weight="600">Optional Battery:</text>
-    <text x="60" y="220" fill="#475569" font-size="11.5">3S 11.1V 18650 Pack (w/ BMS)</text>
+    <rect x="44" y="114" width="230" height="134" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2"/>
+    <rect x="44" y="114" width="230" height="28" rx="10" fill="#15803d"/>
+    <rect x="44" y="132" width="230" height="10" fill="#15803d"/>
+    <text x="159" y="133" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">12V 2-PIN TERMINAL BLOCK</text>
+    <text x="60" y="164" fill="#dc2626" font-size="12" font-weight="700">Pin 1 (+12V) — Always-On Input</text>
+    <text x="60" y="186" fill="#1e293b" font-size="12" font-weight="700">Pin 2 (GND)  — Common Return</text>
+    <text x="60" y="212" fill="#475569" font-size="11">KF301 5.08mm pitch · Flush at rear</text>
+    <text x="60" y="228" fill="#475569" font-size="11">cover cutout (12V 2A DC or 3S Pack)</text>
   </g>
 
-  <!-- BLOCK 2: OPTIONAL INA219 (Dashed) -->
-  <g>
-    <rect x="360" y="114" width="250" height="114" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,4"/>
-    <text x="485" y="138" text-anchor="middle" fill="#475569" font-size="12.5" font-weight="700">[OPTIONAL] INA219 Sensor</text>
-    <text x="378" y="160" fill="#64748b" font-size="11">Not required! Skip &amp; solder +12V straight</text>
-    <text x="378" y="176" fill="#64748b" font-size="11">to DRV8871 VM (encoder stall auto-stops).</text>
-    <text x="378" y="198" fill="#475569" font-size="10.5">If installed: VIN+←12V, VIN-→VM,</text>
-    <text x="378" y="214" fill="#475569" font-size="10.5">SDA→GPIO21, SCL→GPIO22, VCC→3V3</text>
+  <!-- BLOCK 2: MINI-360 / MP1584 BUCK -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="308" width="230" height="126" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <rect x="44" y="308" width="230" height="28" rx="10" fill="#d97706"/>
+    <rect x="44" y="326" width="230" height="10" fill="#d97706"/>
+    <text x="159" y="327" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Mini-360 / MP1584 Buck (5V)</text>
+    <text x="60" y="358" fill="#dc2626" font-size="11.5" font-weight="700">IN+ ← +12V Splice</text>
+    <text x="60" y="378" fill="#1e293b" font-size="11.5" font-weight="700">IN- / OUT- ← Common GND</text>
+    <text x="60" y="398" fill="#d97706" font-size="11.5" font-weight="700">OUT+ (5.0V) → ESP32 5V/VIN</text>
+    <text x="60" y="420" fill="#b45309" font-size="10.5" font-weight="600">Set 5.0V with multimeter BEFORE wiring!</text>
   </g>
 
-  <!-- BLOCK 3: DRV8871 -->
+  <!-- BLOCK 3: DRV8876 MOTOR DRIVER -->
   <g filter="url(#shadow)">
-    <rect x="740" y="114" width="320" height="150" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-    <rect x="740" y="114" width="320" height="28" rx="10" fill="#1d4ed8"/>
-    <rect x="740" y="132" width="320" height="10" fill="#1d4ed8"/>
-    <text x="900" y="133" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">DRV8871 H-Bridge Driver (3.6A)</text>
-    <text x="758" y="164" fill="#dc2626" font-size="11.5" font-weight="700">VM  ← +12V (direct solder)</text>
-    <text x="758" y="183" fill="#1e293b" font-size="11.5" font-weight="700">GND ← Common GND</text>
-    <text x="758" y="204" fill="#7c3aed" font-size="11.5" font-weight="600">IN1 ← ESP32 GPIO25 (20 kHz PWM)</text>
-    <text x="758" y="222" fill="#7c3aed" font-size="11.5" font-weight="600">IN2 ← ESP32 GPIO26 (20 kHz PWM)</text>
-    <text x="758" y="244" fill="#0f766e" font-size="11.5" font-weight="700">OUT1 / OUT2 → Motor M+ / M-</text>
-    <text x="758" y="258" fill="#475569" font-size="10.2">Tip: Replace R_LIM with 68kΩ for ~0.94A HW torque cap</text>
+    <rect x="720" y="106" width="348" height="196" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+    <rect x="720" y="106" width="348" height="28" rx="10" fill="#1d4ed8"/>
+    <rect x="720" y="124" width="348" height="10" fill="#1d4ed8"/>
+    <text x="894" y="125" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">DRV8876 Carrier (15.2 x 17.8 mm · PH/EN)</text>
+    <text x="738" y="156" fill="#dc2626" font-size="11.5" font-weight="700">VIN ← +12V (Reverse-Voltage Protected)</text>
+    <text x="738" y="175" fill="#1e293b" font-size="11.5" font-weight="700">GND ← Common GND</text>
+    <text x="738" y="196" fill="#7c3aed" font-size="11.5" font-weight="600">EN ← GPIO25 (20 kHz PWM)  |  PH ← GPIO26</text>
+    <text x="738" y="215" fill="#7c3aed" font-size="11.5" font-weight="600">nSLEEP ← GPIO13 (&lt;1µA)    |  nFAULT → GPIO14</text>
+    <text x="738" y="236" fill="#be185d" font-size="11.5" font-weight="700">IPROPI → ESP32 GPIO34 (ADC ~1.0 V/A Current!)</text>
+    <line x1="736" y1="248" x2="1050" y2="248" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="738" y="268" fill="#0f766e" font-size="11.5" font-weight="700">OUT1 / OUT2 → Motor M+ (Red) / M- (White)</text>
+    <text x="738" y="288" fill="#475569" font-size="10.5">Built-in current mirror eliminates external INA219 sensor!</text>
   </g>
 
-  <!-- BLOCK 4: MINI-360 / MP1584 BUCK -->
+  <!-- BLOCK 4: ESP32-DEVKITC (PINNED) -->
   <g filter="url(#shadow)">
-    <rect x="44" y="316" width="225" height="122" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-    <rect x="44" y="316" width="225" height="28" rx="10" fill="#d97706"/>
-    <rect x="44" y="334" width="225" height="10" fill="#d97706"/>
-    <text x="156" y="335" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Mini-360 / MP1584 Buck</text>
-    <text x="60" y="365" fill="#dc2626" font-size="11.5" font-weight="700">IN+ ← +12V Splice</text>
-    <text x="60" y="384" fill="#1e293b" font-size="11.5" font-weight="700">IN- / OUT- ← Common GND</text>
-    <text x="60" y="404" fill="#d97706" font-size="11.5" font-weight="700">OUT+ (5.0V) → ESP32 5V</text>
-    <text x="60" y="424" fill="#b45309" font-size="10.5" font-weight="600">Verify 5.0V BEFORE soldering ESP32!</text>
+    <rect x="335" y="268" width="330" height="260" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2"/>
+    <rect x="335" y="268" width="330" height="32" rx="12" fill="#15803d"/>
+    <rect x="335" y="290" width="330" height="10" fill="#15803d"/>
+    <text x="500" y="289" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">ESP32-DevKitC (Soldered Pins Facing UP)</text>
+
+    <text x="352" y="326" fill="#d97706" font-size="11.8" font-weight="700">5V / VIN</text>
+    <text x="438" y="326" fill="#475569" font-size="11.2">← Buck 5.0V OUT+</text>
+
+    <text x="352" y="349" fill="#1e293b" font-size="11.8" font-weight="700">GND</text>
+    <text x="438" y="349" fill="#475569" font-size="11.2">← Common GND</text>
+
+    <text x="352" y="372" fill="#15803d" font-size="11.8" font-weight="700">3V3 OUT</text>
+    <text x="438" y="372" fill="#475569" font-size="11.2">→ Hall Encoder VCC (3.3V!)</text>
+
+    <text x="352" y="400" fill="#7c3aed" font-size="11.8" font-weight="700">GPIO 25 / 26</text>
+    <text x="452" y="400" fill="#475569" font-size="11.2">→ DRV8876 EN / PH</text>
+
+    <text x="352" y="423" fill="#7c3aed" font-size="11.8" font-weight="700">GPIO 13 / 14</text>
+    <text x="452" y="423" fill="#475569" font-size="11.2">→ nSLEEP  /  ← nFAULT</text>
+
+    <text x="352" y="446" fill="#be185d" font-size="11.8" font-weight="700">GPIO 34 (ADC)</text>
+    <text x="452" y="446" fill="#475569" font-size="11.2">← DRV8876 IPROPI</text>
+
+    <text x="352" y="474" fill="#0284c7" font-size="11.8" font-weight="700">GPIO 32 / 33</text>
+    <text x="452" y="474" fill="#475569" font-size="11.2">← Hall Encoder A / B</text>
+
+    <text x="352" y="502" fill="#166534" font-size="11" font-weight="600">52.8 mm tall bay · Dupont plugs + wire headroom</text>
+    <text x="352" y="518" fill="#475569" font-size="10.5">USB-C aligned with left side window · Onboard LED(2)/BOOT(0)</text>
   </g>
 
-  <!-- BLOCK 5: ESP32-DEVKITC -->
+  <!-- BLOCK 5: CHR-GM25-370-ABHL MOTOR -->
   <g filter="url(#shadow)">
-    <rect x="350" y="294" width="310" height="218" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2"/>
-    <rect x="350" y="294" width="310" height="32" rx="12" fill="#15803d"/>
-    <rect x="350" y="316" width="310" height="10" fill="#15803d"/>
-    <text x="505" y="315" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">ESP32-DevKitC (Direct Solder)</text>
-
-    <text x="368" y="352" fill="#d97706" font-size="12" font-weight="700">5V / VIN</text>
-    <text x="442" y="352" fill="#475569" font-size="11.5">← Buck 5.0V OUT+</text>
-
-    <text x="368" y="376" fill="#1e293b" font-size="12" font-weight="700">GND</text>
-    <text x="442" y="376" fill="#475569" font-size="11.5">← Common GND</text>
-
-    <text x="368" y="400" fill="#15803d" font-size="12" font-weight="700">3V3 OUT</text>
-    <text x="442" y="400" fill="#475569" font-size="11.5">→ Motor Hall Enc VCC</text>
-
-    <text x="368" y="428" fill="#7c3aed" font-size="12" font-weight="700">GPIO 25 / 26</text>
-    <text x="462" y="428" fill="#475569" font-size="11.5">→ DRV8871 IN1 / IN2</text>
-
-    <text x="368" y="454" fill="#0284c7" font-size="12" font-weight="700">GPIO 32 / 33</text>
-    <text x="462" y="454" fill="#475569" font-size="11.5">← Hall Enc A / B</text>
-
-    <text x="368" y="482" fill="#166534" font-size="11" font-weight="600">Onboard LED (GPIO2) + Wi-Fi Web UI + NVS Flash</text>
-    <text x="368" y="499" fill="#475569" font-size="10.5">Encoder-stall overload protection built-in (no INA219 needed)</text>
-  </g>
-
-  <!-- BLOCK 6: JGA25-370 MOTOR + HALL ENCODER -->
-  <g filter="url(#shadow)">
-    <rect x="740" y="330" width="320" height="182" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
-    <rect x="740" y="330" width="320" height="30" rx="10" fill="#334155"/>
-    <rect x="740" y="350" width="320" height="10" fill="#334155"/>
-    <text x="900" y="350" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">JGA25-370 12V 77RPM + Hall Encoder</text>
-    <text x="758" y="382" fill="#0f766e" font-size="11.5" font-weight="700">Red (M+)     ← DRV8871 OUT1</text>
-    <text x="758" y="401" fill="#0f766e" font-size="11.5" font-weight="700">White (M-)   ← DRV8871 OUT2</text>
-    <line x1="756" y1="414" x2="1044" y2="414" stroke="#cbd5e1" stroke-width="1"/>
-    <text x="758" y="434" fill="#15803d" font-size="11.5" font-weight="600">Blue (VCC)   ← ESP32 3.3V (NOT 5V!)</text>
-    <text x="758" y="453" fill="#1e293b" font-size="11.5" font-weight="600">Black (GND)  ← Common GND</text>
-    <text x="758" y="472" fill="#0284c7" font-size="11.5" font-weight="700">Yellow (A)   → ESP32 GPIO32</text>
-    <text x="758" y="491" fill="#0284c7" font-size="11.5" font-weight="700">Green (B)    → ESP32 GPIO33</text>
+    <rect x="720" y="346" width="348" height="182" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+    <rect x="720" y="346" width="348" height="30" rx="10" fill="#334155"/>
+    <rect x="720" y="366" width="348" height="10" fill="#334155"/>
+    <text x="894" y="366" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">CHR-GM25-370-ABHL (350RPM + 4:1 Gear)</text>
+    <text x="738" y="398" fill="#0f766e" font-size="11.5" font-weight="700">Pin 1 (Red)   M+ ← DRV8876 OUT1</text>
+    <text x="738" y="417" fill="#0f766e" font-size="11.5" font-weight="700">Pin 6 (White) M- ← DRV8876 OUT2</text>
+    <line x1="736" y1="430" x2="1050" y2="430" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="738" y="450" fill="#15803d" font-size="11.5" font-weight="600">Pin 5 (Blue)   VCC ← ESP32 3.3V (NOT 5V!)</text>
+    <text x="738" y="469" fill="#1e293b" font-size="11.5" font-weight="600">Pin 2 (Black)  GND ← Common GND</text>
+    <text x="738" y="488" fill="#0284c7" font-size="11.5" font-weight="700">Pin 3 (Yellow) Hall A → GPIO32 (~937 PPR/rev)</text>
+    <text x="738" y="507" fill="#0284c7" font-size="11.5" font-weight="700">Pin 4 (Green)  Hall B → GPIO33</text>
   </g>
 
   <!-- WIRING LINES -->
-  <!-- +12V Splice Dot -->
-  <circle cx="310" cy="160" r="5" fill="#dc2626"/>
-  <path d="M 269 160 L 740 160" stroke="#dc2626" stroke-width="3.5" fill="none"/>
-  <path d="M 310 160 L 310 272 L 156 272 L 156 316" stroke="#dc2626" stroke-width="3" fill="none"/>
+  <circle cx="305" cy="156" r="5" fill="#dc2626"/>
+  <path d="M 274 156 L 720 156" stroke="#dc2626" stroke-width="3.5" fill="none"/>
+  <path d="M 305 156 L 305 268 L 159 268 L 159 308" stroke="#dc2626" stroke-width="3" fill="none"/>
 
-  <!-- GND Splice -->
-  <circle cx="326" cy="200" r="4.5" fill="#1e293b"/>
-  <path d="M 269 200 L 326 200 L 326 284 L 700 284 L 700 180 L 740 180" stroke="#1e293b" stroke-width="2.6" fill="none"/>
-  <path d="M 326 284 L 220 284 L 220 316" stroke="#1e293b" stroke-width="2.6" fill="none"/>
-  <path d="M 326 284 L 326 372 L 350 372" stroke="#1e293b" stroke-width="2.6" fill="none"/>
-  <path d="M 700 284 L 700 448 L 740 448" stroke="#1e293b" stroke-width="2.2" fill="none"/>
+  <circle cx="320" cy="186" r="4.5" fill="#1e293b"/>
+  <path d="M 274 186 L 320 186 L 320 254 L 688 254 L 688 175 L 720 175" stroke="#1e293b" stroke-width="2.5" fill="none"/>
+  <path d="M 320 254 L 220 254 L 220 308" stroke="#1e293b" stroke-width="2.5" fill="none"/>
+  <path d="M 320 254 L 320 346 L 335 346" stroke="#1e293b" stroke-width="2.5" fill="none"/>
+  <path d="M 688 254 L 688 466 L 720 466" stroke="#1e293b" stroke-width="2.2" fill="none"/>
 
-  <!-- Buck 5V -> ESP32 -->
-  <path d="M 269 384 L 306 384 L 306 348 L 350 348" stroke="#d97706" stroke-width="3" fill="none"/>
+  <path d="M 274 388 L 302 388 L 302 322 L 335 322" stroke="#d97706" stroke-width="3" fill="none"/>
 
-  <!-- PWM GPIO25/26 -> DRV8871 -->
-  <path d="M 660 420 L 682 420 L 682 204 L 740 204" stroke="#7c3aed" stroke-width="2.4" fill="none"/>
-  <path d="M 660 434 L 692 434 L 692 222 L 740 222" stroke="#7c3aed" stroke-width="2.4" fill="none"/>
+  <!-- DRV8876 Control & IPROPI -->
+  <path d="M 665 398 L 696 398 L 696 196 L 720 196" stroke="#7c3aed" stroke-width="2.3" fill="none"/>
+  <path d="M 665 420 L 704 420 L 704 215 L 720 215" stroke="#7c3aed" stroke-width="2.0" stroke-dasharray="5,3" fill="none"/>
+  <path d="M 720 236 L 678 236 L 678 442 L 665 442" stroke="#be185d" stroke-width="2.4" fill="none"/>
 
-  <!-- DRV8871 -> Motor -->
-  <path d="M 900 264 L 900 330" stroke="#0f766e" stroke-width="4" fill="none"/>
-  <text x="912" y="302" fill="#0f766e" font-size="11.5" font-weight="700">M+ / M- (18 AWG)</text>
+  <!-- Motor Power -->
+  <path d="M 894 302 L 894 346" stroke="#0f766e" stroke-width="4" fill="none"/>
+  <text x="906" y="330" fill="#0f766e" font-size="11.5" font-weight="700">M+ / M- (18 AWG)</text>
 
-  <!-- Hall Encoder -> ESP32 -->
-  <path d="M 740 430 L 714 430 L 714 396 L 660 396" stroke="#15803d" stroke-width="2.2" fill="none"/>
-  <path d="M 740 468 L 660 468" stroke="#0284c7" stroke-width="2.2" fill="none"/>
-  <path d="M 740 486 L 710 486 L 710 454 L 660 454" stroke="#0284c7" stroke-width="2.2" fill="none"/>
+  <!-- Hall Encoder -->
+  <path d="M 720 448 L 694 448 L 694 370 L 665 370" stroke="#15803d" stroke-width="2.0" fill="none"/>
+  <path d="M 720 486 L 665 486" stroke="#0284c7" stroke-width="2.2" fill="none"/>
+  <path d="M 720 502 L 698 502 L 698 472 L 665 472" stroke="#0284c7" stroke-width="2.2" fill="none"/>
 
-  <!-- LEGEND -->
-  <rect x="44" y="544" width="1016" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-  <line x1="66" y1="566" x2="102" y2="566" stroke="#dc2626" stroke-width="4"/>
-  <text x="110" y="570" fill="#334155" font-size="11.5">+12V (18-20 AWG)</text>
-  <line x1="250" y1="566" x2="286" y2="566" stroke="#d97706" stroke-width="3.5"/>
-  <text x="294" y="570" fill="#334155" font-size="11.5">+5V Buck Out</text>
-  <line x1="415" y1="566" x2="451" y2="566" stroke="#15803d" stroke-width="2.5"/>
-  <text x="459" y="570" fill="#334155" font-size="11.5">+3.3V Encoder</text>
-  <line x1="585" y1="566" x2="621" y2="566" stroke="#1e293b" stroke-width="3"/>
-  <text x="629" y="570" fill="#334155" font-size="11.5">Common GND</text>
-  <line x1="745" y1="566" x2="781" y2="566" stroke="#7c3aed" stroke-width="2.5"/>
-  <text x="789" y="570" fill="#334155" font-size="11.5">PWM / Hall Signals</text>
-  <text x="66" y="592" fill="#475569" font-size="11">Soldered splices insulated with heat-shrink tubing. Total essential electronics cost: ~$18 USD (excluding reused 12V adapter).</text>
+  <!-- Legend Footer -->
+  <rect x="44" y="556" width="1024" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="64" y1="578" x2="98" y2="578" stroke="#dc2626" stroke-width="4"/>
+  <text x="106" y="582" fill="#334155" font-size="11.5">+12V</text>
+  <line x1="168" y1="578" x2="202" y2="578" stroke="#d97706" stroke-width="3.5"/>
+  <text x="210" y="582" fill="#334155" font-size="11.5">+5V Buck</text>
+  <line x1="296" y1="578" x2="330" y2="578" stroke="#15803d" stroke-width="2.5"/>
+  <text x="338" y="582" fill="#334155" font-size="11.5">+3.3V</text>
+  <line x1="406" y1="578" x2="440" y2="578" stroke="#1e293b" stroke-width="3"/>
+  <text x="448" y="582" fill="#334155" font-size="11.5">Common GND</text>
+  <line x1="560" y1="578" x2="594" y2="578" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="602" y="582" fill="#334155" font-size="11.5">EN/PH/SLEEP</text>
+  <line x1="712" y1="578" x2="746" y2="578" stroke="#be185d" stroke-width="2.5"/>
+  <text x="754" y="582" fill="#334155" font-size="11.5">IPROPI (Current ADC)</text>
+  <line x1="910" y1="578" x2="944" y2="578" stroke="#0284c7" stroke-width="2.5"/>
+  <text x="952" y="582" fill="#334155" font-size="11.5">Hall Enc A/B</text>
+  <text x="64" y="604" fill="#475569" font-size="11">Safety: Triple stall protection (DRV8876 IPROPI + Hall Encoder stall + Hardware nFAULT). Power encoder strictly from 3.3V.</text>
 </svg>

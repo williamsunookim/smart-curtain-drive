@@ -38,8 +38,8 @@ constexpr int PIN_ENC_A       = 32;   // JGA25-370 Hall Encoder A (3.3V powered)
 constexpr int PIN_ENC_B       = 33;   // JGA25-370 Hall Encoder B
 constexpr int PIN_I2C_SDA     = 21;   // INA219 SDA
 constexpr int PIN_I2C_SCL     = 22;   // INA219 SCL
-constexpr int PIN_BTN_MANUAL  = 14;   // Rear panel push-button (active LOW)
-constexpr int PIN_STATUS_LED  = 27;   // Rear panel status LED
+constexpr int PIN_BTN_MANUAL  = 0;    // ESP32 onboard BOOT button (or optional external button on GPIO14)
+constexpr int PIN_STATUS_LED  = 2;    // ESP32 onboard blue LED (no external LED required)
 
 // Mechanical & Safety Defaults (adjustable via Web UI)
 constexpr float    DRIVE_CIRCUMFERENCE_MM = 86.4f;  // 2*pi*13.75mm (2.5mm cord nominal)
@@ -47,6 +47,8 @@ constexpr float    ENCODER_COUNTS_PER_REV = 858.0f; // JGA25-370 ~11 PPR x 78:1 
 constexpr float    MM_PER_COUNT           = DRIVE_CIRCUMFERENCE_MM / ENCODER_COUNTS_PER_REV;
 constexpr uint32_t INRUSH_BLANKING_MS     = 350;    // Ignore startup current spike
 constexpr uint32_t STALL_HOLD_MS          = 160;    // Continuous overcurrent duration to trip
+constexpr uint32_t ENC_STALL_WINDOW_MS    = 220;    // Encoder stall check window (when INA219 omitted)
+constexpr int32_t  ENC_STALL_MIN_COUNTS   = 6;      // < 0.6 mm travel in 220 ms = mechanical stall
 constexpr int32_t  BACKOFF_COUNTS         = 60;     // ~6 mm reverse relief after stall
 constexpr int      PWM_MAX_DUTY           = 235;    // ~92% max speed for quiet operation
 constexpr int      PWM_CAL_DUTY           = 155;    // Gentle speed for calibration homing
@@ -408,28 +410,54 @@ void loop() {
     }
   }
 
-  // Overcurrent / Stall Protection via INA219
-  if (inaReady && driveState != STATE_BACKOFF && (now - moveStartMs > INRUSH_BLANKING_MS)) {
-    float activeThreshold = (driveState == STATE_CAL_OPEN || driveState == STATE_CAL_CLOSE)
-                                ? (stallLimitMa * 0.78f)
-                                : stallLimitMa;
-    if (lastCurrentMa >= activeThreshold) {
-      if (overcurrentStartMs == 0) overcurrentStartMs = now;
-      if (now - overcurrentStartMs >= STALL_HOLD_MS) {
-        if (driveState == STATE_CAL_OPEN) {
-          posOpenCounts = encCount + BACKOFF_COUNTS;
-          saveStateToNvs();
-          startMove(STATE_CAL_CLOSE, PWM_CAL_DUTY, "Auto-Cal: Open set, seeking Close stop");
-        } else if (driveState == STATE_CAL_CLOSE) {
-          posCloseCounts = encCount - BACKOFF_COUNTS;
-          saveStateToNvs();
-          triggerStallBackoff("Auto-Cal complete");
-        } else {
-          triggerStallBackoff("Overcurrent stall stop");
-        }
+  // Overcurrent / Stall Protection:
+  // Mode A: INA219 high-side current threshold (if optional INA219 is installed)
+  // Mode B: Hall Encoder velocity-drop stall detection (works with ZERO extra sensors!)
+  static uint32_t lastEncCheckMs = 0;
+  static int32_t  lastEncCheckCount = 0;
+
+  if (driveState != STATE_BACKOFF && (now - moveStartMs > INRUSH_BLANKING_MS)) {
+    bool stalled = false;
+
+    if (inaReady) {
+      float activeThreshold = (driveState == STATE_CAL_OPEN || driveState == STATE_CAL_CLOSE)
+                                  ? (stallLimitMa * 0.78f)
+                                  : stallLimitMa;
+      if (lastCurrentMa >= activeThreshold) {
+        if (overcurrentStartMs == 0) overcurrentStartMs = now;
+        if (now - overcurrentStartMs >= STALL_HOLD_MS) stalled = true;
+      } else {
+        overcurrentStartMs = 0;
       }
-    } else {
-      overcurrentStartMs = 0;
     }
+
+    // Always active as primary (when no INA219) or backup safety: encoder stall check
+    if (now - lastEncCheckMs >= ENC_STALL_WINDOW_MS) {
+      int32_t delta = abs(encCount - lastEncCheckCount);
+      lastEncCheckMs = now;
+      lastEncCheckCount = encCount;
+      if (abs(currentPwm) >= PWM_CAL_DUTY && delta < ENC_STALL_MIN_COUNTS) {
+        stalled = true;
+      }
+    }
+
+    if (stalled) {
+      if (driveState == STATE_CAL_OPEN) {
+        posOpenCounts = encCount + BACKOFF_COUNTS;
+        saveStateToNvs();
+        startMove(STATE_CAL_CLOSE, PWM_CAL_DUTY, "Auto-Cal: Open set, seeking Close stop");
+        lastEncCheckMs = now;
+        lastEncCheckCount = encCount;
+      } else if (driveState == STATE_CAL_CLOSE) {
+        posCloseCounts = encCount - BACKOFF_COUNTS;
+        saveStateToNvs();
+        triggerStallBackoff("Auto-Cal complete");
+      } else {
+        triggerStallBackoff(inaReady ? "Overcurrent stall stop" : "Encoder stall stop");
+      }
+    }
+  } else {
+    lastEncCheckMs = now;
+    lastEncCheckCount = encCount;
   }
 }

@@ -20,11 +20,11 @@
 
 ## 2. 단계별 기구 조립 절차
 
-### Step 1. 열압입 인서트 및 매립 너트 장착
-1. 인두기(약 220°C)로 **M4 열압입 인서트** 4개를 `main_housing` 전면 모서리 4곳에, 4개를 `weighted_base` 상부 기둥 4곳에 수직으로 압입합니다.
-2. **M6 육각 너트** 1개를 `main_housing` 하단 브리지 내부 육각 포켓에 삽입합니다.
-3. **M5 육각 너트** 1개를 `pinch_carriage` 후면 판 육각 포켓에 삽입하고, **M3 육각 너트** 1개를 `drive_roller_hub` 후면 칼라 슬롯에 넣습니다.
-4. **M6 × 25 mm 육각 볼트** 머리를 `tension_knob_m6` 육각 홈에 단단히 압입합니다.
+### Step 1. 매립 너트 장착 (인서트 없이 조립 가능)
+1. **M6 육각 너트** 1개를 `main_housing` 하단 브리지 내부 육각 포켓에 삽입합니다.
+2. **M5 육각 너트** 1개를 `pinch_carriage` 후면 판 육각 포켓에 삽입하고, **M3 육각 너트** 1개를 `drive_roller_hub` 후면 칼라 슬롯에 넣습니다.
+3. **M6 × 25 mm 육각 볼트** 머리를 `tension_knob_m6` 육각 홈에 단단히 압입합니다.
+4. *(선택)* M4 열압입 인서트를 보유 중이면 전면 4곳·베이스 4곳에 압입하고, 없으면 일반 M4 볼트+너트 또는 플라스틱 직결 탭핑으로 체결합니다.
 
 ### Step 2. 롤러 서브어셈블리 조립
 1. **구동 롤러**: `drive_roller_tire_tpu`의 내부 스플라인 홈을 `drive_roller_hub`의 6개 리브에 맞춰 밀어 끼웁니다.
@@ -41,11 +41,11 @@
 2. `main_housing` 하단 브리지 아래에서 `tension_knob_m6`(M6 볼트 결합)를 3–4바퀴 돌려 넣고, 내부 바닥에 `spring_yoke`를 올립니다.
 3. `spring_yoke`의 좌우 보스 위에 **SUS304 압축 스프링 2개**를 세우고, 그 위로 `pinch_carriage`를 양측 수직 레일 슬롯에 맞춰 밀어 넣습니다.
 
-### Step 5. 전장 배선 및 커버 결합
-1. [`docs/WIRING_DIAGRAM.md`](./WIRING_DIAGRAM.md)에 따라 **MP1584/LM2596 Buck 컨버터 출력을 멀티미터로 정확히 5.0V로 먼저 맞춘 뒤** ESP32에 연결합니다.
-2. ESP32 확장보드(하단 스탠드오프), DRV8871·INA219·Buck(상단 선반)을 M3 나사 또는 양면 폼테이프로 고정하고 WAGO 221 및 나사 단자로 배선합니다.
-3. `electronics_rear_cover`에 DC5521 잭, 수동 버튼, LED를 장착한 뒤 **M3 × 10 mm 나사 4개**로 후면 커버를 닫습니다.
-4. `weighted_base` 내부에 무게추(스틸 샷/M10 너트 0.9–1.2 kg 또는 3S 18650 팩)를 채우고 `weighted_base_lid`를 M4 나사 4개로 닫은 뒤, Ø16 mm 실리콘 패드 4개를 부착합니다.
+### Step 5. 직접 납땜 배선 및 커버 결합
+1. [`docs/WIRING_DIAGRAM.md`](./WIRING_DIAGRAM.md)에 따라 **Mini-360/MP1584 Buck 출력을 멀티미터로 정확히 5.0V로 먼저 맞춘 뒤** ESP32 `5V/VIN`에 납땜합니다.
+2. `+12V`와 `GND` 분기선은 직접 납땜 후 수축튜브로 절연하고, ESP32(하단)와 DRV8871·Buck(상단 선반)을 양면 테이프나 나사로 고정합니다. *(기존 12V 어댑터 선은 후면 구멍으로 통과시켜 케이블 타이로 고정)*
+3. `electronics_rear_cover`를 **M3 × 10 mm 나사 4개**로 닫습니다.
+4. `weighted_base` 내부에 폐건전지·동전·남는 볼트/너트 등 무게추를 채우고 `weighted_base_lid`를 M4 나사 4개로 닫은 뒤, TPU로 함께 출력한 Ø16 mm 패드 4개를 부착합니다.
 5. `main_housing` 하단과 `weighted_base`를 **M4 × 16 mm 볼트 4개**로 체결합니다.
 
 ---

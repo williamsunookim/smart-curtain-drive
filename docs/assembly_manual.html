@@ -2,21 +2,21 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>범용 스마트 커튼 구동 모듈 v2.2 — 상세 조립·배선·보정 설명서</title>
+<title>범용 스마트 커튼 구동 모듈 v2.3 — 그림 위주 상세 조립 설명서</title>
 <style>
   @page {
     size: A4 portrait;
-    margin: 11mm 12mm 13mm 12mm;
+    margin: 9mm 11mm 11mm 11mm;
     @bottom-right {
       content: "Page " counter(page) " / " counter(pages);
       font-family: "Malgun Gothic", sans-serif;
-      font-size: 8pt;
+      font-size: 7.8pt;
       color: #64748b;
     }
     @bottom-left {
-      content: "Universal Smart Curtain Drive Module v2.2 (PLA-CF / PLA Matte · 4:1 Geared · DRV8876)";
+      content: "Universal Smart Curtain Drive Module v2.3 · Illustrated Assembly Manual (PLA-CF / PLA Matte · DRV8876)";
       font-family: "Malgun Gothic", sans-serif;
-      font-size: 7.8pt;
+      font-size: 7.5pt;
       color: #94a3b8;
     }
   }
@@ -31,21 +31,23 @@
     margin: 0;
     padding: 0;
     font-family: "Malgun Gothic", "맑은 고딕", "Segoe UI", sans-serif;
-    font-size: 8.9pt;
-    line-height: 1.44;
+    font-size: 8.4pt;
+    line-height: 1.38;
     color: #1e293b;
     background: #ffffff;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
+  .page-break { page-break-after: always; }
+
   /* Cover Page */
   .cover {
     width: 210mm;
     height: 297mm;
-    background: linear-gradient(160deg, #0f172a 0%, #1e293b 48%, #0f172a 100%);
+    background: linear-gradient(155deg, #0f172a 0%, #1e293b 50%, #0b1325 100%);
     color: #f8fafc;
-    padding: 18mm 16mm 16mm 16mm;
+    padding: 16mm 15mm 14mm 15mm;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -56,44 +58,44 @@
     background: #0284c7;
     color: #ffffff;
     font-weight: 700;
-    font-size: 9.5pt;
-    padding: 5px 14px;
+    font-size: 9pt;
+    padding: 4px 13px;
     border-radius: 999px;
-    letter-spacing: 0.4px;
-    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
   }
   .cover h1 {
-    font-size: 27pt;
-    line-height: 1.22;
-    margin: 4px 0 8px 0;
+    font-size: 25.5pt;
+    line-height: 1.2;
+    margin: 3px 0 6px 0;
     color: #ffffff;
     letter-spacing: -0.5px;
   }
   .cover-sub {
-    font-size: 12pt;
+    font-size: 11.2pt;
     color: #cbd5e1;
-    margin: 0 0 14px 0;
+    margin: 0 0 12px 0;
   }
   .cover-hero {
     background: #f1f5f9;
-    border-radius: 14px;
+    border-radius: 13px;
     padding: 10px;
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
+    grid-template-columns: 1.12fr 1fr;
     gap: 10px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
-    margin: 6px 0 14px 0;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.38);
+    margin: 4px 0 12px 0;
   }
   .cover-hero img {
     width: 100%;
-    height: 190px;
+    height: 198px;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 9px;
     display: block;
   }
   .cover-hero-cap {
     text-align: center;
-    font-size: 8.2pt;
+    font-size: 8pt;
     color: #334155;
     font-weight: 700;
     margin-top: 5px;
@@ -101,252 +103,266 @@
   .spec-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 9px;
-    margin-bottom: 14px;
+    gap: 8px;
+    margin-bottom: 12px;
   }
   .spec-card {
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(148,163,184,0.28);
-    border-radius: 10px;
-    padding: 9px 11px;
+    border-radius: 9px;
+    padding: 8px 10px;
   }
-  .spec-card .k { font-size: 7.8pt; color: #94a3b8; display: block; }
-  .spec-card .v { font-size: 10.2pt; font-weight: 700; color: #38bdf8; margin-top: 2px; display: block; }
+  .spec-card .k { font-size: 7.4pt; color: #94a3b8; display: block; }
+  .spec-card .v { font-size: 9.6pt; font-weight: 700; color: #38bdf8; margin-top: 2px; display: block; }
   .toc-box {
     background: rgba(255,255,255,0.06);
     border: 1px solid rgba(148,163,184,0.25);
     border-radius: 10px;
-    padding: 11px 14px;
+    padding: 10px 14px;
   }
-  .toc-box h3 {
-    margin: 0 0 7px 0;
-    font-size: 10pt;
+  .toc-title {
+    font-size: 9.2pt;
+    font-weight: 700;
     color: #f8fafc;
+    margin: 0 0 6px 0;
     border-bottom: 1px solid rgba(148,163,184,0.25);
     padding-bottom: 4px;
   }
-  .toc-cols {
+  .toc-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 4px 16px;
-    font-size: 8.8pt;
+    font-size: 8.2pt;
     color: #e2e8f0;
   }
-  .cover-footer {
-    font-size: 8.2pt;
-    color: #94a3b8;
+  .toc-item { display: flex; justify-content: space-between; }
+  .toc-item span.pg { color: #38bdf8; font-weight: 700; }
+  .cover-foot {
     display: flex;
     justify-content: space-between;
-    border-top: 1px solid rgba(148,163,184,0.25);
+    font-size: 7.8pt;
+    color: #94a3b8;
+    border-top: 1px solid rgba(148,163,184,0.22);
     padding-top: 8px;
   }
 
-  /* Section Headings */
-  .page-break { page-break-before: always; }
-  .sec-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-bottom: 2.5px solid #0f172a;
-    padding-bottom: 5px;
-    margin: 0 0 10px 0;
-  }
-  .sec-num {
+  /* Section Header */
+  .sec-bar {
     background: #0f172a;
     color: #ffffff;
-    font-weight: 800;
-    font-size: 10.5pt;
-    padding: 3px 10px;
-    border-radius: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
   }
-  .sec-header h2 {
+  .sec-bar h2 {
     margin: 0;
-    font-size: 14pt;
-    color: #0f172a;
-    letter-spacing: -0.3px;
+    font-size: 11.4pt;
+    letter-spacing: -0.2px;
   }
-  h3 {
-    font-size: 9.8pt;
-    color: #0f172a;
-    margin: 7px 0 4px 0;
-    border-left: 3.5px solid #0284c7;
-    padding-left: 7px;
+  .sec-bar .tag {
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 7.6pt;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
   }
 
   /* Tables */
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 4px 0 7px 0;
-    font-size: 7.9pt;
+    font-size: 7.8pt;
+    margin-bottom: 7px;
   }
   th {
-    background: #0f172a;
+    background: #1e293b;
     color: #ffffff;
     text-align: left;
-    padding: 4px 6px;
+    padding: 4.5px 6px;
     font-weight: 700;
-    border: 1px solid #0f172a;
+    border: 1px solid #1e293b;
   }
   td {
-    padding: 3.4px 6px;
+    padding: 4px 6px;
     border: 1px solid #cbd5e1;
-    vertical-align: top;
+    vertical-align: middle;
   }
   tr:nth-child(even) td { background: #f8fafc; }
-  .chk {
-    display: inline-block;
-    width: 11px;
-    height: 11px;
-    border: 1.5px solid #475569;
-    border-radius: 2px;
-    margin-right: 4px;
-    vertical-align: -1px;
-  }
-  .tag-cf {
-    display: inline-block;
-    background: #1e293b;
-    color: #f8fafc;
-    font-weight: 700;
-    font-size: 7.5pt;
-    padding: 1px 6px;
-    border-radius: 4px;
-  }
-  .tag-matte {
-    display: inline-block;
-    background: #e2e8f0;
-    color: #1e293b;
-    font-weight: 700;
-    font-size: 7.5pt;
-    padding: 1px 6px;
-    border-radius: 4px;
-    border: 1px solid #94a3b8;
-  }
-  .tag-pass {
-    display: inline-block;
-    background: #dcfce7;
-    color: #166534;
-    font-weight: 700;
-    font-size: 7.6pt;
-    padding: 1px 6px;
-    border-radius: 4px;
-  }
-
-  /* Callouts */
-  .callout {
-    border-radius: 7px;
-    padding: 6px 10px;
-    margin: 5px 0;
-    font-size: 8.1pt;
-    break-inside: avoid;
-  }
-  .callout-warn {
-    background: #fef2f2;
-    border: 1px solid #fca5a5;
-    border-left: 4px solid #dc2626;
-    color: #7f1d1d;
-  }
-  .callout-tip {
-    background: #f0f9ff;
-    border: 1px solid #bae6fd;
-    border-left: 4px solid #0284c7;
-    color: #0c4a6e;
-  }
-  .callout-ok {
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    border-left: 4px solid #16a34a;
-    color: #14532d;
-  }
-  .callout b { color: inherit; }
-
-  /* Step Boxes */
-  .step-card {
-    border: 1px solid #cbd5e1;
-    border-radius: 9px;
-    padding: 9px 12px;
-    margin-bottom: 9px;
-    background: #ffffff;
-    break-inside: avoid;
-  }
-  .step-title {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-    border-bottom: 1px dashed #cbd5e1;
-    padding-bottom: 4px;
-  }
-  .step-badge {
-    background: #0284c7;
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 8.6pt;
-    padding: 2px 9px;
-    border-radius: 5px;
-    margin-right: 7px;
-  }
-  .step-heading {
-    font-size: 10.2pt;
-    font-weight: 700;
-    color: #0f172a;
-  }
-  .step-parts {
-    font-size: 7.8pt;
-    color: #475569;
-    background: #f1f5f9;
-    padding: 2px 7px;
-    border-radius: 4px;
-    font-weight: 600;
-  }
-  .step-card ol, .step-card ul {
-    margin: 4px 0 2px 0;
-    padding-left: 18px;
-  }
-  .step-card li { margin-bottom: 3.5px; }
-
-  /* Figures & Grids */
-  .fig-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin: 6px 0 8px 0;
-    break-inside: avoid;
-  }
-  .fig-box {
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 6px;
-    background: #f8fafc;
-    text-align: center;
-    break-inside: avoid;
-  }
-  .fig-box img {
-    width: 100%;
-    height: auto;
-    border-radius: 5px;
-    display: block;
-    margin: 0 auto;
-  }
-  .fig-cap {
-    font-size: 8pt;
-    color: #475569;
-    font-weight: 600;
-    margin-top: 4px;
-  }
-  .two-col {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 10px;
-    align-items: start;
-  }
   code {
     font-family: Consolas, "Courier New", monospace;
-    font-size: 8.2pt;
+    font-size: 7.4pt;
     background: #f1f5f9;
     padding: 1px 4px;
     border-radius: 3px;
     color: #0f172a;
+  }
+
+  /* Direction Pills */
+  .dir {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 7.3pt;
+    padding: 1.5px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .dir-fb { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  .dir-bf { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+  .dir-up { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+  .dir-nut { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+
+  /* Material Badges */
+  .mat-cf {
+    display: inline-block;
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 7pt;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .mat-mt {
+    display: inline-block;
+    background: #e2e8f0;
+    color: #1e293b;
+    font-size: 7pt;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid #94a3b8;
+  }
+
+  /* Step Visual Card */
+  .step-block {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 7px 8px;
+    background: #ffffff;
+    margin-bottom: 8px;
+  }
+  .step-img-wrap {
+    width: 100%;
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .step-img-wrap img {
+    width: 100%;
+    display: block;
+    object-fit: contain;
+  }
+
+  /* Numbered Instruction Chips matching Image Badges */
+  .chip-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 8px;
+    margin-top: 6px;
+  }
+  .chip-grid-1 {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .chip {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 4.5px 7px;
+    font-size: 7.8pt;
+    line-height: 1.34;
+  }
+  .num {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 999px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 7.8pt;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .c-red { background: #dc2626; }
+  .c-blue { background: #0284c7; }
+  .c-amber { background: #d97706; }
+  .c-green { background: #16a34a; }
+  .c-purple { background: #7c3aed; }
+  .c-orange { background: #ea580c; }
+  .c-slate { background: #475569; }
+
+  /* Callout Boxes */
+  .warn {
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    border-top: 1px solid #fecaca;
+    border-right: 1px solid #fecaca;
+    border-bottom: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 7.9pt;
+    color: #7f1d1d;
+    margin-top: 6px;
+  }
+  .tip {
+    background: #f0f9ff;
+    border-left: 4px solid #0284c7;
+    border-top: 1px solid #bae6fd;
+    border-right: 1px solid #bae6fd;
+    border-bottom: 1px solid #bae6fd;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 7.9pt;
+    color: #0c4a6e;
+    margin-top: 6px;
+  }
+  .ok-box {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    border-top: 1px solid #bbf7d0;
+    border-right: 1px solid #bbf7d0;
+    border-bottom: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 7.9pt;
+    color: #14532d;
+    margin-top: 6px;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .card {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 7px 9px;
+    background: #ffffff;
+  }
+  .card h3 {
+    margin: 0 0 5px 0;
+    font-size: 9pt;
+    color: #0f172a;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 3px;
+  }
+  .fig-cap {
+    text-align: center;
+    font-size: 7.5pt;
+    color: #475569;
+    font-weight: 700;
+    margin-top: 3px;
   }
 </style>
 </head>
@@ -355,394 +371,557 @@
 <!-- ==================== PAGE 1: COVER ==================== -->
 <div class="cover">
   <div>
-    <span class="cover-badge">ASSEMBLY &amp; CALIBRATION MANUAL · REV v2.2</span>
-    <h1>범용 스마트 커튼 구동 모듈<br>상세 조립 설명서</h1>
-    <p class="cover-sub">기존 커튼 레일 무개조 · 벽 타공 없음 · 줄 무절단 3초 장착 · 100% PLA-CF / PLA Matte 출력</p>
+    <div class="cover-badge">ILLUSTRATED ASSEMBLY MANUAL · REV v2.3 (DFMA + 3D FEM VERIFIED)</div>
+    <h1>범용 스마트 커튼 구동 모듈<br>그림 위주 상세 조립·배선 설명서</h1>
+    <p class="cover-sub">볼트 진입 방향(앞→뒤 · 뒤→앞 · 아래→위)과 배선 경로를 3D 화살표 도해로 한눈에 따라 하는 조립 가이드</p>
 
     <div class="cover-hero">
       <div>
-        <img src="../exports/renders/assembly_iso.png" alt="Full Assembly">
-        <div class="cover-hero-cap">완성 외형 (R5.0 / R6.0 안전 필렛 적용)</div>
+        <img src="../exports/renders/assembly_iso.png" alt="조립 완료 외관">
+        <div class="cover-hero-cap">완성 외관 (안전 필렛 R5/R6 · 22 mm M6 노브 아치)</div>
       </div>
       <div>
-        <img src="../exports/renders/open_mechanism_iso.png" alt="Open Mechanism">
-        <div class="cover-hero-cap">내부 210° 캡스턴 + 3면 고무 O-링 핀치 기구</div>
+        <img src="../exports/renders/open_mechanism_iso.png" alt="전면 구동 메커니즘">
+        <div class="cover-hero-cap">내부 구동부 (고무 O-링 V-밸리 · 노란 CF10-25 ×2)</div>
       </div>
     </div>
 
     <div class="spec-grid">
-      <div class="spec-card"><span class="k">대응 커튼 줄</span><span class="v">Ø1.0 – 5.0 mm 다이니마/섬유</span></div>
-      <div class="spec-card"><span class="k">모터 + 4:1 외장 기어</span><span class="v">CHR-GM25-370 (87.5 RPM / 24N)</span></div>
-      <div class="spec-card"><span class="k">모터 드라이버</span><span class="v">DRV8876 (내장 IPROPI 전류감지)</span></div>
-      <div class="spec-card"><span class="k">핀치 스프링</span><span class="v">CF10-25 노란 금형 스프링 × 2</span></div>
-      <div class="spec-card"><span class="k">본체 / 베이스 포함 크기</span><span class="v">94×113.5×98 / 132×114×144 mm</span></div>
-      <div class="spec-card"><span class="k">3D FEM 구조 검증</span><span class="v">CalculiX C3D10 전 부품 PASS</span></div>
+      <div class="spec-card"><span class="k">감속비 · 견인력</span><span class="v">4:1 외장 기어 · 24.1 N</span></div>
+      <div class="spec-card"><span class="k">모터 · 드라이버</span><span class="v">GM25-370 · DRV8876</span></div>
+      <div class="spec-card"><span class="k">압착 스프링 (DeviceMart)</span><span class="v">CF10-25 노란색 ×2</span></div>
+      <div class="spec-card"><span class="k">3D 출력 소재 (TPU 불필요)</span><span class="v">PLA-CF 7종 + Matte 6종</span></div>
+      <div class="spec-card"><span class="k">3D FEM 안전율 (70 N)</span><span class="v">전 부품 PASS (최소 2.7×)</span></div>
+      <div class="spec-card"><span class="k">조립성 검증 (DFMA)</span><span class="v">공구 17/17 · 배선 9/9</span></div>
     </div>
 
     <div class="toc-box">
-      <h3>설명서 구성 (목차)</h3>
-      <div class="toc-cols">
-        <div><b>01.</b> 준비물 · 볼트/너트 크기표 · 공구 체크리스트</div>
-        <div><b>05.</b> 전장 납땜 배선 (DRV8876 · 핀 장착 ESP32 · 12V)</div>
-        <div><b>02.</b> 3D 프린팅 완벽 가이드 (PLA-CF vs PLA Matte)</div>
-        <div><b>06.</b> 커튼 줄 무절단 3초 장착 &amp; 압착력 보정</div>
-        <div><b>03.</b> 기구 조립 STEP 1–3 (너트 · O-링 롤러 · 4:1 기어)</div>
-        <div><b>07.</b> 펌웨어 업로드 &amp; 스마트폰 자동 엔드스톱 설정</div>
-        <div><b>04.</b> 기구 조립 STEP 4–5 (핀치 캐리지 · 무게추 베이스)</div>
-        <div><b>08.</b> FEM 검증 요약 · 트러블슈팅 &amp; 정기 유지보수</div>
+      <div class="toc-title">목차 (Table of Contents — Picture-First 9 Pages)</div>
+      <div class="toc-grid">
+        <div class="toc-item"><span>01. 파트 리스트 &amp; 볼트 진입 방향 총괄표</span><span class="pg">p.2</span></div>
+        <div class="toc-item"><span>06. STEP 6 — 전장 3D 배선·회로도 &amp; 후면 커버</span><span class="pg">p.7</span></div>
+        <div class="toc-item"><span>02. 전체 분해도 &amp; PLA-CF / Matte 출력 가이드</span><span class="pg">p.3</span></div>
+        <div class="toc-item"><span>07. STEP 7~9 — 줄 무절단 장착 · 장력 · 펌웨어</span><span class="pg">p.8</span></div>
+        <div class="toc-item"><span>03. STEP 1~2 — 매립 너트 · 노브 · O-링 · 베어링</span><span class="pg">p.4</span></div>
+        <div class="toc-item"><span>08. DFMA 공구 접근성 · 3D FEM · 트러블슈팅</span><span class="pg">p.9</span></div>
+        <div class="toc-item"><span>04. STEP 3 — 4:1 외장 기어 &amp; 모터 (방향 주의!)</span><span class="pg">p.5</span></div>
+        <div class="toc-item"><span>&nbsp;</span><span class="pg">&nbsp;</span></div>
+        <div class="toc-item"><span>05. STEP 4~5 — 상부 가이드 · 스프링 · 베이스(↑)</span><span class="pg">p.6</span></div>
+        <div class="toc-item"><span>&nbsp;</span><span class="pg">&nbsp;</span></div>
       </div>
     </div>
   </div>
 
-  <div class="cover-footer">
+  <div class="cover-foot">
     <span>Repository: github.com/williamsunookim/smart-curtain-drive</span>
-    <span>100% Parametric build123d CAD · Verified Zero Structural Interference</span>
+    <span>ESP32-DevKitC (핀 납땜 상태) · 상시 12 V KF301 터미널 · 무절단 210° 감김</span>
   </div>
 </div>
 
-<!-- ==================== PAGE 2: CHECKLIST & TOOLS ==================== -->
-<div class="sec-header"><span class="sec-num">01</span><h2>준비물 · 체결 부품 · 공구 체크리스트</h2></div>
-
-<p style="margin:0 0 6px 0;">조립을 시작하기 전에 아래 부품과 볼트·너트 수량을 먼저 확인하세요. 전체 베어링은 <b>625ZZ 단일 규격(6개)</b>이며, 황동 커플러·INA219·TPU 필라멘트는 필요하지 않습니다.</p>
-
-<h3>1-1. 기성 전자·기계 부품 (COTS)</h3>
-<table>
-  <thead>
-    <tr><th style="width:6%;">확인</th><th style="width:28%;">품목</th><th style="width:38%;">정확한 규격 / 모델</th><th style="width:8%;">수량</th><th style="width:20%;">사용 위치</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><span class="chk"></span></td><td><b>DC 감속 모터</b></td><td>CHR-GM25-370-ABHL (12V 350RPM, 홀 엔코더+보호쉘)</td><td>1</td><td>기어박스 플레이트 오프셋</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>모터 드라이버</b></td><td>DRV8876 캐리어 (15.2×17.8 mm, PH/EN, IPROPI 내장)</td><td>1</td><td>상단 좌측 전장 선반</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>ESP32 보드</b></td><td>ESP32-DevKitC (핀 헤더 납땜 상태 그대로 사용)</td><td>1</td><td>하단 광폭 전장 베이</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>강압 컨버터</b></td><td>Mini-360 또는 MP1584 (12V → 5.0V 2A Buck)</td><td>1</td><td>상단 좌측 전장 선반</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>12V 상시 터미널</b></td><td>KF301 5.08 mm 피치 2핀 스크류 터미널 블럭</td><td>1</td><td>후면 커버 좌상단 개구부</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>압축 금형 스프링</b></td><td>[코아씨앤티] CF10-25 노란색 (Ø10 / 내경 5 / 길이 25 mm)</td><td><b>2</b></td><td>핀치 캐리지 ↔ 스프링 요크</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>구동 롤러 O-링</b></td><td>NBR 또는 VMQ 실리콘 O-링 (<b>내경 20 × 선경 3.0~3.5 mm</b>)</td><td><b>2</b></td><td>구동 롤러 좌/우 이중 홈</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>아이들러 O-링</b></td><td>NBR 또는 VMQ 실리콘 O-링 (<b>내경 18 × 선경 3.0~3.5 mm</b>)</td><td><b>1</b></td><td>핀치 아이들러 중앙 홈</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>볼 베어링 (단일)</b></td><td><b>625ZZ</b> (내경 5 × 외경 16 × 폭 5 mm)</td><td><b>6</b></td><td>주축 2 + 아이들러 2 + 가이드 2</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>바닥 논슬립 패드</b></td><td>Ø15~16 mm 접착식 실리콘 범폰 / 고무 패드 (다이소 등)</td><td>4</td><td>무게추 베이스 하단 덮개</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>12V 전원 &amp; 무게추</b></td><td>12V 2A 어댑터 (또는 3S 18650 팩) + 폐건전지/동전/볼트</td><td>1식</td><td>터미널 직결 &amp; 하단 밸러스트</td></tr>
-  </tbody>
-</table>
-
-<h3>1-2. 표준 볼트 · 너트 길이별 분류표 (조립 전 미리 분리해 두세요!)</h3>
-<table>
-  <thead>
-    <tr><th style="width:6%;">확인</th><th style="width:20%;">규격</th><th style="width:10%;">수량</th><th style="width:28%;">체결 부위</th><th style="width:36%;">주의사항</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><span class="chk"></span></td><td><b>M3 × 6 mm</b> 볼트</td><td>6</td><td>CHR-GM25-370 모터 전면 고정</td><td>6 mm보다 길면 모터 내부 기어에 간섭! <b>절대 6 mm 초과 금지</b></td></tr>
-    <tr><td><span class="chk"></span></td><td><b>M3 × 10 mm</b> 나사</td><td>8</td><td>기어박스 플레이트(4) + 후면 커버(4)</td><td>플라스틱 직결 체결 (과도한 토크로 헛돌지 않게 주의)</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>M4 × 10 mm</b> 나사</td><td>4</td><td>무게추 베이스 하단 덮개 고정</td><td>밸러스트 충전 후 밀봉 체결</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>M4 × 16 mm</b> 볼트</td><td>8</td><td>전면 안전 커버(4) + 하우징-베이스(4)</td><td>전면 4개는 손으로 돌리는 M4 썸스크류 사용 시 더욱 편리</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>M5 × 25 mm</b> 볼트 + 너트</td><td>3식</td><td>핀치 아이들러 축(1) + 상부 가이드(2)</td><td>아이들러 축은 캐리지 후면 매립 너트에 고정, 앞쪽은 전면 커버 슬롯 지지</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>M5 × 45 mm</b> 볼트 + 로크너트</td><td>1식</td><td>구동 롤러 ↔ 48T 기어 통합 주축</td><td>전·후면 625ZZ 내륜을 관통해 양단 지지 완성 (풀림 방지 로크너트 권장)</td></tr>
-    <tr><td><span class="chk"></span></td><td><b>M6 × 25 mm</b> 육각 볼트 + 너트</td><td>1식</td><td>하단 중앙 핀치 압착력 조절 노브</td><td>볼트 머리는 빨간 노브에 압입, 너트는 하우징 하단 브리지 내부에 매립</td></tr>
-  </tbody>
-</table>
-
-<h3>1-3. 필요 공구</h3>
-<div class="callout callout-tip" style="margin-bottom:4px;">
-  <b>필수 공구:</b> 납땜 인두기·실납·수축튜브(또는 절연테이프) · <b>디지털 멀티미터 (Buck 5.0V 확인 필수!)</b> · 육각 렌치 세트(2.0 / 2.5 / 3.0 / 4.0 mm) · 소형 십자/일자 드라이버(KF301 터미널용) · 전선 스트리퍼 · 18–20 AWG 전선(전원/모터) &amp; 암-암 듀폰 점퍼선(또는 24 AWG 신호선) · 양면 폼테이프(DRV8876/Buck/KF301 고정용)
-</div>
-
-<!-- ==================== PAGE 3: 3D PRINTING & EXPLODED VIEW ==================== -->
-<div class="page-break"></div>
-<div class="sec-header"><span class="sec-num">02</span><h2>3D 프린팅 가이드 (100% PLA-CF / PLA Matte) &amp; 부품 분해도</h2></div>
-
-<div class="callout callout-warn">
-  <b>필라멘트 배정 수칙 (파일명 접두사 <code>PLA_CF_</code> vs <code>PLA_Matte_</code> 그대로 출력하세요!):</b><br>
-  • <b>PLA-CF 필수 (7개 내부 구동 부품, 총 ~43 g)</b>: 기어·롤러·상시 70 N 스프링 하중·모터 마운트는 크리프/마모 방지를 위해 반드시 <b>PLA-CF</b> + 경화강 노즐로 출력하세요.<br>
-  • <b>PLA Matte 안전 (6개 외장·노브 부품, 총 ~304 g / 전체의 88%)</b>: FEM 검증 결과 <code>main_housing</code> 응력이 <code>1.23 MPa</code>(PLA Matte 안전율 14.6×)로 충분히 안전하므로 <b>외장 전체를 밝은 색 PLA Matte</b>로 통일해 창가 직사광선 열(T<sub>g</sub> ≈ 58°C)을 반사할 수 있습니다.
-</div>
-
-<table>
-  <thead>
-    <tr><th style="width:31%;">STL 파일 (exports/stl/)</th><th style="width:13%;">지정 소재</th><th style="width:9%;">중량</th><th style="width:11%;">레이어</th><th style="width:14%;">외벽 / 채움</th><th style="width:22%;">인쇄 자세 &amp; 서포트</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>PLA_CF_gear_pinion_12t.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>0.5 g</td><td><b>0.12–0.16</b></td><td>4줄 / <b>100%</b></td><td>평면 배치 · 무서포트 (가장 중요!)</td></tr>
-    <tr><td><code>PLA_CF_gear_driven_48t.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>6.8 g</td><td><b>0.16 mm</b></td><td>4줄 / 50%</td><td>평면 배치 · 무서포트</td></tr>
-    <tr><td><code>PLA_CF_drive_roller.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>4.5 g</td><td>0.16–0.20</td><td>5줄 / 50%</td><td>육각 스템 위로 세움 · 무서포트</td></tr>
-    <tr><td><code>PLA_CF_idler_roller.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>1.0 g</td><td>0.16–0.20</td><td>4줄 / 50%</td><td>평면 배치 · 무서포트</td></tr>
-    <tr><td><code>PLA_CF_pinch_carriage.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>8.5 g</td><td>0.20 mm</td><td>5줄 / 50%</td><td>후면 판 바닥 밀착 · 무서포트</td></tr>
-    <tr><td><code>PLA_CF_spring_yoke.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>2.4 g</td><td>0.20 mm</td><td>5줄 / 50%</td><td>보스 위로 세움 · 무서포트</td></tr>
-    <tr><td><code>PLA_CF_gearbox_motor_plate.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>19.5 g</td><td>0.20 mm</td><td>5줄 / 40%</td><td>평면 배치 · 무서포트</td></tr>
-    <tr><td><code>PLA_Matte_main_housing.stl</code></td><td><span class="tag-matte">PLA Matte</span></td><td>118.7 g</td><td>0.20 mm</td><td><b>5줄 / 35%</b></td><td>하단 바닥 밀착 · 상부 선반/창만 트리서포트</td></tr>
-    <tr><td><code>PLA_Matte_weighted_base.stl</code></td><td><span class="tag-matte">PLA Matte</span></td><td>112.6 g</td><td>0.20 mm</td><td>4줄 / 25%</td><td>뒤집힌 자세(STL 정렬됨) · 무서포트</td></tr>
-    <tr><td><code>PLA_Matte_front_safety_cover.stl</code></td><td><span class="tag-matte">PLA Matte</span></td><td>30.7 g</td><td>0.20 mm</td><td>4줄 / 25%</td><td>전면 외관 바닥 밀착 · 무서포트</td></tr>
-    <tr><td><code>PLA_Matte_weighted_base_lid.stl</code></td><td><span class="tag-matte">PLA Matte</span></td><td>22.2 g</td><td>0.20 mm</td><td>4줄 / 30%</td><td>평면 배치 · 무서포트</td></tr>
-    <tr><td><code>PLA_Matte_electronics_rear_cover.stl</code></td><td><span class="tag-matte">PLA Matte</span></td><td>17.8 g</td><td>0.20 mm</td><td>3줄 / 20%</td><td>후면 외관 바닥 밀착 · 무서포트</td></tr>
-    <tr><td><code>PLA_Matte_tension_knob_m6.stl</code></td><td><span class="tag-matte">PLA Matte</span></td><td>1.7 g</td><td>0.20 mm</td><td>4줄 / 40%</td><td>육각 홈 위로 배치 · 무서포트</td></tr>
-  </tbody>
-</table>
-
-<div class="callout callout-tip" style="margin-top:4px;">
-  <b>PLA-CF 층간 결합력 극대화 팁:</b> 노즐 온도를 필라멘트 권장 상한(+5°C, 예: 220–225°C)으로 설정하고 파트 쿨링 팬을 70~80%로 살짝 낮추면 기어와 캐리지의 내구성이 크게 향상됩니다. 출력 후 <code>main_housing</code> 가이드 레일과 기어 치면의 미세한 거미줄(Stringing)은 칼이나 줄로 가볍게 정리하세요.
-</div>
-
-<div class="fig-box" style="margin-top:5px;">
-  <img src="../exports/renders/assembly_exploded.png" style="max-height:195px; object-fit:contain;" alt="Exploded Assembly View">
-  <div class="fig-cap">전체 분해도 — 전면 안전 커버 · O-링 롤러 · 핀치 캐리지 · 48T/12T 기어 · 기어박스 플레이트 · ABHL 모터 · 핀 장착 ESP32 · 무게추 베이스</div>
-</div>
-
-<!-- ==================== PAGE 4: STEP 1-3 (NUTS, ROLLERS, GEARBOX) ==================== -->
-<div class="page-break"></div>
-<div class="sec-header"><span class="sec-num">03</span><h2>기구 조립 STEP 1 ~ 3 (매립 너트 · O-링 롤러 · 4:1 기어박스)</h2></div>
-
-<div class="step-card">
-  <div class="step-title">
-    <div><span class="step-badge">STEP 1</span><span class="step-heading">매립 육각 너트 &amp; M6 압착 노브 사전 조립</span></div>
-    <span class="step-parts">M6×25 볼트+너트 · M5 너트 1개</span>
+<!-- ==================== PAGE 2: PARTS & BOLT DIRECTION TABLE ==================== -->
+<div class="page-break">
+  <div class="sec-bar">
+    <h2>01. 파트 체크리스트 &amp; 볼트 진입 방향 한눈에 보기</h2>
+    <span class="tag">START HERE</span>
   </div>
-  <ol>
-    <li><b>M6 압착 노브 조립:</b> <code>M6 × 25 mm</code> 육각 볼트의 육각 머리를 <code>tension_knob_m6</code>(빨간색 노브) 바닥 육각 홈에 수직으로 끝까지 압입합니다. (빡빡하면 볼트 끝을 바닥에 대고 노브를 수직으로 눌러 끼우거나 순간접착제 1방울 고정)</li>
-    <li><b>하우징 하단 M6 매립 너트:</b> <code>main_housing</code> 전면 롤러실 바닥 중앙의 육각 포켓에 <code>M6 육각 너트</code> 1개를 수평으로 꾹 눌러 안착시킵니다. <i>(스프링 반력이 너트를 하우징 안쪽으로 단단히 밀착시켜 빠지지 않습니다.)</i></li>
-    <li><b>상부 가이드 롤러 매립 너트 2개:</b> <code>main_housing</code> 격벽 1 뒷면 상단(<code>X=±19.5, Z=+23.0</code>) 매립 육각 포켓에 <code>M5 육각 너트</code> 2개를 미리 끼워 넣습니다. <i>(기어 조립 전에 끼워 두면 앞에서 한 손으로 볼트만 조이면 완료!)</i></li>
-    <li><b>핀치 캐리지 M5 매립 너트:</b> <code>pinch_carriage</code> 뒷면 중앙 육각 포켓에 <code>M5 육각 너트</code> 1개를 삽입합니다.</li>
-  </ol>
-</div>
 
-<div class="step-card">
-  <div class="step-title">
-    <div><span class="step-badge">STEP 2</span><span class="step-heading">O-링 구동/아이들러 롤러 &amp; 625ZZ 베어링 압입</span></div>
-    <span class="step-parts">625ZZ × 4 · O-링 20mm×2, 18mm×1</span>
+  <div class="tip" style="margin-top:0; margin-bottom:7px;">
+    <strong>볼트 진입 방향 색상 규칙 (본 매뉴얼 공통):</strong>
+    <span class="dir dir-fb">앞→뒤 (→)</span> 전면에서 뒤쪽으로 체결 &nbsp;|&nbsp;
+    <span class="dir dir-bf">뒤→앞 (←)</span> 후면에서 앞쪽으로 체결 &nbsp;|&nbsp;
+    <span class="dir dir-up">아래→위 (↑)</span> 바닥에서 위쪽으로 수직 체결 &nbsp;|&nbsp;
+    <span class="dir dir-nut">매립 너트</span> 조립 전 육각 포켓에 미리 안착
   </div>
-  <ol>
-    <li><b>구동 롤러 (<code>drive_roller_pla_cf</code>):</b> 좌·우 2개의 깊은 홈에 <b>내경 Ø20 × 선경 3.0~3.5 mm 고무/실리콘 O-링 2개</b>를 손으로 늘려 끼웁니다. 두 O-링이 꼬이지 않고 홈 바닥에 평평하게 앉아 중앙에 V자 골이 생기는지 확인합니다.</li>
-    <li><b>핀치 아이들러 (<code>idler_roller_pla_cf</code>):</b> 양쪽 포켓에 <b>625ZZ 베어링 2개</b>를 끝까지 수직 압입합니다(중앙 1.0 mm 스페이서 리브에 닿을 때까지). 그 다음 중앙 홈에 <b>내경 Ø18 × 선경 3.0~3.5 mm O-링 1개</b>를 끼웁니다.</li>
-    <li><b>전·후면 주축 베어링 압입:</b> <code>front_safety_cover</code> 중앙 포켓에 <b>625ZZ 1개</b>, <code>gearbox_motor_plate</code> 후면 원형 보스에 <b>625ZZ 1개</b>를 수직으로 압입합니다. (너무 헐거우면 외륜 바깥에만 순간접착제 아주 소량 도포 — <b>베어링 내부 볼에 절대 묻지 않게 주의!</b>)</li>
-  </ol>
-</div>
 
-<div class="step-card">
-  <div class="step-title">
-    <div><span class="step-badge">STEP 3</span><span class="step-heading">CHR-GM25-370 모터 결합 &amp; 4:1 외장 기어박스 조립</span></div>
-    <span class="step-parts">M3×6 ×6 · M3×10 ×4 · M5×45+로크너트</span>
-  </div>
-  <div class="two-col">
-    <ol style="margin-top:2px;">
-      <li><b>모터 고정:</b> <code>CHR-GM25-370-ABHL</code> 모터를 <code>gearbox_motor_plate</code>의 오프셋 보어(<code>X=+28, Z=+11.5</code>) 뒷면에 밀착시키고 <b>M3 × 6 mm 볼트 6개</b>로 대각선 순서로 체결합니다. <i>(6 mm 초과 볼트 사용 금지!)</i></li>
-      <li><b>12T 피니언 장착:</b> 모터 4 mm D-샤프트 평면을 맞춰 <code>gear_pinion_12t</code>를 끝까지 밀어 끼웁니다. (살짝 빡빡한 억지끼워맞춤이 정상이며, 느슨하면 D-평면에 순간접착제 1방울 고정)</li>
-      <li><b>구동 롤러 &amp; 48T 기어 결합:</b> <code>main_housing</code> 전면에서 <code>drive_roller_pla_cf</code>의 10 mm 육각 스템을 격벽 중앙 구멍으로 밀어 넣은 뒤, 후면 기어박스 베이에서 육각 스템에 <code>gear_driven_48t</code>를 끼웁니다.</li>
-      <li><b>기어박스 플레이트 체결:</b> 모터와 12T 피니언이 조립된 <code>gearbox_motor_plate</code>를 후면 베이 안쪽 단차(<code>Y=+24.8</code>)까지 밀어 넣어 12T↔48T 치형이 자연스럽게 맞물리게 한 뒤, 모서리 4곳에 <b>M3 × 10 mm 나사 4개</b>를 체결합니다.</li>
-      <li><b>회전 점검:</b> 손으로 구동 롤러를 돌렸을 때 12T↔48T 기어가 걸림 없이 부드럽게 도는지 확인합니다. <i>(구동 주축 <code>M5 × 45 mm</code> 볼트는 STEP 4·전면 커버 조립 시 최종 관통 체결합니다.)</i></li>
-    </ol>
-    <div class="fig-box">
-      <img src="../exports/renders/gearbox_mesh_rear.png" alt="4:1 Gear Mesh">
-      <div class="fig-cap">4:1 외장 기어 물림 (12T 빨강 ↔ 48T 파랑)<br>밀폐 기어박스 내 독립 격리</div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== PAGE 5: STEP 4-5 (PINCH CARRIAGE & WEIGHTED BASE) ==================== -->
-<div class="page-break"></div>
-<div class="sec-header"><span class="sec-num">04</span><h2>기구 조립 STEP 4 ~ 5 (핀치 캐리지 · 무게추 베이스)</h2></div>
-
-<div class="step-card">
-  <div class="step-title">
-    <div><span class="step-badge">STEP 4</span><span class="step-heading">상부 가이드 롤러 &amp; CF10-25 스프링 핀치 캐리지 장착</span></div>
-    <span class="step-parts">625ZZ × 2 · CF10-25 × 2 · M5×25 × 3</span>
-  </div>
-  <div class="two-col">
-    <ol style="margin-top:2px;">
-      <li><b>상부 가이드 롤러 2개:</b> <code>main_housing</code> 전면 상단 좌·우 원형 보스(<code>X=±19.5, Z=+23.0</code>)에 <b>625ZZ 베어링 2개</b>를 올리고, 앞에서 <b>M5 × 25 mm 볼트 2개</b>를 STEP 1에서 매립한 M5 너트에 한 손으로 체결합니다. (볼트 앞쪽이 약 4 mm 돌출되어 전면 커버 소켓에 물리도록 정렬)</li>
-      <li><b>아이들러 ↔ 캐리지 결합:</b> STEP 2에서 조립한 <code>idler_roller_pla_cf</code>를 <code>pinch_carriage</code> 중앙 공간에 넣고, 앞에서 <b>M5 × 25 mm 볼트</b>를 끼워 캐리지 뒤쪽 매립 M5 너트에 체결합니다. (아이들러가 손가락으로 튕겼을 때 가볍게 회전해야 함)</li>
-      <li><b>하단 M6 노브 &amp; 요크 삽입:</b> STEP 1의 빨간 <code>tension_knob_m6</code>를 하우징 바닥 아래에서 매립 M6 너트에 3~4바퀴 돌려 끼운 뒤, 롤러실 바닥 M6 볼트 끝단 위에 <code>spring_yoke</code>를 올립니다(바닥 중앙 홈에 볼트 끝 안착).</li>
-      <li><b>CF10-25 노란 스프링 장착:</b> <code>spring_yoke</code>의 좌·우 Ø4.4 mm 돌기 위에 <b>CF10-25 노란색 금형 스프링 2개</b>를 수직으로 세웁니다.</li>
-      <li><b>캐리지 레일 삽입:</b> 두 스프링 상단을 <code>pinch_carriage</code> 하단 원형 포켓에 맞추면서 캐리지 양쪽 날개를 하우징 수직 가이드 레일 슬롯에 밀어 넣습니다. 손으로 캐리지를 아래로 눌렀을 때 걸림 없이 부드럽게 왕복하는지 확인하세요!</li>
-    </ol>
-    <div>
-      <div class="fig-box" style="margin-bottom:6px;">
-        <img src="../exports/renders/open_mechanism_front.png" alt="Front Pinch Mechanism">
-        <div class="fig-cap">정면 조립 완료 상태 (상부 가이드 · 이중 O-링 구동 롤러 · 중앙 O-링 아이들러 · 노란 스프링 · 빨간 M6 노브)</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="step-card">
-  <div class="step-title">
-    <div><span class="step-badge">STEP 5</span><span class="step-heading">무게추 베이스 밸러스트 충전 &amp; 하우징 결합</span></div>
-    <span class="step-parts">M4×16 × 4 · M4×10 × 4 · 논슬립 패드 × 4</span>
-  </div>
-  <ol>
-    <li><b>하우징 ↔ 베이스 상향 체결 (100% 직선 공구 접근):</b> <code>weighted_base_lid</code>를 닫기 <b>전에</b> <code>main_housing</code>을 <code>weighted_base</code> 기둥 위에 올린 뒤(빨간 M6 노브가 중앙 22 mm 개방 아치 한가운데 위치!), <b>개방된 하단 밸러스트 베이 아래에서 위로 <code>M4 × 18 mm</code> 볼트 4개를 직선 드라이버로 체결</b>합니다.</li>
-    <li><b>밸러스트 충전 &amp; 하단 덮개 밀봉:</b> <code>weighted_base</code> 하단 수납 공간(약 225 cm³)에 폐건전지·동전·여분 볼트/너트 등을 빈틈없이 채우고 <code>weighted_base_lid</code>를 <b>M4 × 10 mm 나사 4개</b>로 닫은 뒤 바닥면 4개 홈에 논슬립 패드를 부착합니다.</li>
-  </ol>
-  <table style="margin:5px 0 2px 0;">
+  <table>
     <thead>
-      <tr><th>커튼 무게 등급</th><th>필요 당김력</th><th>최소 총 고정 질량 (본체+추)</th><th>설치 모드 권장 대책</th></tr>
+      <tr>
+        <th style="width:15%;">체결 위치</th>
+        <th style="width:17%;">규격 · 수량</th>
+        <th style="width:16%;">진입 방향</th>
+        <th style="width:14%;">사용 공구</th>
+        <th style="width:38%;">핵심 조립 포인트 (실수 방지)</th>
+      </tr>
     </thead>
     <tbody>
-      <tr><td>경량 쉬어/속커튼</td><td>~8 N</td><td><b>1.45 kg 이상</b></td><td>베이스 내부 밸러스트(~1.1 kg) + 본체(~0.5 kg)로 단독 바닥 거치 OK</td></tr>
-      <tr><td>일반 암막 커튼</td><td>~15 N</td><td><b>2.15 kg 이상</b></td><td>베이스 좌·우 날개에 보조 추 거치 또는 하단 덮개 고리에 1 kg 추 현수</td></tr>
-      <tr><td>중량 이중 암막</td><td>~25 N</td><td><b>3.20 kg 이상</b></td><td>하단 덮개 중앙 스트랩 슬롯에 1.5–2.0 kg 웨이트 백/아령판 현수 권장</td></tr>
+      <tr>
+        <td><strong>매립 육각 너트</strong></td>
+        <td>M5 ×3 + M6 ×1</td>
+        <td><span class="dir dir-nut">STEP 1 사전 매립</span></td>
+        <td>손 / 핀셋</td>
+        <td>격벽 1 <strong>뒷면</strong> 상단 M5×2(기어 전!), 캐리지 뒤 M5×1, 바닥 M6×1</td>
+      </tr>
+      <tr>
+        <td><strong>빨간 M6 압착 노브</strong></td>
+        <td>M6×25 육각볼트 ×1</td>
+        <td><span class="dir dir-up">아래→위 (↑)</span></td>
+        <td>손 (수동)</td>
+        <td>노브 바닥 육각 홈에 볼트 머리 압입 후 하우징 바닥에서 위로 3회전</td>
+      </tr>
+      <tr>
+        <td><strong>모터 고정 (GM25)</strong></td>
+        <td>M3×6 ×6개</td>
+        <td><span class="dir dir-fb">앞→뒤 (→)</span></td>
+        <td>2.5 mm 렌치</td>
+        <td><strong>기어박스 플레이트 앞면 → 모터 면판!</strong> <strong>6 mm 초과 절대 금지</strong></td>
+      </tr>
+      <tr>
+        <td><strong>기어박스 플레이트</strong></td>
+        <td>M3×10 ×4개</td>
+        <td><span class="dir dir-bf">뒤→앞 (←)</span></td>
+        <td>2.5 mm 렌치</td>
+        <td>후면 전장실 개방 상태에서 X=±30 보스로 직선 체결</td>
+      </tr>
+      <tr>
+        <td><strong>상부 가이드 축</strong></td>
+        <td>M5×25 ×2개</td>
+        <td><span class="dir dir-fb">앞→뒤 (→)</span></td>
+        <td>4 mm 렌치</td>
+        <td>625ZZ 베어링 관통 → STEP 1 매립 너트에 <strong>한 손 직선 체결</strong></td>
+      </tr>
+      <tr>
+        <td><strong>아이들러 축</strong></td>
+        <td>M5×25 ×1개</td>
+        <td><span class="dir dir-fb">앞→뒤 (→)</span></td>
+        <td>4 mm 렌치</td>
+        <td>노란 핀치 캐리지 앞면 → 625ZZ ×2 → 캐리지 뒤 M5 매립 너트</td>
+      </tr>
+      <tr>
+        <td><strong>무게추 베이스 본체</strong></td>
+        <td>M4×18 ×4개</td>
+        <td><span class="dir dir-up">아래→위 (↑)</span></td>
+        <td>3 mm 렌치</td>
+        <td><strong>밸러스트 넣기 전</strong> 개방된 베이스 바닥에서 위로 직선 체결!</td>
+      </tr>
+      <tr>
+        <td><strong>무게추 바닥 덮개</strong></td>
+        <td>M4×10 ×4개</td>
+        <td><span class="dir dir-up">아래→위 (↑)</span></td>
+        <td>3 mm 렌치</td>
+        <td>쇠구슬/모래 충전 후 실리콘 패드 부착, 바닥에서 위로 밀봉</td>
+      </tr>
+      <tr>
+        <td><strong>후면 전장 커버</strong></td>
+        <td>M3×10 ×4개</td>
+        <td><span class="dir dir-bf">뒤→앞 (←)</span></td>
+        <td>2.5 mm 렌치</td>
+        <td>배선·로크너트 체결 완료 후 네 모서리 보스에 직선 체결</td>
+      </tr>
+      <tr>
+        <td><strong>12 V 전원 터미널</strong></td>
+        <td>KF301 2P 나사</td>
+        <td><span class="dir dir-bf">뒤→앞 (←)</span></td>
+        <td>일자 드라이버</td>
+        <td>후면 14×14 mm 창 정면 노출 — 커버를 연/닫은 상태 모두 조임 가능</td>
+      </tr>
+      <tr>
+        <td><strong>메인 구동 주축</strong></td>
+        <td>M5×45 + 로크너트</td>
+        <td><span class="dir dir-fb">앞→뒤 (→)</span></td>
+        <td>4 mm + 8 mm 소켓</td>
+        <td>전면 커버→롤러→48T 기어 관통 후, <strong>후면에서 Ø11.5 mm 소켓으로 직선 체결</strong></td>
+      </tr>
+      <tr>
+        <td><strong>전면 안전 커버</strong></td>
+        <td>M4×16 ×4개</td>
+        <td><span class="dir dir-fb">앞→뒤 (→)</span></td>
+        <td>3 mm 렌치</td>
+        <td>줄 장착·주축 관통 완료 후 전면 네 모서리에 체결</td>
+      </tr>
     </tbody>
   </table>
-</div>
 
-<!-- ==================== PAGE 6: STEP 6 (WIRING & ELECTRONICS) ==================== -->
-<div class="page-break"></div>
-<div class="sec-header"><span class="sec-num">05</span><h2>전장 조립 STEP 6 (DRV8876 · 핀 장착 ESP32 · 12V 상시 터미널)</h2></div>
-
-<div class="callout callout-warn">
-  <b>전장 파손 방지 절대 수칙 3가지 (통전 전 반드시 확인!):</b><br>
-  1. <b>Buck 5.0V 선조정 필수:</b> <code>Mini-360 / MP1584</code> 모듈을 <b>ESP32에 연결하기 전에</b> 먼저 12V만 인가하고 <b>멀티미터로 출력이 정확히 <code>5.00 V</code>인지 확인</b>한 뒤 가변저항을 조정하세요. (12V가 그대로 들어가면 ESP32 즉시 소손!)<br>
-  2. <b>홀 엔코더 전원 3.3V 엄수:</b> <code>CHR-GM25-370-ABHL</code>의 엔코더 전원선(Blue)은 <b>반드시 ESP32 <code>3V3</code></b>에 연결하세요. (5V 연결 시 ESP32 GPIO32/33 손상!)<br>
-  3. <b>공통 접지(Common GND):</b> 12V 터미널, DRV8876, Buck, ESP32, 모터 엔코더의 <code>GND</code>가 모두 하나로 연결되어야 PWM과 IPROPI 전류 측정이 정상 작동합니다.
-</div>
-
-<div class="fig-box" style="margin:5px 0;">
-  <img src="./wiring_diagram.svg" style="max-height:255px; object-fit:contain;" alt="DRV8876 Wiring Diagram">
-  <div class="fig-cap">v2.0 공식 배선도 — 12V 2핀 KF301 터미널 블럭 · DRV8876 내장 IPROPI 전류 센싱 · 핀 장착 ESP32-DevKitC</div>
-</div>
-
-<div class="two-col" style="margin-top:6px;">
-  <div>
-    <h3 style="margin-top:2px;">핀별 배선 체크리스트</h3>
-    <table style="margin-top:4px;">
-      <thead><tr><th>출발 (ESP32/전원)</th><th>도착 (모듈 핀)</th><th>기능 / 비고</th></tr></thead>
-      <tbody>
-        <tr><td><b>KF301 +12V</b></td><td>DRV8876 <code>VIN</code> &amp; Buck <code>IN+</code></td><td>18–20 AWG 분기 납땜+수축튜브</td></tr>
-        <tr><td><b>KF301 GND</b></td><td>DRV·Buck·ESP32·Enc <code>GND</code></td><td>공통 접지 (전 모듈 연결)</td></tr>
-        <tr><td><b>Buck OUT+ (5.0V)</b></td><td>ESP32 <code>5V / VIN</code></td><td>멀티미터 5.0V 확인 후 납땜</td></tr>
-        <tr><td><b>ESP32 <code>GPIO 25</code></b></td><td>DRV8876 <code>EN</code></td><td>20 kHz 무소음 PWM 속도</td></tr>
-        <tr><td><b>ESP32 <code>GPIO 26</code></b></td><td>DRV8876 <code>PH</code></td><td>정/역 방향 (HIGH/LOW)</td></tr>
-        <tr><td><b>ESP32 <code>GPIO 13</code></b></td><td>DRV8876 <code>nSLEEP</code></td><td>대기 시 &lt;1 µA 절전</td></tr>
-        <tr><td><b>ESP32 <code>GPIO 14</code></b></td><td>DRV8876 <code>nFAULT</code></td><td>하드웨어 과전류/과열 폴트</td></tr>
-        <tr><td><b>ESP32 <code>GPIO 34</code></b></td><td>DRV8876 <code>IPROPI</code></td><td><b>아날로그 전류 감지 (~1.0 V/A)</b></td></tr>
-        <tr><td><b>ESP32 <code>3V3</code></b></td><td>모터 Pin 5 (Blue)</td><td>홀 엔코더 3.3V 전원</td></tr>
-        <tr><td><b>ESP32 <code>GPIO 32/33</code></b></td><td>모터 Pin 3(Yel)/4(Grn)</td><td>Hall A / Hall B (~937 PPR/회전)</td></tr>
-        <tr><td><b>DRV <code>OUT1 / OUT2</code></b></td><td>모터 Pin 1(Red)/6(Wht)</td><td>18 AWG (반대 회전 시 맞바꿈)</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div>
-    <div class="fig-box">
-      <img src="../exports/renders/dfma_wiring_and_bolts_rear.png" alt="Rear 3D Wiring and Bolts">
-      <div class="fig-cap">후면 전장 3D 배선 하네스 &amp; 볼트 실측 배치도<br>(하단: 핀-업 ESP32 여유 33 mm / 상단: DRV8876·Buck·KF301)</div>
+  <div class="two-col">
+    <div class="card">
+      <h3>시판 부품 (COTS) 준비 체크리스트</h3>
+      <table style="margin-bottom:0;">
+        <tbody>
+          <tr><td><strong>모터</strong></td><td>CHR-GM25-370-ABHL (12 V, 350 RPM, 홀 엔코더) ×1</td></tr>
+          <tr><td><strong>드라이버</strong></td><td>DRV8876 캐리어 보드 (15.2×17.8 mm, IPROPI 내장) ×1</td></tr>
+          <tr><td><strong>MCU / 전원</strong></td><td>ESP32-DevKitC (핀 납땜 상태) ×1 · MP1584 5 V Buck ×1</td></tr>
+          <tr><td><strong>단자대</strong></td><td>KF301 2핀 5.08 mm 스크류 터미널 블록 (12 V 상시) ×1</td></tr>
+          <tr><td><strong>스프링</strong></td><td>DeviceMart <code>[코아씨앤티] CF10-25</code> 노란색 금형 스프링 ×2</td></tr>
+          <tr><td><strong>베어링</strong></td><td><code>625ZZ</code> (내경 5 × 외경 16 × 폭 5 mm) 단일 규격 ×6</td></tr>
+          <tr><td><strong>고무 O-링</strong></td><td>내경 Ø20×선경 3~3.5 mm ×2 · 내경 Ø18×선경 3~3.5 mm ×1</td></tr>
+          <tr><td><strong>밸러스트</strong></td><td>스틸 BB탄/볼트/모래 1.5~2.0 kg + 바닥 미끄럼방지 패드 4개</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="callout callout-ok" style="margin-top:6px; font-size:8.1pt;">
-      <b>모듈 배치 순서:</b><br>
-      1) <b>하단 베이(높이 52.8 mm):</b> 핀 헤더가 납땜된 ESP32를 <b>핀이 위를 향하게(Pins-Up)</b> 스탠드오프에 고정 (USB-C가 좌측 창 정렬).<br>
-      2) <b>상단 선반:</b> <code>DRV8876</code>, <code>Mini-360</code>, <code>KF301</code>을 양면 폼테이프로 고정 (KF301 나사 입구가 후면 커버 창에 밀착!).<br>
-      3) <b>후면 커버 닫기:</b> <code>M3 × 10 mm</code> 나사 4개 체결.
+
+    <div class="card">
+      <h3>필수 조립 공구 &amp; 3D 출력물 요약 (총 13개)</h3>
+      <table style="margin-bottom:5px;">
+        <tbody>
+          <tr><td style="width:32%;"><strong>육각 렌치</strong></td><td>2.5 mm (M3) · 3 mm (M4) · 4 mm (M5)</td></tr>
+          <tr><td><strong>소켓 드라이버</strong></td><td><strong>8 mm 얇은 벽 소켓 (외경 ≤ Ø11.5 mm)</strong> — 후면 M5 로크너트용</td></tr>
+          <tr><td><strong>드라이버 / 기타</strong></td><td>소형 일자 드라이버 (KF301), 니퍼, 듀폰 F-F 점퍼선 10가닥</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:7.6pt; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:5px 7px;">
+        <div><span class="mat-cf">PLA-CF 7종 (~43 g)</span> <code>gear_pinion_12t</code> · <code>gear_driven_48t</code> · <code>drive_roller</code> · <code>idler_roller</code> · <code>pinch_carriage</code> · <code>spring_yoke</code> · <code>gearbox_motor_plate</code></div>
+        <div style="margin-top:4px;"><span class="mat-mt">PLA Matte 6종 (~305 g)</span> <code>main_housing</code> · <code>weighted_base</code> · <code>front_safety_cover</code> · <code>weighted_base_lid</code> · <code>electronics_rear_cover</code> · <code>tension_knob_m6</code></div>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- ==================== PAGE 7: STEP 7-8 (CORD LOADING & CALIBRATION) ==================== -->
-<div class="page-break"></div>
-<div class="sec-header"><span class="sec-num">06</span><h2>커튼 줄 무절단 장착 · 압착력 보정 &amp; 스마트폰 초기 설정</h2></div>
-
-<div class="step-card">
-  <div class="step-title">
-    <div><span class="step-badge">STEP 7</span><span class="step-heading">기존 커튼 줄 절단 없는 3초 장착 &amp; 전면 안전 커버 체결</span></div>
-    <span class="step-parts">M5×45 주축 볼트 · M4×16 × 4</span>
+<!-- ==================== PAGE 3: EXPLODED VIEW & 3D PRINTING ==================== -->
+<div class="page-break">
+  <div class="sec-bar">
+    <h2>02. 전체 분해도 &amp; 3D 프린팅(PLA-CF / PLA Matte) 가이드</h2>
+    <span class="tag">PRINT &amp; PREP</span>
   </div>
-  <ol>
-    <li><b>압착 간격 최대 개방:</b> 하단 빨간 <b>M6 압착 노브</b>를 반시계 방향(CCW)으로 충분히 풀어 <code>pinch_carriage</code>를 아래로 완전히 내립니다 (최대 8 mm 간격 확보 → 5 mm 굵은 줄도 여유 통과).</li>
-    <li><b>고리형 줄 무절단 장착:</b> 기존 커튼의 연속 고리형 줄 하단 루프를 자르지 않고, <code>main_housing</code> 상단 좌·우 라운드 슬롯으로 넣은 뒤 <b>상부 625ZZ 가이드 롤러 2개의 안쪽 → 구동 롤러 아래쪽(210° 감김)</b>을 감싸고 아이들러 O-링 위로 올려놓습니다. <i>(줄이 구동 롤러의 두 O-링 사이 중앙 V-밸리에 정확히 들어갔는지 확인!)</i></li>
-    <li><b>전면 안전 커버 결합:</b> <code>front_safety_cover</code>를 정면에서 밀착시킵니다. 이때 전면 커버 내부의 625ZZ 베어링, 상부 가이드 볼트 2개 선단, 아이들러 M5 축 선단이 모두 커버 소켓/슬롯에 자연스럽게 물려야 합니다.</li>
-    <li><b>구동 주축 &amp; 커버 고정:</b> 전면 커버 중앙 홀에서 <b>M5 × 45 mm 볼트</b>를 밀어 넣어(전면 625ZZ → 구동 롤러 → 48T 기어 → 후면 625ZZ 관통) 뒤쪽에서 M5 로크너트로 체결한 뒤, 커버 모서리 4곳을 <b>M4 × 16 mm 볼트(또는 썸스크류) 4개</b>로 잠급니다.</li>
-  </ol>
-</div>
 
-<div class="step-card">
-  <div class="step-title">
-    <div><span class="step-badge">STEP 8</span><span class="step-heading">단일 M6 노브로 핀치 압착력 정밀 보정 (슬립 방지 &amp; 줄 수명 극대화)</span></div>
-    <span class="step-parts">CF10-25 병렬 강성 ≈ 7.4 N/mm</span>
+  <div class="step-block">
+    <div class="step-img-wrap">
+      <img src="../exports/renders/assembly_exploded.png" style="height:310px; background:#ffffff;" alt="전체 분해도">
+    </div>
+    <div class="fig-cap">전체 분해도 — 모든 13개 3D 출력물 + 6개 625ZZ 베어링 + 3개 O-링 + 노란 CF10-25 스프링 + 4:1 기어트레인 + 전장 보드</div>
   </div>
-  <ol>
-    <li>장치를 커튼 아래 바닥에 거치한 상태에서 하단 <b>18 mm 개방 아치</b>로 손가락을 넣어 빨간 M6 노브를 <b>시계 방향(CW)</b>으로 천천히 조입니다.</li>
-    <li>구동 롤러 O-링과 아이들러 O-링이 줄에 가볍게 닿는 지점(0점)부터 <b>줄을 손으로 당겼을 때 미끄러지지 않는 최소 지점 + 추가 1.5바퀴</b>만 조입니다.</li>
-  </ol>
-  <table style="margin:4px 0 2px 0;">
-    <thead><tr><th>노브 회전수 (접촉 0점 기준)</th><th>스프링 압축량</th><th>발생 핀치력 (F<sub>N</sub>)</th><th>권장 적용 커튼</th></tr></thead>
+
+  <div class="two-col" style="margin-bottom:7px;">
+    <div class="step-block" style="margin-bottom:0;">
+      <div class="step-img-wrap">
+        <img src="../exports/renders/open_mechanism_front.png" style="height:185px;" alt="전면 구동부 정면">
+      </div>
+      <div class="fig-cap">전면 롤러실 내부 구조 (210° 무절단 커튼 줄 경로)</div>
+    </div>
+    <div class="step-block" style="margin-bottom:0;">
+      <div class="step-img-wrap">
+        <img src="../exports/renders/rear_electronics_iso.png" style="height:185px;" alt="후면 전장실">
+      </div>
+      <div class="fig-cap">후면 전장실 (상단 선반 Z=+9 mm · 하단 핀-업 ESP32)</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%;">소재 접두사</th>
+        <th style="width:36%;">해당 STL 파일명 (<code>exports/stl/</code>)</th>
+        <th style="width:16%;">노즐 · 적층</th>
+        <th style="width:14%;">벽 · 채움</th>
+        <th style="width:18%;">서포트 · 주의</th>
+      </tr>
+    </thead>
     <tbody>
-      <tr><td><b>3 회전</b></td><td>3.0 mm</td><td><b>~22 N</b></td><td>일반 폴리에스터 줄 / 경량 다이니마 (~15 N)</td></tr>
-      <tr><td><b>6 회전</b></td><td>6.0 mm</td><td><b>~44 N</b></td><td>중량 암막 커튼 · 일반 다이니마 (~25 N)</td></tr>
-      <tr><td><b>9 회전</b></td><td>9.0 mm</td><td><b>~67 N</b></td><td>최악 초저마찰 코팅 다이니마 (25 N 이상)</td></tr>
+      <tr>
+        <td><span class="mat-cf">PLA_CF_*</span><br><small>고강성 구동부 7종</small></td>
+        <td><code>gear_pinion_12t</code>, <code>gear_driven_48t</code>, <code>drive_roller</code>, <code>idler_roller</code>, <code>pinch_carriage</code>, <code>spring_yoke</code>, <code>gearbox_motor_plate</code></td>
+        <td>0.4 mm 경화노즐<br>0.12~0.16 mm</td>
+        <td>벽 4~5줄<br>40~100% Gyroid</td>
+        <td><strong>서포트 불필요</strong><br>기어 12T는 100% 권장</td>
+      </tr>
+      <tr>
+        <td><span class="mat-mt">PLA_Matte_*</span><br><small>무광 외장부 6종</small></td>
+        <td><code>main_housing</code>, <code>weighted_base</code>, <code>front_safety_cover</code>, <code>weighted_base_lid</code>, <code>electronics_rear_cover</code>, <code>tension_knob_m6</code></td>
+        <td>0.4 mm 일반노즐<br>0.20 mm</td>
+        <td>벽 3~4줄<br>20~25% Gyroid</td>
+        <td>하우징 선반/아치만<br>Tree 서포트(Buildplate)</td>
+      </tr>
     </tbody>
   </table>
-  <div class="callout callout-tip" style="margin:4px 0 0 0;">
-    <b>중요 팁:</b> 필요 이상으로 꽉 조이면 모터 부하와 줄 마모만 커집니다. 항상 <b>“미끄러지지 않는 가장 약한 압착력”</b>을 유지하세요!
+
+  <div class="ok-box" style="margin-top:4px;">
+    <strong>조립 전 3분 후가공 체크:</strong> ① 12T·48T 기어 바닥면의 엘리펀트 풋(버)을 칼날로 살짝 다듬어 맞물림 저항 제거 ② <code>main_housing</code>의 4개 매립 너트 홈에 M5/M6 너트가 헐겁지 않게 들어가는지 가조립 ③ 모든 외곽 모서리에 R5/R6 안전 필렛이 설계되어 있어 맨손 취급 안전!
   </div>
 </div>
 
-<div class="step-card">
-  <div class="step-title">
-    <div><span class="step-badge">STEP 9</span><span class="step-heading">ESP32 펌웨어 업로드 &amp; 스마트폰 자동 엔드스톱 보정</span></div>
-    <span class="step-parts">Arduino IDE 2.x · USB-C 좌측 창</span>
+<!-- ==================== PAGE 4: STEP 1 & STEP 2 ==================== -->
+<div class="page-break">
+  <div class="sec-bar">
+    <h2>03. STEP 1 &amp; STEP 2 — 사전 너트 매립 · O-링 · 베어링 압입</h2>
+    <span class="tag">SUB-ASSEMBLY</span>
   </div>
-  <ol>
-    <li><b>펌웨어 업로드:</b> 좌측 벽 USB-C 창으로 ESP32를 PC에 연결합니다. <code>firmware/esp32_curtain_controller/esp32_curtain_controller.ino</code>를 열어 상단의 <code>WIFI_SSID</code>, <code>WIFI_PASSWORD</code>를 입력 후 보드 <code>ESP32 Dev Module</code>로 업로드합니다. <i>(별도 외부 라이브러리 설치 불필요 — DRV8876 IPROPI 내장 ADC 사용!)</i></li>
-    <li><b>웹 UI 접속:</b> 후면 KF301 터미널에 12V를 인가하면 시리얼 모니터에 할당된 Wi-Fi IP가 표시됩니다. 공유기 연결이 없으면 자동으로 AP(<code>SmartCurtain-Setup</code> / 비번 <code>curtain1234</code>, 주소 <code>http://192.168.4.1</code>)가 열립니다.</li>
-    <li><b>과부하 차단 전류 맞추기:</b> 스마트폰 웹 UI에서 커튼을 짧게 움직이며 화면의 <b>전류(IPROPI)</b> 수치를 확인합니다. <b>과부하 정지 전류 슬라이더</b>를 <code>평상시 주행 전류 × 1.6 ~ 1.8</code>로 설정하세요 (기본값 <code>700 mA ≈ 38 N</code>).</li>
-    <li><b>0% / 100% 개폐 위치 저장:</b>
-      <ul>
-        <li><b>수동 보정(가장 정확):</b> 웹 UI로 커튼을 완전 열림까지 이동 → <code>현재 위치 = 완전 열림(0%)</code> 클릭 → 완전 닫힘까지 이동 → <code>현재 위치 = 완전 닫힘(100%)</code> 클릭 (NVS 플래시 영구 저장).</li>
-        <li><b>원클릭 자동 보정:</b> <code>자동 엔드스톱 보정</code> 버튼을 누르면 저속으로 양쪽 레일 끝단을 부드럽게 감지하고 <b>6 mm 역방향 장력 해제</b> 후 0%/100%를 자동 저장합니다.</li>
-      </ul>
-    </li>
-  </ol>
-</div>
 
-<!-- ==================== PAGE 8: FEM, TROUBLESHOOTING & MAINTENANCE ==================== -->
-<div class="page-break"></div>
-<div class="sec-header"><span class="sec-num">07</span><h2>FEM 구조 검증 · 트러블슈팅 &amp; 정기 유지보수</h2></div>
-
-<h3 style="margin-top:2px;">7-1. CalculiX 3D FEM 구조 안전성 검증 요약 (PLA-CF 최악 하중 70 N / 0.66 N·m)</h3>
-<div class="two-col">
-  <div class="fig-box">
-    <img src="../fea/fem_stress_summary.png" alt="CalculiX FEM Stress Summary">
-    <div class="fig-cap">Netgen C3D10 + CalculiX Von Mises 응력 분포 (반력 평형 오차 0.000 N)</div>
+  <!-- STEP 1 -->
+  <div class="step-block">
+    <div class="step-img-wrap">
+      <img src="../exports/renders/manual/step1_annotated.png" style="height:328px;" alt="STEP 1 조립도">
+    </div>
+    <div class="chip-grid-2">
+      <div class="chip"><span class="num c-red">1</span><span><strong>빨간 M6 노브:</strong> M6×25 육각볼트 머리를 노브 바닥 육각 홈에 <strong>아래→위(↑)</strong>로 끝까지 압입합니다.</span></div>
+      <div class="chip"><span class="num c-blue">2</span><span><strong>바닥 M6 너트:</strong> M6 육각 너트 1개를 <code>main_housing</code> 롤러실 바닥 중앙 육각 홈에 안착합니다.</span></div>
+      <div class="chip"><span class="num c-amber">3</span><span><strong>캐리지 M5 너트:</strong> M5 육각 너트 1개를 노란 <code>pinch_carriage</code> 뒷면 중앙 육각 홈에 끼웁니다.</span></div>
+      <div class="chip"><span class="num c-green">4</span><span><strong>격벽 1 뒷면 M5×2:</strong> <strong>기어 조립 전에 반드시!</strong> 격벽 1 뒷면 상단 좌·우 육각 홈에 M5 너트 2개를 넣습니다.</span></div>
+    </div>
   </div>
-  <div>
-    <table style="margin-top:0;">
-      <thead><tr><th>PLA-CF 부품</th><th>최대 변위</th><th>응력 (99.5%)</th><th>안전율 (Z/XY)</th><th>판정</th></tr></thead>
-      <tbody>
-        <tr><td><code>gear_pinion_12t</code></td><td>0.026 mm</td><td>9.12 MPa</td><td><b>2.7× / 4.9×</b></td><td><span class="tag-pass">PASS</span></td></tr>
-        <tr><td><code>drive_roller</code></td><td>0.025 mm</td><td>7.10 MPa</td><td><b>3.5× / 6.3×</b></td><td><span class="tag-pass">PASS</span></td></tr>
-        <tr><td><code>pinch_carriage</code></td><td>0.057 mm</td><td>4.24 MPa</td><td><b>5.9× / 10.6×</b></td><td><span class="tag-pass">PASS</span></td></tr>
-        <tr><td><code>gear_driven_48t</code></td><td>0.012 mm</td><td>2.91 MPa</td><td><b>8.6× / 15.5×</b></td><td><span class="tag-pass">PASS</span></td></tr>
-        <tr><td><code>main_housing</code></td><td>0.036 mm</td><td>1.23 MPa</td><td><b>20.4× / 36.7×</b></td><td><span class="tag-pass">PASS</span></td></tr>
-      </tbody>
-    </table>
-    <div class="callout callout-ok" style="font-size:8pt; margin-top:4px;">
-      <b>안전 필렛 적용 완료:</b> 본체 외곽 <code>R5.0 mm</code>, 바닥 베이스 <code>R6.0 mm</code>, 전면 커버 <code>R2.2 mm</code>, 아치 기둥 <code>R2.5 mm</code>, 줄 입구 <code>R1.6 mm</code>, M6 노브 <code>1.2 mm</code> 모따기로 날카로운 모서리·손 베임·줄 마모를 원천 제거했습니다.
+
+  <!-- STEP 2 -->
+  <div class="step-block" style="margin-bottom:0;">
+    <div class="step-img-wrap">
+      <img src="../exports/renders/manual/step2_annotated.png" style="height:328px;" alt="STEP 2 조립도">
+    </div>
+    <div class="chip-grid-2">
+      <div class="chip"><span class="num c-blue">1</span><span><strong>구동 롤러 O-링 ×2:</strong> 내경 Ø20×선경 3~3.5 mm 고무 O-링 2개를 좌·우 홈에 끼워 중앙 고무 V-골을 만듭니다.</span></div>
+      <div class="chip"><span class="num c-green">2</span><span><strong>아이들러 625ZZ ×2:</strong> 625ZZ 베어링 2개를 아이들러 양쪽에서 <strong>수직(→ ←)</strong>으로 끝까지 압입합니다.</span></div>
+      <div class="chip"><span class="num c-red">3</span><span><strong>아이들러 O-링 ×1:</strong> 내경 Ø18×선경 3~3.5 mm O-링 1개를 아이들러 중앙 외경 홈에 감아 끼웁니다.</span></div>
+      <div class="chip"><span class="num c-purple">4</span><span><strong>잔여 625ZZ ×2:</strong> 전면 안전 커버 중앙 보스 1개 + 기어박스 플레이트 후면 보스 1개에 미리 압입합니다.</span></div>
     </div>
   </div>
 </div>
 
-<h3>7-2. 현장 트러블슈팅 진단표 (문제 발생 시 1분 해결)</h3>
-<table>
-  <thead>
-    <tr><th style="width:24%;">증상</th><th style="width:34%;">주요 원인</th><th style="width:42%;">해결 방법</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><b>모터는 도는데 줄이 미끄러짐</b></td><td>① M6 노브 압착력 부족<br>② O-링 표면에 먼지/유분 부착</td><td>① M6 노브를 CW로 1–2바퀴 추가 조임<br>② 전면 커버 열고 O-링을 알코올 스왑/마른 천으로 세척 (윤활유 금지!)</td></tr>
-    <tr><td><b>열기/닫기 방향이 반대로 동작</b></td><td>모터 <code>M+/M-</code> 극성이 반대</td><td>DRV8876의 <code>OUT1</code>과 <code>OUT2</code> 전선을 서로 맞바꾸거나, 펌웨어 <code>PH</code> HIGH/LOW 반전</td></tr>
-    <tr><td><b>구동 시 본체가 줄을 타고 들림</b></td><td>무게추 총 질량이 <code>F_pull + 2T2</code>보다 가벼움</td><td>베이스 내부 밸러스트 추가, 또는 하단 덮개 중앙 스트랩 슬롯에 1–2 kg 보조 웨이트 백 현수</td></tr>
-    <tr><td><b>주행 도중 자꾸 과부하 정지</b></td><td>① <code>IPROPI</code> 임계치가 너무 낮음<br>② <code>IPROPI</code> 저항값이 보드마다 다름</td><td>① 웹 UI 슬라이더를 850–1000 mA로 상향<br>② 주행 중 표시되는 mA 확인 후 펌웨어 <code>IPROPI_VOLTS_PER_AMP</code> 보정</td></tr>
-    <tr><td><b>전원을 켰는데 ESP32가 안 켜짐</b></td><td>Buck 출력 미조정 또는 <code>GND</code> 미연결</td><td>즉시 전원 차단 후 멀티미터로 Buck <code>OUT+</code> = <code>5.0V</code> 및 공통 GND 도통 점검</td></tr>
-    <tr><td><b>기어에서 딱딱거리는 소음</b></td><td>12T/48T 치면에 미세한 프린팅 찌꺼기</td><td>기어박스 플레이트 분리 후 치면 찌꺼기 제거 + 실리콘 구리스 극소량 도포 (O-링 접촉 금지!)</td></tr>
-  </tbody>
-</table>
+<!-- ==================== PAGE 5: STEP 3 (GEARBOX & MOTOR) ==================== -->
+<div class="page-break">
+  <div class="sec-bar">
+    <h2>04. STEP 3 — 4:1 외장 기어 &amp; 모터 조립 (볼트 진입 방향 주의!)</h2>
+    <span class="tag">DRIVETRAIN</span>
+  </div>
 
-<h3>7-3. 정기 유지보수 가이드</h3>
-<table>
-  <thead>
-    <tr><th style="width:16%;">점검 주기</th><th style="width:32%;">점검 항목</th><th style="width:52%;">권장 조치</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><b>매월 (10초)</b></td><td>전면 점검창으로 줄 정렬 및 O-링 상태 확인</td><td>줄이 중앙 V-밸리에 안착해 있는지 육안 확인, 먼지 누적 시 마른 면봉 청소</td></tr>
-    <tr><td><b>3–6개월</b></td><td>줄 장력 및 핀치 압착력 점검</td><td>섬유 줄 미세 연신 시 M6 노브 0.5바퀴 증압, 하우징·베이스 볼트 풀림 점검</td></tr>
-    <tr><td><b>여름철</b></td><td>창가 직사광선 노출 온도 점검</td><td>PLA 연화(58°C) 방지를 위해 본체가 강한 햇빛에 직사 노출되지 않도록 위치 조정</td></tr>
-    <tr><td><b>1년 / 마모 시</b></td><td>고무 O-링(3개) 및 625ZZ 베어링 점검</td><td>전면 커버만 열어 O-링 3개를 새 부품(약 500원)으로 2분 만에 교체 가능</td></tr>
-  </tbody>
-</table>
+  <div class="step-block">
+    <div class="step-img-wrap">
+      <img src="../exports/renders/manual/step3_annotated.png" style="height:415px;" alt="STEP 3 기어박스 조립도">
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="step-block" style="margin-bottom:0;">
+        <div class="step-img-wrap">
+          <img src="../exports/renders/gearbox_mesh_rear.png" style="height:245px;" alt="4:1 기어 맞물림 검증">
+        </div>
+        <div class="fig-cap">48T ↔ 12T 인벌류트 맞물림 (중심거리 30.27 mm · X=±30 M3 보스)</div>
+      </div>
+      <div class="warn">
+        <strong>절대 주의 — M3×6 볼트 길이 초과 금지!</strong><br>
+        모터 면판 체결 볼트는 반드시 <strong>M3×6 mm</strong>만 사용하세요. 플레이트 두께(3.5 mm)를 뺀 나사산 삽입 깊이가 2.5 mm로 딱 맞습니다. 8 mm 이상 볼트를 넣으면 GM25-370 내부 유성기어가 파손됩니다!
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>STEP 3 조립 순서 (그림 번호 ① → ⑤ 순)</h3>
+      <div class="chip-grid-1" style="margin-top:0;">
+        <div class="chip"><span class="num c-blue">1</span><span><strong>48T 피동 기어 결합 (←):</strong> 전면에서 넣은 구동 롤러의 12 mm 육각 스템(뒤쪽 돌출)에 48T 기어를 후면에서 끼워 맞춥니다.</span></div>
+        <div class="chip"><span class="num c-red">2</span><span><strong>모터 고정 M3×6 ×6 <span class="dir dir-fb">앞→뒤</span>:</strong> <code>gearbox_motor_plate</code> <strong>앞면</strong>에서 M3×6 볼트 6개를 넣어 뒤쪽 GM25-370 모터 면판에 체결합니다. (모터 하단 커넥터가 아래를 향하도록 정렬)</span></div>
+        <div class="chip"><span class="num c-orange">3</span><span><strong>12T 피니언 압입:</strong> 플레이트 앞쪽으로 나온 모터 4 mm D-축에 12T 피니언 기어의 D-컷 방향을 맞춰 끝까지 압입합니다.</span></div>
+        <div class="chip"><span class="num c-green">4</span><span><strong>플레이트 고정 M3×10 ×4 <span class="dir dir-bf">뒤→앞</span>:</strong> 12T와 48T 기어 이빨을 부드럽게 맞물리며 플레이트를 밀착시킨 뒤, 후면 개방 공간에서 X=±30 네 구멍에 M3×10 볼트 4개를 직선 체결합니다.</span></div>
+        <div class="chip"><span class="num c-slate">5</span><span><strong>손 회전 점검:</strong> 전면에서 구동 롤러를 손으로 살짝 돌려 48T ↔ 12T 기어가 걸림 없이 매끄럽게 맞물리는지 확인합니다.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 6: STEP 4 & STEP 5 ==================== -->
+<div class="page-break">
+  <div class="sec-bar">
+    <h2>05. STEP 4 &amp; STEP 5 — 상부 가이드 · 스프링 캐리지 · 무게추 베이스(↑)</h2>
+    <span class="tag">MECHANISM &amp; BASE</span>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-block">
+    <div class="step-img-wrap">
+      <img src="../exports/renders/manual/step4_annotated.png" style="height:330px;" alt="STEP 4 핀치 메커니즘">
+    </div>
+    <div class="chip-grid-2">
+      <div class="chip"><span class="num c-red">1</span><span><strong>상부 가이드 <span class="dir dir-fb">앞→뒤</span>:</strong> 625ZZ 베어링 2개에 M5×25 볼트 2개를 앞에서 넣어 STEP 1 매립 너트에 한 손으로 체결합니다.</span></div>
+      <div class="chip"><span class="num c-blue">2</span><span><strong>아이들러 축 <span class="dir dir-fb">앞→뒤</span>:</strong> 베어링·O-링 장착된 아이들러를 노란 캐리지에 넣고 M5×25 볼트 1개를 앞에서 뒤로 체결합니다.</span></div>
+      <div class="chip"><span class="num c-amber">3</span><span><strong>노란 스프링 ×2 (↑):</strong> <code>spring_yoke</code>의 Ø4.4 mm 보스 2개에 <code>CF10-25</code> 스프링을 꽂고, 캐리지와 함께 레일 아래에서 위로 밀어 넣습니다.</span></div>
+      <div class="chip"><span class="num c-green">4</span><span><strong>빨간 M6 노브 <span class="dir dir-up">아래→위</span>:</strong> 하우징 바닥 아래에서 M6 노브를 위로 3회전만 가체결해 스프링·요크가 빠지지 않게 잡아줍니다.</span></div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step-block" style="margin-bottom:0;">
+    <div class="step-img-wrap">
+      <img src="../exports/renders/manual/step5_annotated.png" style="height:330px;" alt="STEP 5 무게추 베이스">
+    </div>
+    <div class="chip-grid-2">
+      <div class="chip"><span class="num c-red">1</span><span><strong>본체-베이스 체결 <span class="dir dir-up">아래→위</span>:</strong> <strong>밸러스트를 넣기 전에!</strong> 개방된 베이스 바닥 4개 카운터보어로 M4×18 볼트 4개를 위로 직선 체결합니다.</span></div>
+      <div class="chip"><span class="num c-blue">3</span><span><strong>22 mm 아치 정렬 확인:</strong> 베이스를 뒤집기 전, 빨간 M6 노브가 전면 22 mm 손가락 아치 중앙에 걸림 없이 위치하는지 확인합니다.</span></div>
+      <div class="chip" style="grid-column: span 2;"><span class="num c-green">2</span><span><strong>밸러스트 충전 &amp; 바닥 덮개 <span class="dir dir-up">아래→위</span>:</strong> 베이스 내부에 <strong>1.5~2.0 kg</strong>(스틸 BB탄/볼트/모래+목공풀)을 채운 뒤 <code>weighted_base_lid</code>를 덮고 M4×10 볼트 4개로 밀봉 → 모서리 4곳에 실리콘 미끄럼방지 패드를 부착합니다.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 7: STEP 6 (3D WIRING & REAR COVER) ==================== -->
+<div class="page-break">
+  <div class="sec-bar">
+    <h2>06. STEP 6 — 후면 3D 배선 하네스 · 핀맵 &amp; 후면 커버 체결</h2>
+    <span class="tag">ELECTRONICS</span>
+  </div>
+
+  <div class="step-block">
+    <div class="step-img-wrap">
+      <img src="../exports/renders/manual/step6_annotated.png" style="height:295px;" alt="STEP 6 후면 3D 배선">
+    </div>
+    <div class="chip-grid-2">
+      <div class="chip"><span class="num c-blue">1</span><span><strong>상단 선반(Z=+9 mm):</strong> DRV8876(파랑)·5 V Buck(청록)·KF301(초록)을 양면폼테이프로 고정합니다. 선반 아래로 33 mm 손가락 여유 공간이 확보됩니다.</span></div>
+      <div class="chip"><span class="num c-green">2</span><span><strong>12 V KF301 <span class="dir dir-bf">뒤→앞</span>:</strong> 후면 커버의 14×14 mm 사각 창으로 나사 머리가 정면 노출되어 일자 드라이버로 직선 체결합니다.</span></div>
+      <div class="chip"><span class="num c-amber">3</span><span><strong>하단 핀-업 ESP32:</strong> 납땜된 핀이 위를 향하게 하단 포스트에 올려 USB-C 포트가 좌측 14×8 mm 창에 정렬되게 합니다.</span></div>
+      <div class="chip"><span class="num c-red">4</span><span><strong>후면 커버 <span class="dir dir-bf">뒤→앞</span>:</strong> <em>STEP 7의 M5 로크너트를 먼저 체결한 뒤</em> 마지막에 M3×10 볼트 4개로 후면 커버를 닫습니다.</span></div>
+    </div>
+  </div>
+
+  <div class="step-block" style="padding:5px 8px;">
+    <div class="step-img-wrap" style="background:#ffffff;">
+      <img src="./wiring_diagram.svg" style="height:240px;" alt="전체 회로 배선도">
+    </div>
+  </div>
+
+  <div class="two-col">
+    <table style="margin-bottom:0;">
+      <thead>
+        <tr><th style="width:28%;">ESP32 핀</th><th style="width:32%;">연결 대상</th><th style="width:40%;">기능 / 역할</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>VIN (5V) / GND</code></td><td>Mini-360 / MP1584 OUT+ / OUT-</td><td>5 V 로직 전원 (공통 GND 필수)</td></tr>
+        <tr><td><code>GPIO25</code></td><td>DRV8876 <code>EN</code></td><td>PWM 속도 제어 (20 kHz, 무소음)</td></tr>
+        <tr><td><code>GPIO26</code></td><td>DRV8876 <code>PH</code></td><td>정회전 / 역회전 방향 제어</td></tr>
+        <tr><td><code>GPIO13 / 14</code></td><td>DRV8876 <code>nSLEEP / nFAULT</code></td><td>슬립 해제(HIGH) / 과열·단락 감지</td></tr>
+        <tr><td><code>GPIO34 (ADC)</code></td><td>DRV8876 <code>IPROPI</code></td><td>실시간 전류 감지 (INA219 불필요)</td></tr>
+        <tr><td><code>GPIO32 / 33</code></td><td>GM25 홀 <code>A(노랑) / B(초록)</code></td><td>3.3 V 쿼드러처 엔코더 (위치·스톨)</td></tr>
+      </tbody>
+    </table>
+
+    <div>
+      <div class="warn" style="margin-top:0;">
+        <strong>전원 배선 필수 안전 규칙 3가지:</strong><br>
+        1. <strong>Buck 5.0 V 사전 조정:</strong> ESP32 연결 전 멀티미터로 MP1584 출력을 반드시 <code>5.0 V</code>로 맞춘 뒤 연결하세요.<br>
+        2. <strong>극성·공통 접지:</strong> KF301(12 V) +/- 극성 확인, 12 V GND·Buck GND·DRV8876 GND·ESP32 GND를 반드시 하나로 묶으세요.<br>
+        3. <strong>USB 업로드 시:</strong> PC USB 연결 중에는 12 V 어댑터를 분리하거나 Buck 5 V 선을 빼는 것이 안전합니다.
+      </div>
+      <div class="tip">
+        <strong>엔코더 전원:</strong> GM25-370-ABHL 홀 센서 <code>VCC</code>는 반드시 ESP32의 <strong>3.3 V</strong> 핀에 연결하세요 (5 V 인가 시 GPIO 손상 주의).
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 8: STEP 7, 8, 9 (CORD, COVER, CALIBRATION) ==================== -->
+<div class="page-break">
+  <div class="sec-bar">
+    <h2>07. STEP 7~9 — 커튼 줄 무절단 장착 · 전면 커버 · 장력 세팅 · 펌웨어</h2>
+    <span class="tag">FINAL SETUP</span>
+  </div>
+
+  <div class="step-block">
+    <div class="step-img-wrap">
+      <img src="../exports/renders/manual/step7_annotated.png" style="height:375px;" alt="STEP 7 줄 장착 및 전면 커버">
+    </div>
+    <div class="chip-grid-2">
+      <div class="chip"><span class="num c-orange">1</span><span><strong>줄 무절단 210° 감김:</strong> 커튼 줄(Ø1.5~4.5 mm / 비드 체인)을 자르지 않고 상단 8 mm 슬롯(↓)으로 넣어 두 상부 가이드 사이 → 구동 롤러 V-골 → 아이들러 아래로 감습니다.</span></div>
+      <div class="chip"><span class="num c-red">2</span><span><strong>M5×45 주축 <span class="dir dir-fb">앞→뒤</span>:</strong> 전면 커버 중앙 625ZZ → 구동 롤러 → 48T 기어 → 후면 625ZZ로 관통한 뒤, 후면에서 <strong>8 mm 얇은 소켓(Ø11.5 mm)</strong>으로 M5 로크너트를 직선 체결합니다.</span></div>
+      <div class="chip"><span class="num c-blue">3</span><span><strong>전면 커버 <span class="dir dir-fb">앞→뒤</span>:</strong> M4×16 볼트 4개로 전면 안전 커버를 고정하고, 로크너트 체결이 끝나면 STEP 6의 후면 커버(M3×10 ×4)를 닫습니다.</span></div>
+      <div class="chip"><span class="num c-green">4</span><span><strong>빨간 M6 노브 조임:</strong> 전면 하단 22 mm 아치로 손가락을 넣어 빨간 M6 노브를 시계 방향으로 돌려 커튼 무게에 맞게 압착력을 세팅합니다.</span></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>STEP 8. 빨간 M6 노브 장력 세팅 가이드</h3>
+      <table style="margin-bottom:5px;">
+        <thead>
+          <tr><th>커튼 종류</th><th>노브 회전수</th><th>스프링 압축</th><th>압착 하중</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>가벼운 쉬어 / 블라인드</td><td>접촉 후 +2회전</td><td>2.0 mm</td><td>~15 N</td></tr>
+          <tr><td><strong>일반 가정용 커튼 (권장)</strong></td><td><strong>접촉 후 +4~5회전</strong></td><td><strong>4.5 mm</strong></td><td><strong>~33 N</strong></td></tr>
+          <tr><td>무거운 이중 암막 커튼</td><td>접촉 후 +6~7회전</td><td>6.5 mm</td><td>~48 N</td></tr>
+          <tr><td>최대 허용 한계 (FEM 기준)</td><td>최대 +9회전 이하</td><td>≤ 9.5 mm</td><td>≤ 70 N</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:7.6pt; color:#334155;">
+        <strong>세팅 팁:</strong> 줄을 살짝 당겼을 때 미끄러지지 않을 만큼만 조이세요. 과도하게 조이면 모터 부하만 커집니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>STEP 9. ESP32 펌웨어 업로드 &amp; 2분 자동 보정</h3>
+      <ol style="margin:0; padding-left:15px; font-size:7.8pt; line-height:1.45;">
+        <li>Arduino IDE에서 <code>firmware/esp32_curtain_controller/esp32_curtain_controller.ino</code> 열기 (보드: <strong>ESP32 Dev Module</strong>).</li>
+        <li>상단 <code>WIFI_SSID</code>, <code>WIFI_PASSWORD</code> 입력 후 좌측 USB-C 창으로 업로드.</li>
+        <li>USB 분리 후 12 V 3 A 어댑터를 후면 <code>KF301</code>에 연결.</li>
+        <li>웹 UI(또는 <code>BOOT</code> 버튼)에서 <strong>Auto-Calibrate</strong> 실행 → 양 끝단 자동 스톨 감지(<code>IPROPI</code> 과전류 + 홀 펄스 정지) 후 <code>0%~100%</code> 구간 자동 저장!</li>
+      </ol>
+      <div class="ok-box" style="margin-top:5px; padding:4px 7px; font-size:7.5pt;">
+        <strong>초회 확인:</strong> 첫 구동 시 반대 방향으로 움직이면 DRV8876의 <code>OUT1 / OUT2</code> 모터 선 2가닥을 맞바꾸세요.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 9: DFMA, FEM, TROUBLESHOOTING ==================== -->
+<div>
+  <div class="sec-bar">
+    <h2>08. 조립성(DFMA) · 3D FEM 구조 안전성 검증 &amp; 트러블슈팅</h2>
+    <span class="tag">VERIFICATION &amp; CARE</span>
+  </div>
+
+  <div class="two-col" style="margin-bottom:7px;">
+    <div class="step-block" style="margin-bottom:0;">
+      <div class="step-img-wrap">
+        <img src="../exports/renders/dfma_tool_access_rear.png" style="height:220px;" alt="DFMA 후면 공구 접근성">
+      </div>
+      <div class="fig-cap">DFMA 3D 간섭 검증 — 공구 17/17 · 손 공간 2/2 · 배선 9/9 (충돌 0건 PASS)</div>
+    </div>
+    <div class="step-block" style="margin-bottom:0;">
+      <div class="step-img-wrap">
+        <img src="../fea/fem_stress_summary.png" style="height:220px;" alt="CalculiX 3D FEM 결과">
+      </div>
+      <div class="fig-cap">CalculiX 3D FEM (70 N 최악 조건) — 전 부품 안전율 2.7×~32× PASS</div>
+    </div>
+  </div>
+
+  <div class="ok-box" style="margin-top:0; margin-bottom:7px; font-size:7.8pt;">
+    <strong>FEM 검증 핵심 결론:</strong> 최악 구속 토크(0.66 N·m) + 최대 스프링 압착(70 N) 조건에서 <code>gear_pinion_12t</code> 9.12 MPa(SF 4.9× XY / 2.7× Z), <code>drive_roller</code> 7.10 MPa, <code>pinch_carriage</code> 4.24 MPa, <code>gear_driven_48t</code> 2.91 MPa(모두 PLA-CF), <code>main_housing</code>은 <strong>1.23 MPa (SF 32×)</strong>로 외장부 <strong>PLA Matte 사용 안전성</strong>이 수치적으로 완전히 입증되었습니다.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%;">발생 증상</th>
+        <th style="width:32%;">주요 원인</th>
+        <th style="width:44%;">즉시 해결 방법</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>커튼 줄이 헛돌며 미끄러짐</strong></td>
+        <td>압착 장력 부족 또는 O-링 표면 먼지</td>
+        <td>전면 22 mm 아치로 빨간 M6 노브를 시계 방향으로 1~2회전 추가 조임 · 알코올 솜으로 O-링 3개 닦기</td>
+      </tr>
+      <tr>
+        <td><strong>구동 중 멈춤 (오탐 스톨)</strong></td>
+        <td>과도한 노브 조임 또는 기어 버(Burr)</td>
+        <td>M6 노브를 1회전 풀기 · 12T/48T 기어 치형 버 제거 · 웹 UI 또는 펌웨어 <code>stallLimitMa</code>(기본 700 mA) 임계값 상향</td>
+      </tr>
+      <tr>
+        <td><strong>본체가 바닥에서 들림/밀림</strong></td>
+        <td>밸러스트 무게 부족 또는 패드 미부착</td>
+        <td>베이스 내부 무게추를 1.8~2.0 kg까지 보강 · 바닥 4모서리 실리콘 미끄럼방지 패드 확인</td>
+      </tr>
+      <tr>
+        <td><strong>ESP32 재부팅 / Wi-Fi 끊김</strong></td>
+        <td>MP1584 5 V 전압 강하 또는 접지 불량</td>
+        <td>12 V 3 A 이상 어댑터 사용 · Buck 출력 5.05 V 재조정 · 12 V / Buck / ESP32 공통 GND 점검</td>
+      </tr>
+      <tr>
+        <td><strong>모터가 반대로 동작함</strong></td>
+        <td>모터 극성 또는 <code>PH</code> 논리 반전</td>
+        <td>DRV8876 <code>OUT1 / OUT2</code> 모터 선 2가닥 맞바꾸기 (또는 펌웨어 <code>PIN_DRV_PH</code> HIGH/LOW 반전)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>정기 점검 &amp; 소모품 관리</h3>
+      <ul style="margin:0; padding-left:15px; font-size:7.7pt; line-height:1.45;">
+        <li><strong>3~6개월마다:</strong> 전면 커버(M4×16 ×4)만 열어 고무 O-링 먼지 청소 (줄 분리 불필요).</li>
+        <li><strong>1년마다:</strong> 12T/48T 기어 마모 확인 및 PTFE 건식 윤활제(또는 실리콘 구리스) 소량 도포.</li>
+        <li><strong>O-링 교체:</strong> 시판 NBR/실리콘 O-링(Ø20×2, Ø18×1)으로 3분 내 교체 가능.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>소재 열변형 안전 주의 (PLA-CF / PLA Matte)</h3>
+      <ul style="margin:0; padding-left:15px; font-size:7.7pt; line-height:1.45;">
+        <li>PLA 계열 열변형 온도(T<sub>g</sub> ≈ 58°C)를 고려해 여름철 직사광선이 직접 닿는 유리창 바로 앞은 피하고, <strong>커튼 안쪽 그늘 바닥</strong>에 설치하세요.</li>
+        <li>DRV8876은 내장 전류 제한과 <code>nSLEEP</code> 절전(대기 시 0 W)을 지원하므로 정상 사용 시 내부 발열이 40°C 미만으로 유지됩니다.</li>
+      </ul>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>

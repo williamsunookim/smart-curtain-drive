@@ -33,23 +33,25 @@
 
 ---
 
-## 3. 3D 프린팅 부품 목록 (100% PLA-CF + PLA Matte · 총 13종 STL)
+## 3. 3D 프린팅 부품 목록 (파일명에 소재 명시 · 총 13종 STL)
 
-> **재료 배정 이유**: PLA Matte는 표면이 깔끔하지만 층간 결합력과 내크리프성이 약합니다. **스프링 하중·기어·구동 토크를 받는 9개 핵심 부품은 반드시 `PLA-CF`**로, **외장 커버·베이스 4개 부품은 밝은 색 `PLA Matte`**로 출력하세요 (밝은 색 외장이 창가 햇빛 열을 반사해 PLA $T_g \approx 58^\circ\text{C}$ 연화를 막아줍니다).
+> **FEM 검증 기반 PLA Matte 최대 활용 배정**:  
+> - CalculiX 3D FEM 결과 `main_housing` 하단 브리지 응력이 `1.23 MPa`(최약 Z축 기준도 PLA Matte 안전율 **14.6×**)로 확인되어 **`main_housing`과 `tension_knob_m6`까지 PLA Matte로 안전하게 전환**했습니다!  
+> - 결과적으로 **PLA-CF는 내부 구동계·기어·상시 스프링 하중 7개 소형 부품(총 ~43 g)**에만 쓰고, 나머지 **외장 전체 6개 부품(~304 g, 전체의 88%)은 깔끔한 PLA Matte**로 출력할 수 있습니다.
 
-| 파일명 (`exports/stl/`) | 지정 필라멘트 | 예상 중량 | 권장 출력 설정 |
+| STL 파일명 (`exports/stl/`) | 지정 필라멘트 | 예상 중량 | 권장 출력 설정 |
 |---|---|---:|---|
-| `main_housing.stl` | **PLA-CF (필수)** | ~152.5 g | 벽 5줄, 채움 30–35% Gyroid (하단 M6 스프링 반력 지지) |
-| `gearbox_motor_plate.stl` | **PLA-CF (필수)** | ~19.5 g | 벽 5줄, 채움 40% |
-| `pinch_carriage.stl` | **PLA-CF (필수)** | ~8.5 g | **벽 5줄, 채움 50%** (상시 40–70 N 스프링 하중) |
-| `gear_driven_48t.stl` | **PLA-CF (필수)** | ~6.8 g | **레이어 0.16 mm, 벽 4줄, 채움 50%** (내마모성 최고) |
-| `drive_roller_pla_cf.stl` | **PLA-CF (필수)** | ~4.5 g | **벽 5줄, 채움 50%** (이중 O-링 홈 + 10 mm 육각 스템) |
-| `spring_yoke.stl` | **PLA-CF (필수)** | ~2.4 g | **벽 5줄, 채움 50%** (CF10-25용 Ø4.4 보스) |
-| `tension_knob_m6.stl` | **PLA-CF** | ~2.2 g | 벽 4줄, 채움 40% |
-| `idler_roller_pla_cf.stl` | **PLA-CF (필수)** | ~1.5 g | **벽 4줄, 채움 50%** (중앙 O-링 홈 + 625ZZ 2개 수납) |
-| `gear_pinion_12t.stl` | **PLA-CF (필수)** | ~0.5 g | **레이어 0.12–0.16 mm, 채움 100%** (4 mm D-축) |
-| `weighted_base.stl` | **PLA Matte** *(또는 PLA-CF)* | ~113.6 g | 벽 4줄, 채움 25% (뒤집어 무서포트 출력) |
-| `front_safety_cover.stl` | **PLA Matte (밝은 색 권장)** | ~31.0 g | 벽 4줄, 채움 25% (외면 바닥 밀착) |
-| `weighted_base_lid.stl` | **PLA Matte** | ~22.2 g | 벽 4줄, 채움 30% |
-| `electronics_rear_cover.stl` | **PLA Matte (밝은 색 권장)** | ~18.0 g | 벽 3줄, 채움 20% |
-| **합계** | **PLA-CF ~198 g + PLA Matte ~185 g** | **~383 g** | **TPU·PETG 전혀 불필요 (경화강 노즐 권장)** |
+| `PLA_CF_gear_pinion_12t.stl` | **PLA-CF (필수)** | ~0.5 g | **레이어 0.12–0.16 mm, 채움 100%** (최고 응력 부위) |
+| `PLA_CF_gear_driven_48t.stl` | **PLA-CF (필수)** | ~6.8 g | **레이어 0.16 mm, 벽 4줄, 채움 50%** (기어 내마모) |
+| `PLA_CF_drive_roller.stl` | **PLA-CF (필수)** | ~4.5 g | **벽 5줄, 채움 50%** (70 N + 0.66 N·m 육각 스템) |
+| `PLA_CF_idler_roller.stl` | **PLA-CF (필수)** | ~1.0 g | **벽 4줄, 채움 50%** (625ZZ 2개 수납) |
+| `PLA_CF_pinch_carriage.stl` | **PLA-CF (필수)** | ~8.5 g | **벽 5줄, 채움 50%** (상시 70 N 스프링 + 슬라이드 레일) |
+| `PLA_CF_spring_yoke.stl` | **PLA-CF (필수)** | ~2.4 g | **벽 5줄, 채움 50%** (M6 볼트 집중 하중 · 크리프 방지) |
+| `PLA_CF_gearbox_motor_plate.stl` | **PLA-CF (필수)** | ~19.5 g | **벽 5줄, 채움 40%** (모터 발열 접촉 + 기어 축간거리 유지) |
+| `PLA_Matte_main_housing.stl` | **PLA Matte (밝은 색 권장)** | ~118.7 g | **벽 5줄, 채움 30–35%** (FEM `1.23 MPa`, PLA Matte 안전!) |
+| `PLA_Matte_weighted_base.stl` | **PLA Matte** | ~112.6 g | 벽 4줄, 채움 25% (뒤집어 무서포트 출력) |
+| `PLA_Matte_front_safety_cover.stl` | **PLA Matte (밝은 색 권장)** | ~30.7 g | 벽 4줄, 채움 25% (외면 바닥 밀착) |
+| `PLA_Matte_weighted_base_lid.stl` | **PLA Matte** | ~22.2 g | 벽 4줄, 채움 30% |
+| `PLA_Matte_electronics_rear_cover.stl` | **PLA Matte (밝은 색 권장)** | ~17.8 g | 벽 3줄, 채움 20% |
+| `PLA_Matte_tension_knob_m6.stl` | **PLA Matte** | ~1.7 g | 벽 4줄, 채움 40% (손 조작 노브) |
+| **합계** | **PLA-CF ~43 g (7종) + PLA Matte ~304 g (6종)** | **~347 g** | **PLA-CF 소량만으로 전체 제작 가능!** |

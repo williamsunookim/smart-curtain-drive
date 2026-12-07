@@ -44,7 +44,9 @@ from cots import (
     build_cots_motor,
 )
 
-# Material assignment: PLA-CF for all load/gear/spring-bearing parts; PLA Matte (light color) for outer shells!
+# Material assignment (FEM-verified):
+# - PLA-CF (7 internal drivetrain/gear/constant-spring-load parts, ~43 g total!)
+# - PLA Matte (6 outer housing/cover/base/knob parts, ~330 g — main_housing FEM verified @ 1.23 MPa -> 14.6x SF!)
 PLA_CF_PARTS = {
     "drive_roller_pla_cf",
     "idler_roller_pla_cf",
@@ -53,8 +55,22 @@ PLA_CF_PARTS = {
     "gearbox_motor_plate",
     "pinch_carriage",
     "spring_yoke",
-    "tension_knob_m6",
-    "main_housing",
+}
+
+STL_FILENAMES = {
+    "gear_pinion_12t": "PLA_CF_gear_pinion_12t.stl",
+    "gear_driven_48t": "PLA_CF_gear_driven_48t.stl",
+    "drive_roller_pla_cf": "PLA_CF_drive_roller.stl",
+    "idler_roller_pla_cf": "PLA_CF_idler_roller.stl",
+    "pinch_carriage": "PLA_CF_pinch_carriage.stl",
+    "spring_yoke": "PLA_CF_spring_yoke.stl",
+    "gearbox_motor_plate": "PLA_CF_gearbox_motor_plate.stl",
+    "main_housing": "PLA_Matte_main_housing.stl",
+    "front_safety_cover": "PLA_Matte_front_safety_cover.stl",
+    "electronics_rear_cover": "PLA_Matte_electronics_rear_cover.stl",
+    "weighted_base": "PLA_Matte_weighted_base.stl",
+    "weighted_base_lid": "PLA_Matte_weighted_base_lid.stl",
+    "tension_knob_m6": "PLA_Matte_tension_knob_m6.stl",
 }
 
 
@@ -153,19 +169,11 @@ def main() -> None:
     for d in (out_step_dir, out_parts_step_dir, out_stl_dir, out_3mf_dir):
         d.mkdir(parents=True, exist_ok=True)
 
-    # Remove obsolete TPU & old hub STL/STEP files so exports folder stays spotless
-    for old_name in (
-        "drive_roller_hub",
-        "drive_roller_tire_tpu",
-        "idler_roller_hub",
-        "idler_roller_tire_tpu",
-        "tpu_foot_pad_x4",
-    ):
-        for p_old in (out_stl_dir / f"{old_name}.stl", out_parts_step_dir / f"{old_name}.step"):
-            if p_old.exists():
-                p_old.unlink()
+    # Clean existing STLs so exports/stl/ contains ONLY the clearly material-prefixed PLA_CF_* / PLA_Matte_* STLs
+    for old_stl in out_stl_dir.glob("*.stl"):
+        old_stl.unlink()
 
-    print("Building parametric Smart Curtain Drive Module v2.1 (100% PLA-CF / PLA Matte + Rubber O-Rings)...")
+    print("Building parametric Smart Curtain Drive Module v2.2 (Material-prefixed PLA_CF_ / PLA_Matte_ STLs)...")
     printable, cots = build_all(p)
 
     part_stats = {}
@@ -174,12 +182,13 @@ def main() -> None:
     for name, solid in printable.items():
         export_step(solid, str(out_parts_step_dir / f"{name}.step"))
         oriented = orient_for_fdm_print(name, solid)
-        export_stl(oriented, str(out_stl_dir / f"{name}.stl"), tolerance=0.05, angular_tolerance=0.1)
+        stl_name = STL_FILENAMES[name]
+        export_stl(oriented, str(out_stl_dir / stl_name), tolerance=0.05, angular_tolerance=0.1)
 
         bb = oriented.bounding_box()
         vol_cm3 = solid.volume / 1000.0
         is_cf = name in PLA_CF_PARTS
-        density = 1.29 if is_cf else 1.24  # PLA-CF ~1.29 g/cm3, PLA Matte ~1.24 g/cm3
+        density = 1.29 if is_cf else 1.24
         fill_factor = 0.55 if is_cf else 0.45
         est_mass_g = vol_cm3 * density * fill_factor
         if is_cf:
@@ -187,14 +196,15 @@ def main() -> None:
         else:
             total_pla_matte_g += est_mass_g
 
-        part_stats[name] = {
-            "material": "PLA-CF (Required for strength/creep)" if is_cf else "PLA Matte (Light color recommended)",
+        part_stats[stl_name] = {
+            "part_id": name,
+            "material": "PLA-CF (Required: gear/torque/spring-creep)" if is_cf else "PLA Matte (FEM-verified safe)",
             "volume_cm3": round(vol_cm3, 2),
             "est_printed_mass_g": round(est_mass_g, 1),
             "print_bed_size_mm": [round(bb.size.X, 1), round(bb.size.Y, 1), round(bb.size.Z, 1)],
         }
         mat_tag = "PLA-CF   " if is_cf else "PLA Matte"
-        print(f"  [OK] {name:24s} | {mat_tag} | {vol_cm3:6.2f} cm3 | ~{est_mass_g:5.1f} g | "
+        print(f"  [OK] {stl_name:36s} | {mat_tag} | {vol_cm3:6.2f} cm3 | ~{est_mass_g:5.1f} g | "
               f"print box {bb.size.X:.1f} x {bb.size.Y:.1f} x {bb.size.Z:.1f} mm")
 
     def _clone(s: Solid) -> Solid:

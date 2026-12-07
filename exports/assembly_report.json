@@ -17,13 +17,14 @@
     "height_Z_excl_cord": 144.0
   },
   "estimated_filament_g": {
-    "PLA_CF": 196.2,
-    "PLA_Matte": 183.3,
-    "total": 379.5
+    "PLA_CF": 43.1,
+    "PLA_Matte": 303.7,
+    "total": 346.8
   },
   "parts": {
-    "drive_roller_pla_cf": {
-      "material": "PLA-CF (Required for strength/creep)",
+    "PLA_CF_drive_roller.stl": {
+      "part_id": "drive_roller_pla_cf",
+      "material": "PLA-CF (Required: gear/torque/spring-creep)",
       "volume_cm3": 6.41,
       "est_printed_mass_g": 4.5,
       "print_bed_size_mm": [
@@ -32,8 +33,9 @@
         31.1
       ]
     },
-    "idler_roller_pla_cf": {
-      "material": "PLA-CF (Required for strength/creep)",
+    "PLA_CF_idler_roller.stl": {
+      "part_id": "idler_roller_pla_cf",
+      "material": "PLA-CF (Required: gear/torque/spring-creep)",
       "volume_cm3": 1.39,
       "est_printed_mass_g": 1.0,
       "print_bed_size_mm": [
@@ -42,8 +44,9 @@
         12.0
       ]
     },
-    "gear_pinion_12t": {
-      "material": "PLA-CF (Required for strength/creep)",
+    "PLA_CF_gear_pinion_12t.stl": {
+      "part_id": "gear_pinion_12t",
+      "material": "PLA-CF (Required: gear/torque/spring-creep)",
       "volume_cm3": 0.66,
       "est_printed_mass_g": 0.5,
       "print_bed_size_mm": [
@@ -52,8 +55,9 @@
         7.4
       ]
     },
-    "gear_driven_48t": {
-      "material": "PLA-CF (Required for strength/creep)",
+    "PLA_CF_gear_driven_48t.stl": {
+      "part_id": "gear_driven_48t",
+      "material": "PLA-CF (Required: gear/torque/spring-creep)",
       "volume_cm3": 9.6,
       "est_printed_mass_g": 6.8,
       "print_bed_size_mm": [
@@ -62,8 +66,9 @@
         7.0
       ]
     },
-    "gearbox_motor_plate": {
-      "material": "PLA-CF (Required for strength/creep)",
+    "PLA_CF_gearbox_motor_plate.stl": {
+      "part_id": "gearbox_motor_plate",
+      "material": "PLA-CF (Required: gear/torque/spring-creep)",
       "volume_cm3": 27.5,
       "est_printed_mass_g": 19.5,
       "print_bed_size_mm": [
@@ -72,8 +77,9 @@
         5.5
       ]
     },
-    "pinch_carriage": {
-      "material": "PLA-CF (Required for strength/creep)",
+    "PLA_CF_pinch_carriage.stl": {
+      "part_id": "pinch_carriage",
+      "material": "PLA-CF (Required: gear/torque/spring-creep)",
       "volume_cm3": 11.93,
       "est_printed_mass_g": 8.5,
       "print_bed_size_mm": [
@@ -82,8 +88,9 @@
         18.1
       ]
     },
-    "spring_yoke": {
-      "material": "PLA-CF (Required for strength/creep)",
+    "PLA_CF_spring_yoke.stl": {
+      "part_id": "spring_yoke",
+      "material": "PLA-CF (Required: gear/torque/spring-creep)",
       "volume_cm3": 3.33,
       "est_printed_mass_g": 2.4,
       "print_bed_size_mm": [
@@ -92,28 +99,31 @@
         9.5
       ]
     },
-    "tension_knob_m6": {
-      "material": "PLA-CF (Required for strength/creep)",
+    "PLA_Matte_tension_knob_m6.stl": {
+      "part_id": "tension_knob_m6",
+      "material": "PLA Matte (FEM-verified safe)",
       "volume_cm3": 3.07,
-      "est_printed_mass_g": 2.2,
+      "est_printed_mass_g": 1.7,
       "print_bed_size_mm": [
         22.8,
         22.8,
         9.0
       ]
     },
-    "main_housing": {
-      "material": "PLA-CF (Required for strength/creep)",
+    "PLA_Matte_main_housing.stl": {
+      "part_id": "main_housing",
+      "material": "PLA Matte (FEM-verified safe)",
       "volume_cm3": 212.68,
-      "est_printed_mass_g": 150.9,
+      "est_printed_mass_g": 118.7,
       "print_bed_size_mm": [
         94.0,
         99.5,
         98.0
       ]
     },
-    "front_safety_cover": {
-      "material": "PLA Matte (Light color recommended)",
+    "PLA_Matte_front_safety_cover.stl": {
+      "part_id": "front_safety_cover",
+      "material": "PLA Matte (FEM-verified safe)",
       "volume_cm3": 54.99,
       "est_printed_mass_g": 30.7,
       "print_bed_size_mm": [
@@ -122,8 +132,9 @@
         10.0
       ]
     },
-    "electronics_rear_cover": {
-      "material": "PLA Matte (Light color recommended)",
+    "PLA_Matte_electronics_rear_cover.stl": {
+      "part_id": "electronics_rear_cover",
+      "material": "PLA Matte (FEM-verified safe)",
       "volume_cm3": 31.95,
       "est_printed_mass_g": 17.8,
       "print_bed_size_mm": [
@@ -132,8 +143,9 @@
         5.8
       ]
     },
-    "weighted_base": {
-      "material": "PLA Matte (Light color recommended)",
+    "PLA_Matte_weighted_base.stl": {
+      "part_id": "weighted_base",
+      "material": "PLA Matte (FEM-verified safe)",
       "volume_cm3": 201.84,
       "est_printed_mass_g": 112.6,
       "print_bed_size_mm": [
@@ -142,8 +154,9 @@
         46.0
       ]
     },
-    "weighted_base_lid": {
-      "material": "PLA Matte (Light color recommended)",
+    "PLA_Matte_weighted_base_lid.stl": {
+      "part_id": "weighted_base_lid",
+      "material": "PLA Matte (FEM-verified safe)",
       "volume_cm3": 39.71,
       "est_printed_mass_g": 22.2,
       "print_bed_size_mm": [

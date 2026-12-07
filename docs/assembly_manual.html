@@ -451,29 +451,29 @@
 <div class="sec-header"><span class="sec-num">02</span><h2>3D 프린팅 가이드 (100% PLA-CF / PLA Matte) &amp; 부품 분해도</h2></div>
 
 <div class="callout callout-warn">
-  <b>필라멘트 배정 필수 수칙 (PLA-CF vs PLA Matte):</b><br>
-  • <b>PLA-CF (9개 핵심 부품 필수)</b>: 기어 치형, 70 N 스프링 하중을 상시 받는 부품에 <b>PLA Matte를 쓰면 크리프(서서히 휘어짐)나 층간 파손이 발생</b>합니다. 반드시 강성이 높은 <b>PLA-CF</b> + 경화강 0.4 mm 노즐로 출력하세요.<br>
-  • <b>창가 열변형 예방</b>: PLA는 유리전이온도(T<sub>g</sub> ≈ 58°C)가 낮습니다. 외장 커버 4개는 <b>밝은 색(화이트/라이트 그레이) PLA Matte</b>로 출력해 직사광선 열 흡수를 줄이고, 설치 시 가급적 커튼 자락 뒤 그늘에 두세요.
+  <b>필라멘트 배정 수칙 (파일명 접두사 <code>PLA_CF_</code> vs <code>PLA_Matte_</code> 그대로 출력하세요!):</b><br>
+  • <b>PLA-CF 필수 (7개 내부 구동 부품, 총 ~43 g)</b>: 기어·롤러·상시 70 N 스프링 하중·모터 마운트는 크리프/마모 방지를 위해 반드시 <b>PLA-CF</b> + 경화강 노즐로 출력하세요.<br>
+  • <b>PLA Matte 안전 (6개 외장·노브 부품, 총 ~304 g / 전체의 88%)</b>: FEM 검증 결과 <code>main_housing</code> 응력이 <code>1.23 MPa</code>(PLA Matte 안전율 14.6×)로 충분히 안전하므로 <b>외장 전체를 밝은 색 PLA Matte</b>로 통일해 창가 직사광선 열(T<sub>g</sub> ≈ 58°C)을 반사할 수 있습니다.
 </div>
 
 <table>
   <thead>
-    <tr><th style="width:27%;">STL 파일 (exports/stl/)</th><th style="width:14%;">지정 소재</th><th style="width:9%;">중량</th><th style="width:12%;">레이어</th><th style="width:16%;">외벽 / 채움</th><th style="width:22%;">인쇄 자세 &amp; 서포트</th></tr>
+    <tr><th style="width:31%;">STL 파일 (exports/stl/)</th><th style="width:13%;">지정 소재</th><th style="width:9%;">중량</th><th style="width:11%;">레이어</th><th style="width:14%;">외벽 / 채움</th><th style="width:22%;">인쇄 자세 &amp; 서포트</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>gear_pinion_12t.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>0.5 g</td><td><b>0.12–0.16</b></td><td>4줄 / <b>100%</b></td><td>평면 배치 · 무서포트 (가장 중요!)</td></tr>
-    <tr><td><code>gear_driven_48t.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>6.8 g</td><td><b>0.16 mm</b></td><td>4줄 / 50%</td><td>평면 배치 · 무서포트</td></tr>
-    <tr><td><code>drive_roller_pla_cf.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>4.5 g</td><td>0.16–0.20</td><td>5줄 / 50%</td><td>육각 스템 위로 세움 · 무서포트</td></tr>
-    <tr><td><code>idler_roller_pla_cf.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>1.0 g</td><td>0.16–0.20</td><td>4줄 / 50%</td><td>평면 배치 · 무서포트</td></tr>
-    <tr><td><code>pinch_carriage.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>8.5 g</td><td>0.20 mm</td><td>5줄 / 50%</td><td>후면 판 바닥 밀착 · 무서포트</td></tr>
-    <tr><td><code>spring_yoke.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>2.4 g</td><td>0.20 mm</td><td>5줄 / 50%</td><td>보스 위로 세움 · 무서포트</td></tr>
-    <tr><td><code>tension_knob_m6.stl</code></td><td><span class="tag-cf">PLA-CF</span></td><td>2.2 g</td><td>0.20 mm</td><td>4줄 / 40%</td><td>육각 홈 위로 배치 · 무서포트</td></tr>
-    <tr><td><code>gearbox_motor_plate.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>19.5 g</td><td>0.20 mm</td><td>5줄 / 40%</td><td>평면 배치 · 무서포트</td></tr>
-    <tr><td><code>main_housing.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>150.9 g</td><td>0.20 mm</td><td>5줄 / 30–35%</td><td>하단 바닥 밀착 · 상부 선반/창만 베드 트리서포트</td></tr>
-    <tr><td><code>front_safety_cover.stl</code></td><td><span class="tag-matte">PLA Matte (밝은색)</span></td><td>30.7 g</td><td>0.20 mm</td><td>4줄 / 25%</td><td>전면 외관 바닥 밀착 · 무서포트</td></tr>
-    <tr><td><code>electronics_rear_cover.stl</code></td><td><span class="tag-matte">PLA Matte (밝은색)</span></td><td>17.8 g</td><td>0.20 mm</td><td>3줄 / 20%</td><td>후면 외관 바닥 밀착 · 무서포트</td></tr>
-    <tr><td><code>weighted_base.stl</code></td><td><span class="tag-matte">PLA Matte</span></td><td>112.6 g</td><td>0.20 mm</td><td>4줄 / 25%</td><td>뒤집힌 자세(STL 정렬됨) · 무서포트</td></tr>
-    <tr><td><code>weighted_base_lid.stl</code></td><td><span class="tag-matte">PLA Matte</span></td><td>22.2 g</td><td>0.20 mm</td><td>4줄 / 30%</td><td>평면 배치 · 무서포트</td></tr>
+    <tr><td><code>PLA_CF_gear_pinion_12t.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>0.5 g</td><td><b>0.12–0.16</b></td><td>4줄 / <b>100%</b></td><td>평면 배치 · 무서포트 (가장 중요!)</td></tr>
+    <tr><td><code>PLA_CF_gear_driven_48t.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>6.8 g</td><td><b>0.16 mm</b></td><td>4줄 / 50%</td><td>평면 배치 · 무서포트</td></tr>
+    <tr><td><code>PLA_CF_drive_roller.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>4.5 g</td><td>0.16–0.20</td><td>5줄 / 50%</td><td>육각 스템 위로 세움 · 무서포트</td></tr>
+    <tr><td><code>PLA_CF_idler_roller.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>1.0 g</td><td>0.16–0.20</td><td>4줄 / 50%</td><td>평면 배치 · 무서포트</td></tr>
+    <tr><td><code>PLA_CF_pinch_carriage.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>8.5 g</td><td>0.20 mm</td><td>5줄 / 50%</td><td>후면 판 바닥 밀착 · 무서포트</td></tr>
+    <tr><td><code>PLA_CF_spring_yoke.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>2.4 g</td><td>0.20 mm</td><td>5줄 / 50%</td><td>보스 위로 세움 · 무서포트</td></tr>
+    <tr><td><code>PLA_CF_gearbox_motor_plate.stl</code></td><td><span class="tag-cf">PLA-CF 필수</span></td><td>19.5 g</td><td>0.20 mm</td><td>5줄 / 40%</td><td>평면 배치 · 무서포트</td></tr>
+    <tr><td><code>PLA_Matte_main_housing.stl</code></td><td><span class="tag-matte">PLA Matte</span></td><td>118.7 g</td><td>0.20 mm</td><td><b>5줄 / 35%</b></td><td>하단 바닥 밀착 · 상부 선반/창만 트리서포트</td></tr>
+    <tr><td><code>PLA_Matte_weighted_base.stl</code></td><td><span class="tag-matte">PLA Matte</span></td><td>112.6 g</td><td>0.20 mm</td><td>4줄 / 25%</td><td>뒤집힌 자세(STL 정렬됨) · 무서포트</td></tr>
+    <tr><td><code>PLA_Matte_front_safety_cover.stl</code></td><td><span class="tag-matte">PLA Matte</span></td><td>30.7 g</td><td>0.20 mm</td><td>4줄 / 25%</td><td>전면 외관 바닥 밀착 · 무서포트</td></tr>
+    <tr><td><code>PLA_Matte_weighted_base_lid.stl</code></td><td><span class="tag-matte">PLA Matte</span></td><td>22.2 g</td><td>0.20 mm</td><td>4줄 / 30%</td><td>평면 배치 · 무서포트</td></tr>
+    <tr><td><code>PLA_Matte_electronics_rear_cover.stl</code></td><td><span class="tag-matte">PLA Matte</span></td><td>17.8 g</td><td>0.20 mm</td><td>3줄 / 20%</td><td>후면 외관 바닥 밀착 · 무서포트</td></tr>
+    <tr><td><code>PLA_Matte_tension_knob_m6.stl</code></td><td><span class="tag-matte">PLA Matte</span></td><td>1.7 g</td><td>0.20 mm</td><td>4줄 / 40%</td><td>육각 홈 위로 배치 · 무서포트</td></tr>
   </tbody>
 </table>
 

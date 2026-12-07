@@ -49,11 +49,12 @@
 
 ## 문서 바로가기
 
-1. [부품 목록 (BOM) — v2.0 최종 실전판](docs/BOM.md)
-2. [전자 배선도 & 핀맵 (`DRV8876` + `12V 터미널`)](docs/WIRING_DIAGRAM.md) ([SVG 원본](docs/wiring_diagram.svg))
-3. [종합 설계 보고서 (기구·토크·핀치력·안정성)](docs/DESIGN_REPORT.md)
-4. [3D 프린팅, 조립 및 유지보수 매뉴얼](docs/ASSEMBLY_AND_MAINTENANCE.md)
-5. [ESP32 `DRV8876` 펌웨어 소스](firmware/esp32_curtain_controller/esp32_curtain_controller.ino)
+1. **[상세 조립·배선·보정 설명서 PDF (A4 8페이지, 인쇄용)](docs/Smart_Curtain_Assembly_Manual.pdf)**
+2. [부품 목록 (BOM) — v2.1 PLA-CF / PLA Matte 전용](docs/BOM.md)
+3. [전자 배선도 & 핀맵 (`DRV8876` + `12V 터미널`)](docs/WIRING_DIAGRAM.md) ([SVG 원본](docs/wiring_diagram.svg))
+4. [종합 설계 보고서 (기구·토크·핀치력·FEM 검증)](docs/DESIGN_REPORT.md)
+5. [3D 프린팅, 조립 및 유지보수 매뉴얼 (Markdown)](docs/ASSEMBLY_AND_MAINTENANCE.md)
+6. [ESP32 `DRV8876` 펌웨어 소스](firmware/esp32_curtain_controller/esp32_curtain_controller.ino)
 
 ---
 

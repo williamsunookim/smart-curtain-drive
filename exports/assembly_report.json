@@ -1,0 +1,147 @@
+{
+  "motor_preset": "JGA25-370",
+  "cord_range_mm": [
+    1.0,
+    5.0
+  ],
+  "nominal_cord_mm": 2.5,
+  "drive_module_envelope_mm": {
+    "width_X": 86.0,
+    "depth_Y_with_covers": 98.0,
+    "height_Z": 98.0
+  },
+  "full_assembly_with_base_mm": {
+    "width_X": 124.0,
+    "depth_Y": 100.2,
+    "height_Z_excl_cord": 144.0
+  },
+  "estimated_filament_g": {
+    "PETG_or_PLA_plus": 310.9,
+    "TPU_85A": 3.2,
+    "total": 314.0
+  },
+  "parts": {
+    "drive_roller_hub": {
+      "material": "PETG (or PLA+)",
+      "volume_cm3": 4.72,
+      "est_printed_mass_g": 3.0,
+      "print_bed_size_mm": [
+        21.8,
+        20.0,
+        22.7
+      ]
+    },
+    "drive_roller_tire_tpu": {
+      "material": "TPU 85A",
+      "volume_cm3": 2.85,
+      "est_printed_mass_g": 2.4,
+      "print_bed_size_mm": [
+        28.0,
+        28.0,
+        12.0
+      ]
+    },
+    "idler_roller_hub": {
+      "material": "PETG (or PLA+)",
+      "volume_cm3": 1.31,
+      "est_printed_mass_g": 0.8,
+      "print_bed_size_mm": [
+        21.0,
+        19.6,
+        12.0
+      ]
+    },
+    "idler_roller_tire_tpu": {
+      "material": "TPU 85A",
+      "volume_cm3": 0.9,
+      "est_printed_mass_g": 0.8,
+      "print_bed_size_mm": [
+        24.0,
+        24.0,
+        12.0
+      ]
+    },
+    "pinch_carriage": {
+      "material": "PETG (or PLA+)",
+      "volume_cm3": 11.93,
+      "est_printed_mass_g": 7.6,
+      "print_bed_size_mm": [
+        58.3,
+        23.3,
+        18.1
+      ]
+    },
+    "spring_yoke": {
+      "material": "PETG (or PLA+)",
+      "volume_cm3": 3.53,
+      "est_printed_mass_g": 2.2,
+      "print_bed_size_mm": [
+        50.8,
+        11.8,
+        9.5
+      ]
+    },
+    "tension_knob_m6": {
+      "material": "PETG (or PLA+)",
+      "volume_cm3": 3.13,
+      "est_printed_mass_g": 2.0,
+      "print_bed_size_mm": [
+        22.8,
+        22.8,
+        9.0
+      ]
+    },
+    "main_housing": {
+      "material": "PETG (or PLA+)",
+      "volume_cm3": 176.81,
+      "est_printed_mass_g": 112.3,
+      "print_bed_size_mm": [
+        86.0,
+        82.5,
+        98.0
+      ]
+    },
+    "front_safety_cover": {
+      "material": "PETG (or PLA+)",
+      "volume_cm3": 59.19,
+      "est_printed_mass_g": 37.6,
+      "print_bed_size_mm": [
+        86.0,
+        98.0,
+        11.5
+      ]
+    },
+    "electronics_rear_cover": {
+      "material": "PETG (or PLA+)",
+      "volume_cm3": 30.12,
+      "est_printed_mass_g": 19.1,
+      "print_bed_size_mm": [
+        86.0,
+        98.0,
+        5.8
+      ]
+    },
+    "weighted_base": {
+      "material": "PETG (or PLA+)",
+      "volume_cm3": 168.39,
+      "est_printed_mass_g": 106.9,
+      "print_bed_size_mm": [
+        124.0,
+        96.0,
+        46.0
+      ]
+    },
+    "weighted_base_lid": {
+      "material": "PETG (or PLA+)",
+      "volume_cm3": 30.42,
+      "est_printed_mass_g": 19.3,
+      "print_bed_size_mm": [
+        116.0,
+        88.0,
+        3.2
+      ]
+    }
+  },
+  "interferences": [],
+  "unexpected_interference_count": 0
+}

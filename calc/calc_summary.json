@@ -1,0 +1,255 @@
+{
+  "inputs": {
+    "cord_dia_min_mm": 1.0,
+    "cord_dia_nom_mm": 2.5,
+    "cord_dia_max_mm": 5.0,
+    "mu_dyneema_conservative": 0.25,
+    "mu_dyneema_worst_case": 0.2,
+    "mu_polyester_typical": 0.35,
+    "drive_roller_od_mm": 28.0,
+    "drive_groove_depth_mm": 1.5,
+    "drive_groove_included_deg": 120.0,
+    "idler_roller_od_mm": 22.0,
+    "wrap_angle_deg": 210.0,
+    "pull_force_light_N": 8.0,
+    "pull_force_nom_N": 15.0,
+    "pull_force_design_N": 25.0,
+    "pull_force_stall_limit_N": 38.0,
+    "drivetrain_efficiency": 0.85,
+    "safety_factor_torque": 1.5,
+    "spring_rate_N_per_mm": 3.2,
+    "spring_free_len_mm": 25.0,
+    "spring_solid_len_mm": 11.5,
+    "thumbscrew_pitch_mm": 0.8,
+    "base_half_width_mm": 60.0,
+    "base_friction_mu": 0.7,
+    "hanging_cg_offset_mm": 80.0,
+    "hanging_guide_height_mm": 36.0
+  },
+  "effective_friction": {
+    "dyneema_conservative_mu_eff": 0.26,
+    "dyneema_worst_case_mu_eff": 0.208,
+    "polyester_typical_mu_eff": 0.364
+  },
+  "cord_diameter_torque_envelope": {
+    "min_1mm": {
+      "cord_dia_mm": 1.0,
+      "effective_radius_mm": 13.0,
+      "circumference_mm": 81.68,
+      "torque_nom_15N_Nm": 0.229,
+      "torque_design_25N_Nm": 0.382,
+      "torque_design_25N_kgfcm": 3.9,
+      "torque_with_SF1.5_Nm": 0.574,
+      "torque_with_SF1.5_kgfcm": 5.85,
+      "torque_stall_limit_38N_Nm": 0.581
+    },
+    "nom_2.5mm": {
+      "cord_dia_mm": 2.5,
+      "effective_radius_mm": 13.75,
+      "circumference_mm": 86.39,
+      "torque_nom_15N_Nm": 0.243,
+      "torque_design_25N_Nm": 0.404,
+      "torque_design_25N_kgfcm": 4.12,
+      "torque_with_SF1.5_Nm": 0.607,
+      "torque_with_SF1.5_kgfcm": 6.19,
+      "torque_stall_limit_38N_Nm": 0.615
+    },
+    "max_5mm": {
+      "cord_dia_mm": 5.0,
+      "effective_radius_mm": 15.0,
+      "circumference_mm": 94.25,
+      "torque_nom_15N_Nm": 0.265,
+      "torque_design_25N_Nm": 0.441,
+      "torque_design_25N_kgfcm": 4.5,
+      "torque_with_SF1.5_Nm": 0.662,
+      "torque_with_SF1.5_kgfcm": 6.75,
+      "torque_stall_limit_38N_Nm": 0.671
+    }
+  },
+  "pinch_and_traction_analysis": {
+    "dyneema_nom_15N_loop": {
+      "target_pull_N": 15.0,
+      "slack_T2_N": 4.0,
+      "wrap_deg": 210.0,
+      "mu_eff": 0.26,
+      "required_pinch_force_N": 20.6,
+      "spring_compression_mm": 6.45,
+      "thumbscrew_turns_M5": 8.1,
+      "max_pull_at_35N_pinch_N": 21.0,
+      "tight_tension_at_35N_N": 25.0
+    },
+    "dyneema_design_25N_loop": {
+      "target_pull_N": 25.0,
+      "slack_T2_N": 4.0,
+      "wrap_deg": 210.0,
+      "mu_eff": 0.26,
+      "required_pinch_force_N": 44.6,
+      "spring_compression_mm": 13.92,
+      "thumbscrew_turns_M5": 17.4,
+      "max_pull_at_35N_pinch_N": 21.0,
+      "tight_tension_at_35N_N": 25.0
+    },
+    "dyneema_worst_25N_loop": {
+      "target_pull_N": 25.0,
+      "slack_T2_N": 4.0,
+      "wrap_deg": 210.0,
+      "mu_eff": 0.208,
+      "required_pinch_force_N": 67.2,
+      "spring_compression_mm": 20.99,
+      "thumbscrew_turns_M5": 26.2,
+      "max_pull_at_35N_pinch_N": 15.2,
+      "tight_tension_at_35N_N": 19.2
+    },
+    "dyneema_low_slack_25N": {
+      "target_pull_N": 25.0,
+      "slack_T2_N": 1.5,
+      "wrap_deg": 210.0,
+      "mu_eff": 0.26,
+      "required_pinch_force_N": 54.1,
+      "spring_compression_mm": 16.9,
+      "thumbscrew_turns_M5": 21.1,
+      "max_pull_at_35N_pinch_N": 17.0,
+      "tight_tension_at_35N_N": 18.5
+    },
+    "polyester_design_25N_loop": {
+      "target_pull_N": 25.0,
+      "slack_T2_N": 4.0,
+      "wrap_deg": 210.0,
+      "mu_eff": 0.364,
+      "required_pinch_force_N": 19.5,
+      "spring_compression_mm": 6.1,
+      "thumbscrew_turns_M5": 7.6,
+      "max_pull_at_35N_pinch_N": 36.0,
+      "tight_tension_at_35N_N": 40.0
+    },
+    "single_strand_10N_no_wrap": {
+      "target_pull_N": 10.0,
+      "slack_T2_N": 0.0,
+      "wrap_deg": 0.0,
+      "mu_eff": 0.26,
+      "required_pinch_force_N": 38.5,
+      "spring_compression_mm": 12.03,
+      "thumbscrew_turns_M5": 15.0,
+      "max_pull_at_35N_pinch_N": 9.1,
+      "tight_tension_at_35N_N": 9.1
+    }
+  },
+  "spring_sizing": {
+    "spring_spec": "SUS304 Compression Spring, OD 10mm, Wire 1.2mm, Free Length 25mm, k=3.2 N/mm (Dual parallel option: k_eff=6.4 N/mm)",
+    "usable_stroke_mm": 11.5,
+    "single_spring_max_force_N": 36.8,
+    "dual_spring_max_force_N": 73.6,
+    "recommended_config": "Dual parallel SUS304 springs (2x OD 10mm, k=3.2 N/mm -> k_eff=6.4 N/mm, 0-70 N smooth adjustment with zero binding & symmetric load on carriage)"
+  },
+  "motor_candidates": [
+    {
+      "model": "JGA25-370 (12V, 77 RPM, Metal Gear + Hall Encoder) [DEFAULT]",
+      "diameter_mm": 25.0,
+      "length_mm": 54.0,
+      "shaft_dia_mm": 4.0,
+      "rated_rpm": 77,
+      "rated_torque_Nm": 0.48,
+      "stall_torque_Nm": 1.8,
+      "no_load_current_A": 0.1,
+      "rated_current_A": 0.65,
+      "stall_current_A": 1.8,
+      "encoder_ppr_output": 858,
+      "linear_speed_mm_per_s": 110.9,
+      "time_for_2.5m_curtain_s": 22.5,
+      "continuous_pull_capacity_N": 29.7,
+      "peak_stall_pull_N": 111.3,
+      "ina219_cutoff_current_A": 0.68,
+      "encoder_resolution_mm_per_count": 0.101
+    },
+    {
+      "model": "JGA25-370 (12V, 45 RPM, High-Torque + Hall Encoder) [HEAVY CURTAIN]",
+      "diameter_mm": 25.0,
+      "length_mm": 56.0,
+      "shaft_dia_mm": 4.0,
+      "rated_rpm": 45,
+      "rated_torque_Nm": 0.78,
+      "stall_torque_Nm": 2.5,
+      "no_load_current_A": 0.1,
+      "rated_current_A": 0.65,
+      "stall_current_A": 1.8,
+      "encoder_ppr_output": 1430,
+      "linear_speed_mm_per_s": 64.8,
+      "time_for_2.5m_curtain_s": 38.6,
+      "continuous_pull_capacity_N": 48.2,
+      "peak_stall_pull_N": 154.5,
+      "ina219_cutoff_current_A": 0.52,
+      "encoder_resolution_mm_per_count": 0.06
+    },
+    {
+      "model": "JGB37-520 (12V, 60 RPM, Heavy Duty + Hall Encoder) [OPTIONAL]",
+      "diameter_mm": 37.0,
+      "length_mm": 64.0,
+      "shaft_dia_mm": 6.0,
+      "rated_rpm": 60,
+      "rated_torque_Nm": 1.25,
+      "stall_torque_Nm": 3.5,
+      "no_load_current_A": 0.15,
+      "rated_current_A": 1.0,
+      "stall_current_A": 3.2,
+      "encoder_ppr_output": 1100,
+      "linear_speed_mm_per_s": 86.4,
+      "time_for_2.5m_curtain_s": 28.9,
+      "continuous_pull_capacity_N": 77.3,
+      "peak_stall_pull_N": 216.4,
+      "ina219_cutoff_current_A": 0.69,
+      "encoder_resolution_mm_per_count": 0.079
+    }
+  ],
+  "stability_and_anchoring": {
+    "light_8N": {
+      "pull_force_N": 8.0,
+      "min_anchor_weight_N": 14.0,
+      "min_anchor_mass_kg": 1.43,
+      "reaction_torque_Nm": 0.11,
+      "floor_base_tipping_capacity_Nm": 1.008,
+      "floor_tip_safety_factor": 9.16,
+      "hanging_tilt_unrestrained_deg": 4.7,
+      "upper_guide_stabilizing_force_N": 3.1
+    },
+    "nom_15N": {
+      "pull_force_N": 15.0,
+      "min_anchor_weight_N": 21.0,
+      "min_anchor_mass_kg": 2.14,
+      "reaction_torque_Nm": 0.206,
+      "floor_base_tipping_capacity_Nm": 1.512,
+      "floor_tip_safety_factor": 7.33,
+      "hanging_tilt_unrestrained_deg": 5.9,
+      "upper_guide_stabilizing_force_N": 5.7
+    },
+    "heavy_25N": {
+      "pull_force_N": 25.0,
+      "min_anchor_weight_N": 31.0,
+      "min_anchor_mass_kg": 3.16,
+      "reaction_torque_Nm": 0.344,
+      "floor_base_tipping_capacity_Nm": 2.232,
+      "floor_tip_safety_factor": 6.49,
+      "hanging_tilt_unrestrained_deg": 6.6,
+      "upper_guide_stabilizing_force_N": 9.5
+    }
+  },
+  "cord_contact_safety": {
+    "1.0mm_cord": {
+      "contact_area_est_mm2": 6.0,
+      "contact_pressure_at_35N_MPa": 5.83,
+      "dyneema_compressive_safe_MPa": 40.0,
+      "safe": true
+    },
+    "2.5mm_cord": {
+      "contact_area_est_mm2": 15.0,
+      "contact_pressure_at_35N_MPa": 2.33,
+      "dyneema_compressive_safe_MPa": 40.0,
+      "safe": true
+    },
+    "5.0mm_cord": {
+      "contact_area_est_mm2": 30.0,
+      "contact_pressure_at_35N_MPa": 1.17,
+      "dyneema_compressive_safe_MPa": 40.0,
+      "safe": true
+    }
+  }
+}

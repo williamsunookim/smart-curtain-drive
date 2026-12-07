@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 720" width="1160" height="720" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1160" height="720" fill="#f8fafc"/>
+  <rect x="16" y="16" width="1128" height="688" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Title Header -->
+  <rect x="16" y="16" width="1128" height="62" rx="14" fill="#0f172a"/>
+  <rect x="16" y="62" width="1128" height="16" fill="#0f172a"/>
+  <text x="42" y="45" fill="#ffffff" font-size="20" font-weight="700">Universal Smart Curtain Drive Module — Wiring Diagram (Zero/Minimal-Solder Architecture)</text>
+  <text x="42" y="66" fill="#94a3b8" font-size="12.5">Off-the-Shelf Modules · Screw Terminals + WAGO 221 Lever Nuts + JST Connectors · 12V DC / 3S 18650 Dual Power</text>
+
+  <!-- ==================== BLOCK 1: POWER INPUT ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="112" width="210" height="148" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <rect x="44" y="112" width="210" height="30" rx="10" fill="#dc2626"/>
+    <rect x="44" y="132" width="210" height="10" fill="#dc2626"/>
+    <text x="149" y="132" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">12V POWER INPUT</text>
+    <text x="60" y="162" fill="#1e293b" font-size="12" font-weight="600">Option A (Wired):</text>
+    <text x="60" y="178" fill="#475569" font-size="11.5">12V 2A Wall Adapter -> DC5521</text>
+    <text x="60" y="200" fill="#1e293b" font-size="12" font-weight="600">Option B (Battery):</text>
+    <text x="60" y="216" fill="#475569" font-size="11.5">3S 11.1V 18650 Pack (w/ BMS)</text>
+    <text x="60" y="242" fill="#b91c1c" font-size="11" font-weight="600">Panel Jack w/ Screw Terminals</text>
+  </g>
+
+  <!-- ==================== BLOCK 2: WAGO 221 DISTRIBUTION ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="305" y="112" width="145" height="106" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <rect x="305" y="112" width="145" height="28" rx="10" fill="#ea580c"/>
+    <rect x="305" y="130" width="145" height="10" fill="#ea580c"/>
+    <text x="377" y="131" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">WAGO 221-413</text>
+    <text x="377" y="158" text-anchor="middle" fill="#7c2d12" font-size="11.5" font-weight="600">Tool-Free Power Bus</text>
+    <text x="320" y="180" fill="#dc2626" font-size="11.5" font-weight="700">● +12V Rail (3-way)</text>
+    <text x="320" y="200" fill="#1e293b" font-size="11.5" font-weight="700">● GND Rail (5-way)</text>
+  </g>
+
+  <!-- ==================== BLOCK 3: INA219 CURRENT SENSOR ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="515" y="112" width="215" height="132" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="515" y="112" width="215" height="28" rx="10" fill="#2563eb"/>
+    <rect x="515" y="130" width="215" height="10" fill="#2563eb"/>
+    <text x="622" y="131" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">INA219 Current Sensor</text>
+    <text x="530" y="160" fill="#dc2626" font-size="11.5" font-weight="700">VIN+ (Screw) ← +12V Bus</text>
+    <text x="530" y="179" fill="#dc2626" font-size="11.5" font-weight="700">VIN- (Screw) → DRV8871 VM</text>
+    <text x="530" y="200" fill="#15803d" font-size="11">VCC ← 3.3V   |   GND ← GND</text>
+    <text x="530" y="218" fill="#1d4ed8" font-size="11" font-weight="600">SDA → GPIO21 | SCL → GPIO22</text>
+    <text x="530" y="235" fill="#475569" font-size="10.5">I2C 0x40 · Stall Cutoff @ 680 mA</text>
+  </g>
+
+  <!-- ==================== BLOCK 4: DRV8871 MOTOR DRIVER ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="815" y="112" width="295" height="154" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="815" y="112" width="295" height="28" rx="10" fill="#1d4ed8"/>
+    <rect x="815" y="130" width="295" height="10" fill="#1d4ed8"/>
+    <text x="962" y="131" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">DRV8871 H-Bridge Driver (3.6A)</text>
+    <text x="832" y="162" fill="#dc2626" font-size="11.5" font-weight="700">VM (Screw) ← INA219 VIN- (12V)</text>
+    <text x="832" y="181" fill="#1e293b" font-size="11.5" font-weight="700">GND (Screw) ← Common GND</text>
+    <text x="832" y="202" fill="#7c3aed" font-size="11.5" font-weight="600">IN1 ← GPIO25 (20 kHz PWM)</text>
+    <text x="832" y="220" fill="#7c3aed" font-size="11.5" font-weight="600">IN2 ← GPIO26 (20 kHz PWM)</text>
+    <text x="832" y="242" fill="#0f766e" font-size="11.5" font-weight="700">OUT1 / OUT2 (Screw) → Motor M+ / M-</text>
+    <text x="832" y="258" fill="#475569" font-size="10.5">Built-in 30kΩ R_LIM (~2.1A HW safety ceiling)</text>
+  </g>
+
+  <!-- ==================== BLOCK 5: BUCK CONVERTER 12V->5V ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="310" width="235" height="122" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <rect x="44" y="310" width="235" height="28" rx="10" fill="#d97706"/>
+    <rect x="44" y="328" width="235" height="10" fill="#d97706"/>
+    <text x="161" y="329" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">MP1584 / LM2596 Buck (5V 2A)</text>
+    <text x="60" y="358" fill="#dc2626" font-size="11.5" font-weight="700">IN+ ← +12V WAGO Bus</text>
+    <text x="60" y="376" fill="#1e293b" font-size="11.5" font-weight="700">IN- / OUT- ← Common GND</text>
+    <text x="60" y="396" fill="#d97706" font-size="11.5" font-weight="700">OUT+ (5.0V) → ESP32 5V/VIN</text>
+    <text x="60" y="418" fill="#475569" font-size="10.5">Pre-set to 5.0V before connecting ESP32!</text>
+  </g>
+
+  <!-- ==================== BLOCK 6: ESP32 + SCREW TERMINAL SHIELD ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="355" y="330" width="355" height="260" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2"/>
+    <rect x="355" y="330" width="355" height="32" rx="12" fill="#15803d"/>
+    <rect x="355" y="352" width="355" height="10" fill="#15803d"/>
+    <text x="532" y="351" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">ESP32-DevKitC + Screw-Terminal Shield</text>
+
+    <!-- Left pin column -->
+    <text x="372" y="388" fill="#d97706" font-size="12" font-weight="700">5V / VIN</text>
+    <text x="442" y="388" fill="#475569" font-size="11">← Buck 5.0V OUT+</text>
+
+    <text x="372" y="412" fill="#1e293b" font-size="12" font-weight="700">GND</text>
+    <text x="442" y="412" fill="#475569" font-size="11">← Common GND Bus</text>
+
+    <text x="372" y="436" fill="#15803d" font-size="12" font-weight="700">3V3 OUT</text>
+    <text x="442" y="436" fill="#475569" font-size="11">→ INA219 &amp; Hall Enc VCC</text>
+
+    <text x="372" y="468" fill="#1d4ed8" font-size="12" font-weight="700">GPIO 21</text>
+    <text x="442" y="468" fill="#475569" font-size="11">↔ INA219 SDA (I2C)</text>
+
+    <text x="372" y="492" fill="#1d4ed8" font-size="12" font-weight="700">GPIO 22</text>
+    <text x="442" y="492" fill="#475569" font-size="11">→ INA219 SCL (I2C)</text>
+
+    <text x="372" y="524" fill="#0f766e" font-size="12" font-weight="700">GPIO 14</text>
+    <text x="442" y="524" fill="#475569" font-size="11">← Rear Manual Button</text>
+
+    <text x="372" y="548" fill="#0f766e" font-size="12" font-weight="700">GPIO 27</text>
+    <text x="442" y="548" fill="#475569" font-size="11">→ Status LED (+330Ω)</text>
+
+    <!-- Right pin column -->
+    <line x1="565" y1="372" x2="565" y2="574" stroke="#bbf7d0" stroke-width="1.5"/>
+    <text x="580" y="388" fill="#7c3aed" font-size="12" font-weight="700">GPIO 25</text>
+    <text x="642" y="388" fill="#475569" font-size="11">→ DRV IN1</text>
+
+    <text x="580" y="412" fill="#7c3aed" font-size="12" font-weight="700">GPIO 26</text>
+    <text x="642" y="412" fill="#475569" font-size="11">→ DRV IN2</text>
+
+    <text x="580" y="468" fill="#0284c7" font-size="12" font-weight="700">GPIO 32</text>
+    <text x="642" y="468" fill="#475569" font-size="11">← Enc A</text>
+
+    <text x="580" y="492" fill="#0284c7" font-size="12" font-weight="700">GPIO 33</text>
+    <text x="642" y="492" fill="#475569" font-size="11">← Enc B</text>
+
+    <rect x="576" y="520" width="120" height="54" rx="6" fill="#dcfce7" stroke="#86efac"/>
+    <text x="636" y="540" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">Wi-Fi / BLE</text>
+    <text x="636" y="556" text-anchor="middle" fill="#166534" font-size="10.5">Smartphone Web UI</text>
+    <text x="636" y="569" text-anchor="middle" fill="#166534" font-size="10">+ NVS Limit Flash</text>
+  </g>
+
+  <!-- ==================== BLOCK 7: JGA25-370 MOTOR + ENCODER ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="815" y="350" width="295" height="190" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+    <rect x="815" y="350" width="295" height="30" rx="10" fill="#334155"/>
+    <rect x="815" y="370" width="295" height="10" fill="#334155"/>
+    <text x="962" y="370" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">JGA25-370 12V 77RPM + Hall Encoder</text>
+    <text x="832" y="402" fill="#0f766e" font-size="11.5" font-weight="700">Pin 1 (Red)   M+ ← DRV8871 OUT1</text>
+    <text x="832" y="421" fill="#0f766e" font-size="11.5" font-weight="700">Pin 6 (White) M- ← DRV8871 OUT2</text>
+    <line x1="830" y1="434" x2="1095" y2="434" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="832" y="454" fill="#15803d" font-size="11.5" font-weight="600">Pin 5 (Blue)  Enc VCC ← ESP32 3.3V</text>
+    <text x="832" y="473" fill="#1e293b" font-size="11.5" font-weight="600">Pin 2 (Black) Enc GND ← Common GND</text>
+    <text x="832" y="492" fill="#0284c7" font-size="11.5" font-weight="700">Pin 3 (Yellow) Hall A → GPIO32</text>
+    <text x="832" y="511" fill="#0284c7" font-size="11.5" font-weight="700">Pin 4 (Green)  Hall B → GPIO33</text>
+    <text x="832" y="530" fill="#475569" font-size="10.5">JST-PH 6-pin pigtail -> directly into screw terminals</text>
+  </g>
+
+  <!-- ==================== BLOCK 8: REAR PANEL CONTROLS ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="490" width="235" height="100" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+    <rect x="44" y="490" width="235" height="26" rx="10" fill="#0f766e"/>
+    <rect x="44" y="506" width="235" height="10" fill="#0f766e"/>
+    <text x="161" y="508" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">REAR PANEL UI (Optional)</text>
+    <text x="60" y="536" fill="#0f766e" font-size="11.5" font-weight="600">● Tactile Button: GPIO14 ↔ GND</text>
+    <text x="60" y="554" fill="#475569" font-size="10.5">   Short=Open/Stop/Close, 3s=Auto-Cal</text>
+    <text x="60" y="574" fill="#0f766e" font-size="11.5" font-weight="600">● Status LED: GPIO27 → 330Ω → GND</text>
+  </g>
+
+  <!-- ==================== WIRING PATHS ==================== -->
+  <!-- 12V Power: Input -> WAGO -> INA219 -> DRV8871 -->
+  <path d="M 254 155 L 305 155" stroke="#dc2626" stroke-width="3.5" fill="none"/>
+  <path d="M 450 155 L 515 155" stroke="#dc2626" stroke-width="3.5" fill="none"/>
+  <path d="M 730 155 L 815 155" stroke="#dc2626" stroke-width="3.5" fill="none"/>
+  <!-- 12V WAGO -> Buck IN+ -->
+  <path d="M 355 218 L 355 280 L 145 280 L 145 310" stroke="#dc2626" stroke-width="3" fill="none"/>
+
+  <!-- GND Bus -->
+  <path d="M 254 195 L 305 195" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M 390 218 L 390 296 L 180 296 L 180 310" stroke="#1e293b" stroke-width="2.5" fill="none"/>
+  <path d="M 390 296 L 390 330" stroke="#1e293b" stroke-width="2.5" fill="none"/>
+  <path d="M 450 195 L 485 195 L 485 268 L 785 268 L 785 178 L 815 178" stroke="#1e293b" stroke-width="2.5" fill="none"/>
+
+  <!-- 5V Buck -> ESP32 5V -->
+  <path d="M 279 384 L 355 384" stroke="#d97706" stroke-width="3" fill="none"/>
+
+  <!-- I2C SDA/SCL ESP32 -> INA219 -->
+  <path d="M 545 330 L 545 244" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,3" fill="none"/>
+  <path d="M 565 330 L 565 244" stroke="#15803d" stroke-width="2" fill="none"/>
+
+  <!-- PWM IN1/IN2 ESP32 -> DRV8871 -->
+  <path d="M 710 385 L 758 385 L 758 205 L 815 205" stroke="#7c3aed" stroke-width="2.4" fill="none"/>
+  <path d="M 710 408 L 770 408 L 770 222 L 815 222" stroke="#7c3aed" stroke-width="2.4" fill="none"/>
+
+  <!-- DRV8871 OUT1/OUT2 -> Motor M+/M- -->
+  <path d="M 962 266 L 962 350" stroke="#0f766e" stroke-width="4" fill="none"/>
+  <text x="972" y="314" fill="#0f766e" font-size="11.5" font-weight="700">M+ / M- (18 AWG)</text>
+
+  <!-- Hall Encoder A/B + 3.3V Motor -> ESP32 -->
+  <path d="M 815 488 L 710 488" stroke="#0284c7" stroke-width="2.2" fill="none"/>
+  <path d="M 815 466 L 710 466" stroke="#0284c7" stroke-width="2.2" fill="none"/>
+  <path d="M 815 446 L 740 446 L 740 434 L 710 434" stroke="#15803d" stroke-width="2" fill="none"/>
+
+  <!-- Rear UI -> ESP32 -->
+  <path d="M 279 535 L 355 535" stroke="#0f766e" stroke-width="2.2" fill="none"/>
+  <path d="M 279 555 L 355 555" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="5,3" fill="none"/>
+
+  <!-- ==================== LEGEND FOOTER ==================== -->
+  <rect x="44" y="618" width="1066" height="68" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="64" y="642" fill="#0f172a" font-size="12" font-weight="700">WIRE COLOR &amp; SAFETY LEGEND:</text>
+  <line x1="270" y1="638" x2="306" y2="638" stroke="#dc2626" stroke-width="4"/>
+  <text x="314" y="642" fill="#334155" font-size="11.5">+12V Power (18 AWG)</text>
+
+  <line x1="460" y1="638" x2="496" y2="638" stroke="#d97706" stroke-width="3.5"/>
+  <text x="504" y="642" fill="#334155" font-size="11.5">+5V Regulated</text>
+
+  <line x1="615" y1="638" x2="651" y2="638" stroke="#15803d" stroke-width="2.5"/>
+  <text x="659" y="642" fill="#334155" font-size="11.5">+3.3V Logic Supply</text>
+
+  <line x1="800" y1="638" x2="836" y2="638" stroke="#1e293b" stroke-width="3"/>
+  <text x="844" y="642" fill="#334155" font-size="11.5">Common GND</text>
+
+  <line x1="955" y1="638" x2="991" y2="638" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="999" y="642" fill="#334155" font-size="11.5">PWM / I2C / Enc</text>
+
+  <text x="64" y="670" fill="#475569" font-size="11.5">
+    Safety Note: Power Hall Encoder from ESP32 3.3V (NOT 5V!) to keep GPIO32/33 within 3.3V limits. Verify Buck output = 5.0V with a multimeter before connecting ESP32.
+  </text>
+</svg>

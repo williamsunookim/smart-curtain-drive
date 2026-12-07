@@ -121,57 +121,58 @@ def build_main_housing(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
             Cylinder(radius=3.5, height=2.9, rotation=(90, 0, 0), mode=Mode.SUBTRACT)
 
         # Integral Upper Guide Roller Standoff Bosses on Front of Bulkhead 1 (Y = +11.8 down to +2.7)
+        # Plus FLUSH Captive M5 Hex Nut Pockets on rear face of Bulkhead 1 -> 1-hand assembly from front, zero gear clash!
         boss_len = y_bh_front - 2.7  # 9.1 mm
         boss_y_mid = (y_bh_front + 2.7) / 2.0
         for x_sign in (-1, 1):
-            with Locations((x_sign * p.guide_x, boss_y_mid, p.guide_z)):
-                Cylinder(radius=4.8, height=boss_len, rotation=(90, 0, 0), mode=Mode.ADD)
+            gx = x_sign * p.guide_x
+            with Locations((gx, boss_y_mid, p.guide_z)):
+                Cylinder(radius=5.2, height=boss_len, rotation=(90, 0, 0), mode=Mode.ADD)
             # M5 through-hole through standoff + Bulkhead 1
-            with Locations((x_sign * p.guide_x, (y_bh_back + 2.7) / 2.0, p.guide_z)):
+            with Locations((gx, (y_bh_back + 2.7) / 2.0, p.guide_z)):
                 Cylinder(
                     radius=(5.0 + p.tol_screw_clear) / 2.0,
                     height=boss_len + p.bulkhead_thickness + 2.0,
                     rotation=(90, 0, 0),
                     mode=Mode.SUBTRACT,
                 )
+            # Captive M5 hex nut pocket recessed 4.2 mm into rear of Bulkhead 1 (Y = +15.8 down to +11.6)
+            with BuildSketch(Plane.XZ.offset(-y_bh_back)):
+                with Locations((gx, p.guide_z)):
+                    RegularPolygon(radius=(8.0 + p.tol_nut_af) / 1.73205, side_count=6)
+            extrude(amount=-4.2, mode=Mode.SUBTRACT)
 
-        # 6. 4x Corner Standoff Bosses in Gearbox Bay (Y = +15.8 to +24.8) seating `gearbox_motor_plate`!
-        # Located outside the 48T gear (R=25) & 12T pinion (X=28, Z=11.5, R=7) envelope
-        gp_w = bay_w - 0.6
-        gp_h = bay_h - 0.6
-        for sx in (-1, 1):
-            for sz in (-1, 1):
-                mx = sx * (gp_w / 2.0 - 4.5)
-                mz = z_mid + sz * (gp_h / 2.0 - 4.5)
-                with Locations((mx, (y_bh_back + y_gp_front) / 2.0, mz)):
-                    Box(9.0, p.gear_bay_depth, 9.0, mode=Mode.ADD)
-                with Locations((mx, y_gp_front - 4.0, mz)):
-                    Cylinder(radius=1.45, height=8.5, rotation=(90, 0, 0), mode=Mode.SUBTRACT)  # M3 screw
+        # 6. 4x Standoff Bosses in Gearbox Bay (Y = +15.8..+24.8) aligned with `gearbox_plate_mount_holes`
+        # Offset inward along X (+/-30.0) so a straight screwdriver from rear bay completely clears rear-cover corner bosses!
+        for mx, mz in p.gearbox_plate_mount_holes:
+            with Locations((mx, (y_bh_back + y_gp_front) / 2.0, mz)):
+                Box(9.0, p.gear_bay_depth, 9.0, mode=Mode.ADD)
+            with Locations((mx, y_gp_front - 4.0, mz)):
+                Cylinder(radius=1.45, height=8.5, rotation=(90, 0, 0), mode=Mode.SUBTRACT)  # M3 screw
 
-        # 7. Offset Rear Motor Support Cradle (supporting 58 mm CHR-GM25-370-ABHL at X=+28, Z=+11.5, Y=+70)
-        # Attached directly to right (+X) bay wall!
-        cradle_y = y_gp_back + 42.0  # Y = +70.8 (supports metal body right before ABHL plastic encoder cap)
+        # 7. Offset Rear Motor Support Cradle (supporting 58 mm CHR-GM25-370-ABHL at X=+28, Z=+11.5, Y=+70.8)
+        cradle_y = y_gp_back + 42.0
         motor_r = p.motor.body_dia / 2.0 + 0.35
         with Locations((p.motor_x + 2.0, cradle_y, p.motor_z - motor_r - 2.5)):
             Box(28.0, 5.5, 9.0, mode=Mode.ADD)
         with Locations((p.motor_x, cradle_y, p.motor_z)):
             Cylinder(radius=motor_r, height=7.5, rotation=(90, 0, 0), mode=Mode.SUBTRACT)
 
-        # 8. Upper-Left Electronics Shelf (X = -43.8 to +11.0, Z = +4.0, Y = +32 to +90)
-        # Holds DRV8876 (15.2x17.8) + Mini-360 Buck (22x17) + 12V 2-pin Screw Terminal Block (at rear!)
-        # Completely clear of offset motor (X >= +15.5) and lower pinned-ESP32 bay (Z <= -20)!
+        # 8. Upper-Left Electronics Shelf raised to Z = +9.0 mm (bottom at +7.7 mm):
+        #    -> Gives 100% unobstructed straight Ø12 mm socket wrench access to M5 drive shaft locknut at (0, +30.3, 0)!
+        #    -> Gives 33.5 mm vertical hand/finger clearance above pinned ESP32 Dupont plugs!
         shelf_x_min = -bay_w / 2.0
         shelf_x_max = 11.0
         shelf_w = shelf_x_max - shelf_x_min  # 54.8 mm
         shelf_x_mid = (shelf_x_min + shelf_x_max) / 2.0  # -16.4 mm
         shelf_y_start = y_gp_back + 4.0  # +32.8
-        shelf_y_end = y_back - 2.4  # +90.4 (clean 1.5 mm clearance to rear cover alignment lip!)
-        shelf_d = shelf_y_end - shelf_y_start  # 59.0 mm
+        shelf_y_end = y_back - 2.4  # +92.4 (clean 1.5 mm clearance to rear cover alignment lip!)
+        shelf_d = shelf_y_end - shelf_y_start
         shelf_y_mid = (shelf_y_start + shelf_y_end) / 2.0
-        with Locations((shelf_x_mid, shelf_y_mid, 3.0)):
+        with Locations((shelf_x_mid, shelf_y_mid, 9.0)):
             Box(shelf_w, shelf_d, 2.6, mode=Mode.ADD)
-        # Wire pass-through slot at front-right corner of shelf down to ESP32
-        with Locations((2.0, shelf_y_start + 7.0, 3.0)):
+        # Wire pass-through slot at front-right corner of shelf down to ESP32 Dupont pins
+        with Locations((2.0, shelf_y_start + 7.0, 9.0)):
             Box(12.0, 10.0, 4.0, mode=Mode.SUBTRACT)
 
         # 9. Spacious Full-Width Lower Bay for Pinned ESP32-DevKitC (52.8 mm vertical headroom!)
@@ -210,10 +211,13 @@ def build_main_housing(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
                 with Locations((bx, y_back - 4.5, bz)):
                     Cylinder(radius=1.45, height=9.5, rotation=(90, 0, 0), mode=Mode.SUBTRACT)
 
-        # 13. 4x M4 Bottom Base-Attachment Holes
+        # 13. 4x M4 Bottom Base-Attachment Threaded Bosses (bolts enter UPWARD from open bottom ballast bay!)
+        # Add reinforced internal M4 tap bosses (height 8 mm above floor) so M4x25 bolts enter smoothly from below!
         for bx, by in p.base_mount_holes:
-            with Locations((bx, by, z_bot + wall / 2.0)):
-                Cylinder(radius=(4.0 + p.tol_screw_clear) / 2.0, height=wall + 3.0, mode=Mode.SUBTRACT)
+            with Locations((bx, by, z_bot + wall + 2.5)):
+                Cylinder(radius=4.5, height=5.0, mode=Mode.ADD)
+            with Locations((bx, by, z_bot + 4.2)):
+                Cylinder(radius=1.85, height=9.0, mode=Mode.SUBTRACT)  # M4 direct tap bore (8.5 mm thread engagement!)
 
     solid = part.part
     solid.label = "main_housing"

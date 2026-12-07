@@ -234,13 +234,10 @@ def build_gearbox_plate(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
                     mode=Mode.SUBTRACT,
                 )
 
-        # 3. 4x M3 Mounting Holes near corners (bolts into internal housing shelf bosses at Y = +24.8)
-        for sx in (-1, 1):
-            for sz in (-1, 1):
-                mx = sx * (pw / 2.0 - 4.5)
-                mz = z_mid + sz * (ph / 2.0 - 4.5)
-                with Locations((mx, y_mid, mz)):
-                    Cylinder(radius=1.7, height=pt + 2.0, rotation=(90, 0, 0), mode=Mode.SUBTRACT)
+        # 3. 4x M3 Mounting Holes offset clear of rear-cover corner bosses for 100% straight screwdriver access!
+        for mx, mz in p.gearbox_plate_mount_holes:
+            with Locations((mx, y_mid, mz)):
+                Cylinder(radius=1.7, height=pt + 2.0, rotation=(90, 0, 0), mode=Mode.SUBTRACT)
 
         # 4. Lower Weight/Wire Relief Cutout (below 48T gear bottom Z = -25 -> Z in [-46, -30])
         with Locations((0, y_mid, -38.0)):

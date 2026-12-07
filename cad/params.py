@@ -159,19 +159,19 @@ class CurtainParams:
     bulkhead_thickness: float = 4.0    # Bulkhead 1: Y = +11.8 to +15.8 (separates cord from gears!)
     gear_bay_depth: float = 9.0        # Enclosed 4:1 gear chamber: Y = +15.8 to +24.8
     gearbox_plate_thickness: float = 4.0  # Removable motor plate: Y = +24.8 to +28.8
-    rear_bay_depth: float = 64.0       # Electronics & 58 mm ABHL motor bay: Y = +28.8 to +92.8
+    rear_bay_depth: float = 66.0       # Electronics & 58 mm ABHL motor bay: Y = +28.8 to +94.8 (8 mm rear plug margin!)
     front_cover_thickness: float = 10.0  # Y = -6.7 to -16.7 (holds 625ZZ bearing cleanly)
-    rear_cover_thickness: float = 4.0  # Y = +92.8 to +96.8
+    rear_cover_thickness: float = 4.0  # Y = +94.8 to +98.8
 
     # =========================================================================
     # 7. WEIGHTED FLOOR STAND / HANGING BALLAST BASE
     # =========================================================================
     base_width: float = 132.0          # Wide anti-tip footprint in X
-    base_depth: float = 114.0          # Footprint in Y matching geared housing
-    base_y_center: float = 42.0        # Y in [-15.0, +99.0]
-    base_arch_height: float = 18.0     # Finger-access arch under M6 tension knob (Z = -76 to -58)
-    base_ballast_height: float = 28.0  # Fillable weight / 3S 18650 bay (Z = -104 to -76)
-    base_foot_dia: float = 16.0        # Printable TPU foot pad recess diameter
+    base_depth: float = 116.0          # Footprint in Y matching geared housing
+    base_y_center: float = 43.0        # Y in [-15.0, +101.0]
+    base_arch_height: float = 22.0     # Ergonomic 22 mm finger-access arch under M6 tension knob (Z = -80 to -58)
+    base_ballast_height: float = 24.0  # Fillable weight / 3S 18650 bay (Z = -104 to -80 -> ~225 cm^3!)
+    base_foot_dia: float = 16.0
     base_foot_depth: float = 1.5
 
     # Derived properties
@@ -242,13 +242,23 @@ class CurtainParams:
         ]
 
     @property
-    def base_mount_holes(self) -> list[tuple[float, float]]:
-        """4x M4 base-to-housing mounting hole (X, Y) coordinates on Z = housing_bot_z."""
+    def gearbox_plate_mount_holes(self) -> list[tuple[float, float]]:
+        """4x M3 gearbox_motor_plate screw (X, Z) coords — offset inward from rear-cover bosses for 100% straight screwdriver access!"""
         return [
-            (-38.0, 22.0),
-            (38.0, 22.0),
-            (-38.0, 78.0),
-            (38.0, 78.0),
+            (-30.0, 32.0),
+            (30.0, 32.0),
+            (-30.0, -50.0),
+            (30.0, -50.0),
+        ]
+
+    @property
+    def base_mount_holes(self) -> list[tuple[float, float]]:
+        """4x M4 upward base-to-housing bolts (X, Y) — inserted straight UP from open bottom ballast bay!"""
+        return [
+            (-37.0, 22.0),
+            (37.0, 22.0),
+            (-37.0, 78.0),
+            (37.0, 78.0),
         ]
 
 

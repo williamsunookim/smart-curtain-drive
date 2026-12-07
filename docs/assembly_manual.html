@@ -498,6 +498,7 @@
   <ol>
     <li><b>M6 압착 노브 조립:</b> <code>M6 × 25 mm</code> 육각 볼트의 육각 머리를 <code>tension_knob_m6</code>(빨간색 노브) 바닥 육각 홈에 수직으로 끝까지 압입합니다. (빡빡하면 볼트 끝을 바닥에 대고 노브를 수직으로 눌러 끼우거나 순간접착제 1방울 고정)</li>
     <li><b>하우징 하단 M6 매립 너트:</b> <code>main_housing</code> 전면 롤러실 바닥 중앙의 육각 포켓에 <code>M6 육각 너트</code> 1개를 수평으로 꾹 눌러 안착시킵니다. <i>(스프링 반력이 너트를 하우징 안쪽으로 단단히 밀착시켜 빠지지 않습니다.)</i></li>
+    <li><b>상부 가이드 롤러 매립 너트 2개:</b> <code>main_housing</code> 격벽 1 뒷면 상단(<code>X=±19.5, Z=+23.0</code>) 매립 육각 포켓에 <code>M5 육각 너트</code> 2개를 미리 끼워 넣습니다. <i>(기어 조립 전에 끼워 두면 앞에서 한 손으로 볼트만 조이면 완료!)</i></li>
     <li><b>핀치 캐리지 M5 매립 너트:</b> <code>pinch_carriage</code> 뒷면 중앙 육각 포켓에 <code>M5 육각 너트</code> 1개를 삽입합니다.</li>
   </ol>
 </div>
@@ -545,7 +546,7 @@
   </div>
   <div class="two-col">
     <ol style="margin-top:2px;">
-      <li><b>상부 가이드 롤러 2개:</b> <code>main_housing</code> 전면 상단 좌·우 원형 보스(<code>X=±19.5, Z=+23.0</code>)에 <b>625ZZ 베어링 2개</b>를 올리고, 앞에서 <b>M5 × 25 mm 볼트 2개</b>를 끼워 격벽 뒤쪽에서 M5 너트로 고정합니다. (볼트 앞쪽이 약 4 mm 돌출되어 전면 커버 소켓에 물리도록 정렬)</li>
+      <li><b>상부 가이드 롤러 2개:</b> <code>main_housing</code> 전면 상단 좌·우 원형 보스(<code>X=±19.5, Z=+23.0</code>)에 <b>625ZZ 베어링 2개</b>를 올리고, 앞에서 <b>M5 × 25 mm 볼트 2개</b>를 STEP 1에서 매립한 M5 너트에 한 손으로 체결합니다. (볼트 앞쪽이 약 4 mm 돌출되어 전면 커버 소켓에 물리도록 정렬)</li>
       <li><b>아이들러 ↔ 캐리지 결합:</b> STEP 2에서 조립한 <code>idler_roller_pla_cf</code>를 <code>pinch_carriage</code> 중앙 공간에 넣고, 앞에서 <b>M5 × 25 mm 볼트</b>를 끼워 캐리지 뒤쪽 매립 M5 너트에 체결합니다. (아이들러가 손가락으로 튕겼을 때 가볍게 회전해야 함)</li>
       <li><b>하단 M6 노브 &amp; 요크 삽입:</b> STEP 1의 빨간 <code>tension_knob_m6</code>를 하우징 바닥 아래에서 매립 M6 너트에 3~4바퀴 돌려 끼운 뒤, 롤러실 바닥 M6 볼트 끝단 위에 <code>spring_yoke</code>를 올립니다(바닥 중앙 홈에 볼트 끝 안착).</li>
       <li><b>CF10-25 노란 스프링 장착:</b> <code>spring_yoke</code>의 좌·우 Ø4.4 mm 돌기 위에 <b>CF10-25 노란색 금형 스프링 2개</b>를 수직으로 세웁니다.</li>
@@ -566,9 +567,8 @@
     <span class="step-parts">M4×16 × 4 · M4×10 × 4 · 논슬립 패드 × 4</span>
   </div>
   <ol>
-    <li><b>밸러스트 충전 (본체 딸려 올라감 방지 필수!):</b> <code>weighted_base</code> 하단 수납 공간(<code>116 × 98 × 24 mm</code>, 약 270 cm³)에 폐건전지·동전·여분 볼트/너트·모래 지퍼백 등을 빈틈없이 채웁니다. <i>(3S 18650 배터리 팩 사용 시 우측 상단 배선 구멍으로 전원선을 뽑아 올립니다.)</i></li>
-    <li><b>하단 덮개 &amp; 논슬립 패드:</b> <code>weighted_base_lid</code>를 <b>M4 × 10 mm 나사 4개</b>로 닫고, 바닥면 4개 원형 홈(Ø16 mm)에 시판 실리콘/고무 논슬립 패드를 부착합니다.</li>
-    <li><b>하우징 ↔ 베이스 체결:</b> <code>main_housing</code>을 <code>weighted_base</code>의 좌·우 기둥 위에 올리고(빨간 M6 압착 노브가 중앙 18 mm 개방 아치 한가운데 오도록 확인!), 하우징 내부 바닥에서 아래 기둥으로 <b>M4 × 16 mm 볼트 4개</b>를 체결합니다.</li>
+    <li><b>하우징 ↔ 베이스 상향 체결 (100% 직선 공구 접근):</b> <code>weighted_base_lid</code>를 닫기 <b>전에</b> <code>main_housing</code>을 <code>weighted_base</code> 기둥 위에 올린 뒤(빨간 M6 노브가 중앙 22 mm 개방 아치 한가운데 위치!), <b>개방된 하단 밸러스트 베이 아래에서 위로 <code>M4 × 18 mm</code> 볼트 4개를 직선 드라이버로 체결</b>합니다.</li>
+    <li><b>밸러스트 충전 &amp; 하단 덮개 밀봉:</b> <code>weighted_base</code> 하단 수납 공간(약 225 cm³)에 폐건전지·동전·여분 볼트/너트 등을 빈틈없이 채우고 <code>weighted_base_lid</code>를 <b>M4 × 10 mm 나사 4개</b>로 닫은 뒤 바닥면 4개 홈에 논슬립 패드를 부착합니다.</li>
   </ol>
   <table style="margin:5px 0 2px 0;">
     <thead>
@@ -620,8 +620,8 @@
   </div>
   <div>
     <div class="fig-box">
-      <img src="../exports/renders/rear_electronics_iso.png" alt="Rear Electronics Layout">
-      <div class="fig-cap">후면 전장 베이 실측 배치도<br>(하단: 핀-업 ESP32 / 상단: DRV8876·Buck·KF301)</div>
+      <img src="../exports/renders/dfma_wiring_and_bolts_rear.png" alt="Rear 3D Wiring and Bolts">
+      <div class="fig-cap">후면 전장 3D 배선 하네스 &amp; 볼트 실측 배치도<br>(하단: 핀-업 ESP32 여유 33 mm / 상단: DRV8876·Buck·KF301)</div>
     </div>
     <div class="callout callout-ok" style="margin-top:6px; font-size:8.1pt;">
       <b>모듈 배치 순서:</b><br>

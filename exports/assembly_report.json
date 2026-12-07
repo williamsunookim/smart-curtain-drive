@@ -8,18 +8,18 @@
   "driver": "DRV8876 Carrier (built-in IPROPI current sense)",
   "drive_module_envelope_mm": {
     "width_X": 94.0,
-    "depth_Y_with_covers": 113.5,
+    "depth_Y_with_covers": 115.5,
     "height_Z": 98.0
   },
   "full_assembly_with_base_mm": {
     "width_X": 132.0,
-    "depth_Y": 115.7,
+    "depth_Y": 132.0,
     "height_Z_excl_cord": 144.0
   },
   "estimated_filament_g": {
     "PLA_CF": 43.1,
-    "PLA_Matte": 303.7,
-    "total": 346.8
+    "PLA_Matte": 305.0,
+    "total": 348.2
   },
   "parts": {
     "PLA_CF_drive_roller.stl": {
@@ -113,11 +113,11 @@
     "PLA_Matte_main_housing.stl": {
       "part_id": "main_housing",
       "material": "PLA Matte (FEM-verified safe)",
-      "volume_cm3": 212.68,
-      "est_printed_mass_g": 118.7,
+      "volume_cm3": 216.56,
+      "est_printed_mass_g": 120.8,
       "print_bed_size_mm": [
         94.0,
-        99.5,
+        101.5,
         98.0
       ]
     },
@@ -135,7 +135,7 @@
     "PLA_Matte_electronics_rear_cover.stl": {
       "part_id": "electronics_rear_cover",
       "material": "PLA Matte (FEM-verified safe)",
-      "volume_cm3": 31.95,
+      "volume_cm3": 31.9,
       "est_printed_mass_g": 17.8,
       "print_bed_size_mm": [
         94.0,
@@ -146,22 +146,22 @@
     "PLA_Matte_weighted_base.stl": {
       "part_id": "weighted_base",
       "material": "PLA Matte (FEM-verified safe)",
-      "volume_cm3": 201.84,
-      "est_printed_mass_g": 112.6,
+      "volume_cm3": 199.58,
+      "est_printed_mass_g": 111.4,
       "print_bed_size_mm": [
         132.0,
-        114.0,
+        116.0,
         46.0
       ]
     },
     "PLA_Matte_weighted_base_lid.stl": {
       "part_id": "weighted_base_lid",
       "material": "PLA Matte (FEM-verified safe)",
-      "volume_cm3": 39.71,
-      "est_printed_mass_g": 22.2,
+      "volume_cm3": 40.51,
+      "est_printed_mass_g": 22.6,
       "print_bed_size_mm": [
         124.0,
-        106.0,
+        108.0,
         3.2
       ]
     }

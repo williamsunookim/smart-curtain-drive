@@ -75,10 +75,18 @@ def build_weighted_base(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
         with Locations((37.0, 84.0, z_arch_bot - 1.0)):
             Cylinder(radius=4.5, height=30.0, mode=Mode.SUBTRACT)
 
-        # 5. 4x M4 Mounting Bores on Top of Riser Pillars matching Main Housing `base_mount_holes`
+        # 5. 4x M4 UPWARD Counterbored Through-Holes from Open Bottom Ballast Bay -> Main Housing!
+        # Ballast cavity ceiling is at Z = z_arch_bot - 4.0 (-84.0), pillar top is Z = -58.0 (total 26 mm).
+        # Counterbore Ø9.0 mm from Z = -84.0 up to Z = -68.0 (16 mm deep) leaves 10 mm solid clamping bridge ->
+        # Standard M4 x 18/20 mm bolt enters 100% straight UP from open bottom cavity with zero obstruction!
         for bx, by in p.base_mount_holes:
-            with Locations((bx, by, z_top - 6.0)):
-                Cylinder(radius=2.0, height=12.5, mode=Mode.SUBTRACT)
+            # Through clearance bore (Ø4.4 mm) from Z = -84.5 up to -57.5
+            with Locations((bx, by, (z_top + z_arch_bot - 4.0) / 2.0)):
+                Cylinder(radius=(4.0 + p.tol_screw_clear) / 2.0, height=p.base_arch_height + 6.0, mode=Mode.SUBTRACT)
+            # Deep socket/head counterbore (Ø9.2 mm) from bottom cavity ceiling up to Z = -68.0
+            cb_h = (z_top - 10.0) - (z_arch_bot - 4.5)
+            with Locations((bx, by, (z_arch_bot - 4.5) + cb_h / 2.0)):
+                Cylinder(radius=4.6, height=cb_h, mode=Mode.SUBTRACT)
 
         # 6. 4x M4 Screw Holes on Bottom Rim for Securing `base_lid`
         for sx in (-1, 1):

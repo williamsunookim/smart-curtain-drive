@@ -1,0 +1,166 @@
+{
+  "all_passed": true,
+  "tool_and_hand_checks": [
+    {
+      "check": "gearbox_plate_m3_1",
+      "description": "Ø6 mm screwdriver -> gearbox plate M3 at (-30.0, 32.0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "gearbox_plate_m3_2",
+      "description": "Ø6 mm screwdriver -> gearbox plate M3 at (30.0, 32.0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "gearbox_plate_m3_3",
+      "description": "Ø6 mm screwdriver -> gearbox plate M3 at (-30.0, -50.0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "gearbox_plate_m3_4",
+      "description": "Ø6 mm screwdriver -> gearbox plate M3 at (30.0, -50.0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "drive_shaft_m5_rear_locknut",
+      "description": "Ø11.5 mm socket wrench -> M5 rear drive shaft locknut at (0, 0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "base_upward_m4_1",
+      "description": "Ø8 mm driver UP from open ballast bay -> M4 at (-37.0, 22.0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "base_upward_m4_2",
+      "description": "Ø8 mm driver UP from open ballast bay -> M4 at (37.0, 22.0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "base_upward_m4_3",
+      "description": "Ø8 mm driver UP from open ballast bay -> M4 at (-37.0, 78.0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "base_upward_m4_4",
+      "description": "Ø8 mm driver UP from open ballast bay -> M4 at (37.0, 78.0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "upper_guide_m5_front_1",
+      "description": "Ø7 mm hex key from front -> upper guide M5 at (-19.5, 23.0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "upper_guide_m5_front_2",
+      "description": "Ø7 mm hex key from front -> upper guide M5 at (19.5, 23.0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "front_cover_m4_1",
+      "description": "Ø8 mm driver -> front cover M4 at (-40.0, 32.0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "front_cover_m4_2",
+      "description": "Ø8 mm driver -> front cover M4 at (40.0, 32.0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "front_cover_m4_3",
+      "description": "Ø8 mm driver -> front cover M4 at (-40.0, -49.0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "front_cover_m4_4",
+      "description": "Ø8 mm driver -> front cover M4 at (40.0, -49.0)",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "kf301_12v_screw_1",
+      "description": "Ø4 mm slotted screwdriver -> KF301 12V screw at X=-30.5",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "kf301_12v_screw_2",
+      "description": "Ø4 mm slotted screwdriver -> KF301 12V screw at X=-25.5",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "hand_m6_knob_arch_reach",
+      "description": "Human 2-finger pinch envelope (46x17 mm) -> M6 Red Tension Knob",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "check": "hand_esp32_dupont_reach",
+      "description": "Human finger reach (52x22 mm) above pinned ESP32 Dupont plugs",
+      "passed": true,
+      "collisions": []
+    }
+  ],
+  "wire_checks": [
+    {
+      "wire": "wire_ext_12v_pos_red",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "wire": "wire_ext_12v_gnd_black",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "wire": "wire_int_12v_to_buck",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "wire": "wire_int_12v_to_drv8876",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "wire": "wire_int_gnd_trunk",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "wire": "wire_int_5v_buck_to_esp32",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "wire": "wire_bundle_drv8876_signals_ipro",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "wire": "wire_motor_power_m_pos_neg",
+      "passed": true,
+      "collisions": []
+    },
+    {
+      "wire": "wire_bundle_hall_encoder_4pin",
+      "passed": true,
+      "collisions": []
+    }
+  ]
+}

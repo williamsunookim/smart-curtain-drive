@@ -42,6 +42,7 @@ from cots import (
     build_cots_electronics,
     build_cots_hardware,
     build_cots_motor,
+    build_cots_wiring,
 )
 
 # Material assignment (FEM-verified):
@@ -154,6 +155,7 @@ def build_all(p: CurtainParams = DEFAULT_PARAMS) -> tuple[dict[str, Solid], list
         build_cots_motor(p),
         *build_cots_hardware(p),
         *build_cots_electronics(p),
+        *build_cots_wiring(p),
         build_cots_cord_loop(p),
     ]
 

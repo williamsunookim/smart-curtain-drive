@@ -54,9 +54,10 @@ def build_electronics_cover(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
         with Locations((0, y_front - 0.9, z_mid)):
             Box(bay_w - 6.0, 2.4, bay_h - 6.0, mode=Mode.SUBTRACT)
 
-        # Always-On 12V 2-Pin Screw Terminal Block Access Window (aligned with KF301 at X=-28, Z=+11.5)
-        with Locations((-28.0, y_mid, 11.5)):
-            Box(14.0, thick + 3.0, 13.0, mode=Mode.SUBTRACT)
+        # Always-On 12V 2-Pin Screw Terminal Block Access Window (aligned with KF301 on raised shelf at X=-28, Z=+17.5!)
+        # Screws face straight out +Y rear cover, wires enter cleanly through bottom half of window!
+        with Locations((-28.0, y_mid, 17.5)):
+            Box(14.0, thick + 3.0, 14.0, mode=Mode.SUBTRACT)
 
         # Cooling louver slots over DRV8876 / Buck / Motor (upper-right & lower bay)
         for zi in (12.0, 18.0, 24.0, 30.0):

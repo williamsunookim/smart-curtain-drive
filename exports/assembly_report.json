@@ -17,9 +17,9 @@
     "height_Z_excl_cord": 144.0
   },
   "estimated_filament_g": {
-    "PLA_CF": 197.9,
-    "PLA_Matte": 184.7,
-    "total": 382.6
+    "PLA_CF": 196.2,
+    "PLA_Matte": 183.3,
+    "total": 379.5
   },
   "parts": {
     "drive_roller_pla_cf": {
@@ -84,7 +84,7 @@
     },
     "spring_yoke": {
       "material": "PLA-CF (Required for strength/creep)",
-      "volume_cm3": 3.34,
+      "volume_cm3": 3.33,
       "est_printed_mass_g": 2.4,
       "print_bed_size_mm": [
         50.8,
@@ -94,7 +94,7 @@
     },
     "tension_knob_m6": {
       "material": "PLA-CF (Required for strength/creep)",
-      "volume_cm3": 3.13,
+      "volume_cm3": 3.07,
       "est_printed_mass_g": 2.2,
       "print_bed_size_mm": [
         22.8,
@@ -104,8 +104,8 @@
     },
     "main_housing": {
       "material": "PLA-CF (Required for strength/creep)",
-      "volume_cm3": 214.96,
-      "est_printed_mass_g": 152.5,
+      "volume_cm3": 212.68,
+      "est_printed_mass_g": 150.9,
       "print_bed_size_mm": [
         94.0,
         99.5,
@@ -114,8 +114,8 @@
     },
     "front_safety_cover": {
       "material": "PLA Matte (Light color recommended)",
-      "volume_cm3": 55.59,
-      "est_printed_mass_g": 31.0,
+      "volume_cm3": 54.99,
+      "est_printed_mass_g": 30.7,
       "print_bed_size_mm": [
         94.0,
         98.0,
@@ -124,8 +124,8 @@
     },
     "electronics_rear_cover": {
       "material": "PLA Matte (Light color recommended)",
-      "volume_cm3": 32.22,
-      "est_printed_mass_g": 18.0,
+      "volume_cm3": 31.95,
+      "est_printed_mass_g": 17.8,
       "print_bed_size_mm": [
         94.0,
         98.0,
@@ -134,8 +134,8 @@
     },
     "weighted_base": {
       "material": "PLA Matte (Light color recommended)",
-      "volume_cm3": 203.54,
-      "est_printed_mass_g": 113.6,
+      "volume_cm3": 201.84,
+      "est_printed_mass_g": 112.6,
       "print_bed_size_mm": [
         132.0,
         114.0,
@@ -144,7 +144,7 @@
     },
     "weighted_base_lid": {
       "material": "PLA Matte (Light color recommended)",
-      "volume_cm3": 39.74,
+      "volume_cm3": 39.71,
       "est_printed_mass_g": 22.2,
       "print_bed_size_mm": [
         124.0,

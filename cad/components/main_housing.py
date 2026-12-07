@@ -18,6 +18,7 @@ Integrates:
 from __future__ import annotations
 
 from build123d import (
+    Axis,
     Box,
     BuildPart,
     BuildSketch,
@@ -27,7 +28,9 @@ from build123d import (
     Plane,
     RegularPolygon,
     Solid,
+    chamfer,
     extrude,
+    fillet,
 )
 
 from params import CurtainParams, DEFAULT_PARAMS
@@ -58,9 +61,11 @@ def build_main_housing(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
     bay_h = h - 2.0 * wall  # 91.6 mm
 
     with BuildPart() as part:
-        # 1. Outer solid block envelope
+        # 1. Outer solid block envelope with sleek continuous R5.0 longitudinal rounded-rectangle profile!
         with Locations((0, y_mid, z_mid)):
             Box(w, total_d, h)
+        # Round all 4 outer front-to-back edges (along Axis.Y) -> seamless R5.0 silhouette with front & rear covers!
+        fillet(part.edges().filter_by(Axis.Y), radius=5.0)
 
         # 2. Carve Open-Front Roller & Pinch Carriage Cavity (Y = -6.7 to +11.8)
         cav_z_bot = z_bot + 7.0  # -51.0 (7.0 mm bottom tension bridge)
@@ -88,9 +93,14 @@ def build_main_housing(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
                 Box(rail_slot_depth + 1.0, rail_slot_y_w, slot_h, mode=Mode.SUBTRACT)
 
         # 3. Twin Top Cord Entry/Exit Fairlead Slots (open to front face Y = -6.7 for no-cut loading!)
+        # Generous rounded cord-entry flare on top so Dyneema cord & fingers never touch a sharp 90-deg edge!
         for x_sign in (-1, 1):
             with Locations((x_sign * 12.0, -1.5, z_top - 2.5)):
                 Box(9.0, 12.0, 8.0, mode=Mode.SUBTRACT)
+            # Smooth rounded funnel mouth at top exit (Z = z_top) along left/right inner edges
+            for dx in (-4.5, 4.5):
+                with Locations((x_sign * 12.0 + dx, -1.5, z_top - 0.6)):
+                    Cylinder(radius=1.6, height=12.5, rotation=(90, 0, 0), mode=Mode.SUBTRACT)
 
         # 4. Carve Unified Rear Gearbox + Motor + Electronics Bay (Y = +15.8 to +92.8)
         # Removable `gearbox_motor_plate` slides in from the rear and seats at Y = +24.8!

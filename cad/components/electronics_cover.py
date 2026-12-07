@@ -11,12 +11,14 @@ Features:
 from __future__ import annotations
 
 from build123d import (
+    Axis,
     Box,
     BuildPart,
     Cylinder,
     Locations,
     Mode,
     Solid,
+    fillet,
 )
 
 from params import CurtainParams, DEFAULT_PARAMS
@@ -39,6 +41,11 @@ def build_electronics_cover(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
     with BuildPart() as part:
         with Locations((0, y_mid, z_mid)):
             Box(w, thick, h)
+        # Match main_housing R5.0 outer silhouette corners (along Axis.Y) + R1.5 rear face safety rounding!
+        fillet(part.edges().filter_by(Axis.Y), radius=5.0)
+        rear_edges = [e for e in part.edges() if abs(e.center().Y - (y_front + thick)) < 0.2]
+        if rear_edges:
+            fillet(rear_edges, radius=1.5)
 
         # Notched inner alignment lip (clear of 4 corner M3 bosses)
         with Locations((0, y_front - 0.9, z_mid)):

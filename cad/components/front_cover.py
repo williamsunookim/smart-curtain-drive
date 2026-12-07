@@ -12,12 +12,14 @@ Features:
 from __future__ import annotations
 
 from build123d import (
+    Axis,
     Box,
     BuildPart,
     Cylinder,
     Locations,
     Mode,
     Solid,
+    fillet,
 )
 
 from params import CurtainParams, DEFAULT_PARAMS
@@ -38,6 +40,11 @@ def build_front_cover(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
     with BuildPart() as part:
         with Locations((0, y_mid, z_mid)):
             Box(w, thick, h)
+        # Match main_housing R5.0 outer silhouette corners (along Axis.Y) + ergonomic R2.2 front face perimeter!
+        fillet(part.edges().filter_by(Axis.Y), radius=5.0)
+        front_edges = [e for e in part.edges() if abs(e.center().Y - y_front) < 0.2]
+        if front_edges:
+            fillet(front_edges, radius=2.2)
 
         # Inner clearance recess leaving 3.6 mm front face wall
         recess_d = thick - 3.6  # 6.4 mm

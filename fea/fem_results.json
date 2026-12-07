@@ -1,0 +1,127 @@
+{
+  "material_model": {
+    "name": "Conservative FDM PLA-CF (5 perimeters, 45-50% infill)",
+    "E_MPa": 3800.0,
+    "nu": 0.35,
+    "yield_xy_MPa": 45.0,
+    "allowable_z_layer_MPa": 25.0
+  },
+  "all_passed": true,
+  "cases": [
+    {
+      "name": "pinch_carriage",
+      "step_file": "pinch_carriage.step",
+      "description": "70 N worst-case dual CF10-25 spring pinch force reacting on M5 idler axle",
+      "nodes": 8372,
+      "elements_c3d10": 4307,
+      "applied_force_N": [
+        0.0,
+        0.0,
+        70.0
+      ],
+      "reaction_force_N": [
+        -0.0,
+        -0.0,
+        -70.0
+      ],
+      "max_displacement_mm": 0.0572,
+      "von_mises_p995_MPa": 4.24,
+      "von_mises_raw_max_MPa": 6.4,
+      "safety_factor_pla_cf_xy_45MPa": 10.6,
+      "safety_factor_fdm_z_25MPa": 5.89,
+      "passed": true
+    },
+    {
+      "name": "drive_roller_pla_cf",
+      "step_file": "drive_roller_pla_cf.step",
+      "description": "70 N radial pinch + 0.66 N·m stall torque (double-supported M5 shaft + rear hex)",
+      "nodes": 7285,
+      "elements_c3d10": 3942,
+      "applied_force_N": [
+        52.8,
+        0.0,
+        70.0
+      ],
+      "reaction_force_N": [
+        -52.8,
+        -0.0,
+        -70.0
+      ],
+      "max_displacement_mm": 0.0248,
+      "von_mises_p995_MPa": 7.1,
+      "von_mises_raw_max_MPa": 11.14,
+      "safety_factor_pla_cf_xy_45MPa": 6.34,
+      "safety_factor_fdm_z_25MPa": 3.52,
+      "passed": true
+    },
+    {
+      "name": "gear_pinion_12t",
+      "step_file": "gear_pinion_12t.step",
+      "description": "0.165 N·m stall torque (27.5 N tangential + 10 N radial) on single 12T motor pinion tooth",
+      "nodes": 9560,
+      "elements_c3d10": 4705,
+      "applied_force_N": [
+        19.7,
+        0.0,
+        -21.6
+      ],
+      "reaction_force_N": [
+        -19.7,
+        -0.0,
+        21.64
+      ],
+      "max_displacement_mm": 0.0262,
+      "von_mises_p995_MPa": 9.12,
+      "von_mises_raw_max_MPa": 15.6,
+      "safety_factor_pla_cf_xy_45MPa": 4.93,
+      "safety_factor_fdm_z_25MPa": 2.74,
+      "passed": true
+    },
+    {
+      "name": "gear_driven_48t",
+      "step_file": "gear_driven_48t.step",
+      "description": "0.66 N·m stall cutoff torque (27.5 N tangential + 10 N radial) on single 48T gear tooth",
+      "nodes": 39775,
+      "elements_c3d10": 20445,
+      "applied_force_N": [
+        -19.7,
+        0.0,
+        21.6
+      ],
+      "reaction_force_N": [
+        19.7,
+        -0.0,
+        -21.64
+      ],
+      "max_displacement_mm": 0.0124,
+      "von_mises_p995_MPa": 2.91,
+      "von_mises_raw_max_MPa": 6.29,
+      "safety_factor_pla_cf_xy_45MPa": 15.47,
+      "safety_factor_fdm_z_25MPa": 8.59,
+      "passed": true
+    },
+    {
+      "name": "main_housing",
+      "step_file": "main_housing.step",
+      "description": "70 N downward spring reaction force on captive M6 hex nut bridge",
+      "nodes": 86809,
+      "elements_c3d10": 48762,
+      "applied_force_N": [
+        0.0,
+        0.0,
+        -70.0
+      ],
+      "reaction_force_N": [
+        0.0,
+        -0.0,
+        70.0
+      ],
+      "max_displacement_mm": 0.0364,
+      "von_mises_p995_MPa": 1.23,
+      "von_mises_raw_max_MPa": 5.47,
+      "safety_factor_pla_cf_xy_45MPa": 36.65,
+      "safety_factor_fdm_z_25MPa": 20.36,
+      "passed": true
+    }
+  ]
+}

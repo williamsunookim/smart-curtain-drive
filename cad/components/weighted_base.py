@@ -7,12 +7,14 @@ Includes printable TPU anti-slip foot pad generator (`build_tpu_foot_pad`) so ze
 from __future__ import annotations
 
 from build123d import (
+    Axis,
     Box,
     BuildPart,
     Cylinder,
     Locations,
     Mode,
     Solid,
+    fillet,
 )
 
 from params import CurtainParams, DEFAULT_PARAMS
@@ -30,9 +32,13 @@ def build_weighted_base(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
     wall = 4.0
 
     with BuildPart() as part:
-        # 1. Lower Wide Anti-Tip Ballast Pod (Z = -104 to -76)
+        # 1. Lower Wide Anti-Tip Ballast Pod with generous R6.0 floor-safety corners + R2.5 top perimeter fillet!
         with Locations((0, y_center, (z_arch_bot + z_bot) / 2.0)):
             Box(bw, bd, p.base_ballast_height)
+        fillet(part.edges().filter_by(Axis.Z), radius=6.0)
+        pod_top_edges = [e for e in part.edges() if abs(e.center().Z - z_arch_bot) < 0.2]
+        if pod_top_edges:
+            fillet(pod_top_edges, radius=2.5)
 
         # 2. Left & Right Riser Pillars forming 18 mm Open Finger-Access Saddle Arch under M6 Tension Knob
         # Main housing width = 94 mm (X in [-47, +47]). Pillars sit at X in [-47, -27] and [+27, +47],
@@ -44,6 +50,13 @@ def build_weighted_base(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
         for x_sign in (-1, 1):
             with Locations((x_sign * pillar_x, pillar_y_mid, (z_top + z_arch_bot) / 2.0)):
                 Box(pillar_w, pillar_d, p.base_arch_height)
+        # Round vertical edges of the arch pillars (R2.5) for smooth finger comfort!
+        arch_v_edges = [
+            e for e in part.edges().filter_by(Axis.Z)
+            if e.center().Z > z_arch_bot + 1.0
+        ]
+        if arch_v_edges:
+            fillet(arch_v_edges, radius=2.5)
 
         # 3. Hollow Out Fillable Ballast / 3S 18650 Cavity from Bottom Face (Z = -104 up to -80)
         cav_w = bw - 2.0 * wall - 8.0  # 116.0 mm
@@ -52,7 +65,7 @@ def build_weighted_base(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
         with Locations((0, y_center, z_bot + cav_h / 2.0 - 0.5)):
             Box(cav_w, cav_d, cav_h + 1.0, mode=Mode.SUBTRACT)
 
-        # Recessed step around bottom opening for flush 3.2 mm Base Lid
+        # Recessed step around bottom opening for flush 3.2 mm Base Lid (rounded corners R4.0!)
         lid_w = cav_w + 8.0  # 124.0 mm
         lid_d = cav_d + 8.0  # 106.0 mm
         with Locations((0, y_center, z_bot + 1.6 - 0.5)):
@@ -100,6 +113,7 @@ def build_base_lid(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
     with BuildPart() as part:
         with Locations((0, y_center, z_bot + lid_t / 2.0)):
             Box(lid_w, lid_d, lid_t)
+        fillet(part.edges().filter_by(Axis.Z), radius=3.0)
 
         # 4x Recessed Printable TPU Foot Pad Pockets (Ø16 mm x 1.5 mm deep)
         for sx in (-1, 1):

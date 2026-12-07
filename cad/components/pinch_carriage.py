@@ -16,15 +16,17 @@ from build123d import (
     Axis,
     Box,
     BuildPart,
+    BuildSketch,
     Cylinder,
     Locations,
     Mode,
+    Plane,
     PolarLocations,
     RegularPolygon,
     Solid,
+    chamfer,
     extrude,
-    BuildSketch,
-    Plane,
+    fillet,
 )
 
 from params import CurtainParams, DEFAULT_PARAMS
@@ -157,6 +159,7 @@ def build_spring_yoke(p: CurtainParams = DEFAULT_PARAMS, yoke_z: float = -47.2) 
     with BuildPart() as part:
         with Locations((0, y_mid, yoke_z)):
             Box(yoke_w, yoke_d, yoke_h)
+        fillet(part.edges().filter_by(Axis.Z), radius=1.5)
 
         # Twin upward locating bosses (Ø4.4 mm, 4 mm tall) centering CF10-25 yellow die springs (ID 5.0 mm!)
         for x_sign in (-1, 1):
@@ -184,6 +187,15 @@ def build_tension_knob(p: CurtainParams = DEFAULT_PARAMS, knob_z: float = -64.0)
     with BuildPart() as part:
         with Locations((0, y_mid, knob_z)):
             Cylinder(radius=knob_r, height=knob_h)
+
+            # Comfort bevel on top and bottom edges of the thumb knob so fingers never feel a sharp edge!
+            knob_rim_edges = [
+                e for e in part.edges()
+                if abs(e.center().Z - (knob_z + knob_h / 2.0)) < 0.2
+                or abs(e.center().Z - (knob_z - knob_h / 2.0)) < 0.2
+            ]
+            if knob_rim_edges:
+                chamfer(knob_rim_edges, length=1.2)
 
             # 12 ergonomic finger grip flutes around the perimeter
             with PolarLocations(radius=knob_r + 0.6, count=12):

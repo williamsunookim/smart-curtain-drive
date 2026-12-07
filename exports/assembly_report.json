@@ -18,8 +18,8 @@
   },
   "estimated_filament_g": {
     "PLA_CF": 43.1,
-    "PLA_Matte": 305.0,
-    "total": 348.2
+    "PLA_Matte": 306.6,
+    "total": 349.8
   },
   "parts": {
     "PLA_CF_drive_roller.stl": {
@@ -146,8 +146,8 @@
     "PLA_Matte_weighted_base.stl": {
       "part_id": "weighted_base",
       "material": "PLA Matte (FEM-verified safe)",
-      "volume_cm3": 199.58,
-      "est_printed_mass_g": 111.4,
+      "volume_cm3": 202.48,
+      "est_printed_mass_g": 113.0,
       "print_bed_size_mm": [
         132.0,
         116.0,

@@ -71,13 +71,20 @@ def build_weighted_base(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
         with Locations((0, y_center, z_bot + 1.6 - 0.5)):
             Box(lid_w + 0.5, lid_d + 0.5, 4.2, mode=Mode.SUBTRACT)
 
-        # 4. Internal Wiring Pass-Through Hole (optional 3S battery cable up into rear bay)
-        with Locations((37.0, 84.0, z_arch_bot - 1.0)):
-            Cylinder(radius=4.5, height=30.0, mode=Mode.SUBTRACT)
+        # 4. 4x Solid Internal Corner Bosses for M4 Base Lid Screws (prevents corner breakout into ballast cavity!)
+        boss_z_bot = z_bot + 3.2  # Flush with top of lid recess
+        boss_z_top = z_arch_bot - 4.0  # Flush with ballast cavity ceiling
+        boss_h = boss_z_top - boss_z_bot
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                lx = sx * (lid_w / 2.0 - 3.0)
+                ly = y_center + sy * (lid_d / 2.0 - 3.0)
+                with Locations((lx, ly, (boss_z_bot + boss_z_top) / 2.0)):
+                    Cylinder(radius=5.0, height=boss_h)
 
         # 5. 4x M4 UPWARD Counterbored Through-Holes from Open Bottom Ballast Bay -> Main Housing!
         # Ballast cavity ceiling is at Z = z_arch_bot - 4.0 (-84.0), pillar top is Z = -58.0 (total 26 mm).
-        # Counterbore Ø9.0 mm from Z = -84.0 up to Z = -68.0 (16 mm deep) leaves 10 mm solid clamping bridge ->
+        # Counterbore Ø9.2 mm from Z = -84.0 up to Z = -68.0 (16 mm deep) leaves 10 mm solid clamping bridge ->
         # Standard M4 x 18/20 mm bolt enters 100% straight UP from open bottom cavity with zero obstruction!
         for bx, by in p.base_mount_holes:
             # Through clearance bore (Ø4.4 mm) from Z = -84.5 up to -57.5
@@ -88,19 +95,13 @@ def build_weighted_base(p: CurtainParams = DEFAULT_PARAMS) -> Solid:
             with Locations((bx, by, (z_arch_bot - 4.5) + cb_h / 2.0)):
                 Cylinder(radius=4.6, height=cb_h, mode=Mode.SUBTRACT)
 
-        # 6. 4x M4 Screw Holes on Bottom Rim for Securing `base_lid`
+        # 6. 4x M4 Screw Holes on Bottom Corner Bosses for Securing `base_lid`
         for sx in (-1, 1):
             for sy in (-1, 1):
                 lx = sx * (lid_w / 2.0 - 3.0)
                 ly = y_center + sy * (lid_d / 2.0 - 3.0)
-                with Locations((lx, ly, z_bot + 6.5)):
+                with Locations((lx, ly, z_bot + 7.2)):
                     Cylinder(radius=1.75, height=10.0, mode=Mode.SUBTRACT)
-
-        # 7. 4x Auxiliary Tie-Down / Clamp Holes on Outer Side Wings
-        for sx in (-1, 1):
-            for sy in (-1, 1):
-                with Locations((sx * (bw / 2.0 - 7.0), y_center + sy * 28.0, z_arch_bot - 14.0)):
-                    Cylinder(radius=2.6, height=p.base_ballast_height + 2.0, mode=Mode.SUBTRACT)
 
     solid = part.part
     solid.label = "weighted_base"
